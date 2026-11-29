@@ -3462,5 +3462,167 @@
         "url": "https://www.helpnetsecurity.com/2026/11/27/doj-scam-crackdown-800-scammers/"
       }
     ]
+  },
+  {
+    "slug": "college-board-breach-account-systems-password-resets",
+    "date": "2026-11-28",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "College Board confirms hackers reached account and financial aid systems, exposing names and emails",
+    "dek": "The SAT provider says a small subset of accounts was affected and attackers could trigger some password resets; it found no sign test scores were accessed.",
+    "body": "The College Board, the nonprofit behind the SAT and AP exams, has confirmed a cyberattack on systems it uses to create user accounts and take financial aid applications. In a statement sent to Reuters late on Friday, November 27, the organization said a small subset of its millions of accounts was affected.\n## What was exposed\n- The data involved appears to be basic contact information, chiefly names and email addresses.\n- In some cases the attackers were able to trigger password changes on accounts, which is how some users first noticed something was wrong.\n- The College Board said it had seen no evidence of improper access to the systems that hold test scores and exam content.\n## Service disruption\nThe organization temporarily suspended the creation of new accounts while it investigates, and its financial aid application service was disrupted. The timing is awkward: many students are filing aid forms and preparing for the December SAT administration.\n## Who is behind it\nNo group has been publicly named. One report said early findings suggested the intruders used ARTEX, an open-source AI-assisted intrusion tool that the FBI and Microsoft have warned about in recent weeks. The College Board has not confirmed that, and its forensic investigation is ongoing.\n## Why it matters\nEven a leak of only names and email addresses is useful to scammers. Students and parents can expect convincing phishing emails that mention the SAT, score reports or financial aid, and a breach that allows password resets suggests the attackers could interact with live accounts, not just read a database.",
+    "who": "Students, parents and educators with College Board accounts, especially those using its financial aid application service.",
+    "todo": "Reset your College Board password if you received an unexpected reset email, use a unique password, and treat emails about scores or financial aid with suspicion; log in directly instead of clicking links.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/"
+      },
+      {
+        "name": "LiveNOW from FOX",
+        "url": "https://www.livenowfox.com/news/college-board-cyberattack-exposes-user-data-disrupts-financial-aid-service"
+      }
+    ]
+  },
+  {
+    "slug": "pcloud-pass-password-manager-attack-emails-login-attempts",
+    "date": "2026-11-28",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "pCloud says an attack on its pCloud Pass password manager exposed some users' emails and led to login attempts",
+    "dek": "Users protected by two-factor authentication reported new-device alerts. pCloud says vaults stay encrypted behind the master password and its cloud storage was not affected.",
+    "body": "Swiss cloud storage company pCloud has confirmed that its password manager, pCloud Pass, was targeted in a cyberattack. The company said the incident was contained quickly, but that the email addresses of a small number of users were exposed and that login attempts were made against accounts.\n## What users saw\nThe disclosure followed posts on Reddit from users who received new-device login alerts even though their accounts were protected by two-factor authentication. Several reported a device named \"pd\" connecting from IP addresses that The Hacker News says belong to pCloud's own infrastructure in Luxembourg, which suggests the attacker was operating from inside the company's environment rather than simply guessing passwords from outside.\n## What pCloud says is safe\n- Passwords, notes and other vault items remain encrypted and can only be unlocked with each user's master password, which pCloud does not hold.\n- The company's main pCloud Cloud Storage service was not affected.\n- Affected users were sent automatic notifications.\n## What is still unknown\npCloud has not said how the attackers got in, when the intrusion started, how long they had access, or whether any of the login attempts succeeded. No group has claimed the attack.\n## A rough month for password managers\nThe incident lands days after 1Password disclosed that a hijacked employee GitHub account led to stolen customer records and source code, and follows a separate incident at mSecure earlier in November. Password managers remain a sound choice, but their vendors are clearly a priority target.",
+    "who": "pCloud Pass users, particularly those who received unexpected login or new-device alerts.",
+    "todo": "Change your pCloud Pass master password if you are concerned, review active sessions, and never enter your master password or recovery words in response to an email; expect targeted phishing.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html"
+      },
+      {
+        "name": "GBHackers",
+        "url": "https://gbhackers.com/pcloud-pass-hit-by-cyberattack/"
+      }
+    ]
+  },
+  {
+    "slug": "booba-ransomware-east-coast-water-plant-local-government",
+    "date": "2026-11-28",
+    "cat": "Ransomware",
+    "sev": "high",
+    "title": "Booba ransomware hit an East Coast water treatment plant and spread into the local government network",
+    "dek": "ThreatDown says encryption came from a machine its agent didn't cover, a gap created by splitting the network between two security providers. Water operations were not disrupted.",
+    "body": "A ransomware strain called Booba struck a water treatment plant on the US East Coast in November and then moved into the network of the local government that oversees it, according to security firm ThreatDown. The plant and town were not named.\n## How it unfolded\nThe utility's environment was split between two security providers, and ThreatDown only monitored part of it. The ransomware's encryption was launched from a machine that did not have ThreatDown's agent installed, which let it run unchecked before spreading.\n- ThreatDown says it locked down 48 machines, isolating 40 workstations and 8 servers.\n- Three machines were encrypted; the other 45 were saved.\n- The company found no evidence that water treatment operations were disrupted, though it had no forensic access to the plant's own systems.\n## Who is Booba\nBooba is a relatively new criminal operation. ThreatDown says it accounted for 44% of the ransomware compromises it handled over the past 90 days, and threat intelligence firm SOCRadar counted 81 claimed victims by mid-November. ThreatDown saw no signs of state sponsorship, and the attackers' ultimate goal in this case is unclear.\n## Why it matters\nSmall water utilities often share networks, staff and IT contractors with the municipalities that run them. That makes the boundary between town IT and plant systems a frequent weak point, and patchy monitoring across two providers is exactly the kind of blind spot attackers exploit.",
+    "who": "Water and wastewater utilities, small municipalities that share networks with them, and managed security providers covering only part of an environment.",
+    "todo": "Make sure every endpoint and server is covered by monitoring, segment plant systems from town IT, and agree who watches the boundary when more than one provider is involved.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Security Affairs",
+        "url": "https://securityaffairs.com/204166/cyber-crime/booba-ransomware-attack-on-water-plant-reveals-monitoring-blind-spot.html"
+      }
+    ]
+  },
+  {
+    "slug": "telegram-durov-warns-iphone-users-older-ios-update",
+    "date": "2026-11-28",
+    "cat": "Vulnerabilities",
+    "sev": "info",
+    "title": "Telegram alerts iPhone users on older iOS versions to update after Durov warns of mass hacking",
+    "dek": "Pavel Durov says iPhone users are being hacked at scale through websites but gave no details. Apple has not flagged any newly exploited flaws.",
+    "body": "Telegram has started sending in-app security alerts to iPhone users who are running older versions of iOS, urging them to update. The move followed a post on X on November 27 by Telegram founder Pavel Durov, who claimed that iPhone users are being hacked on a massive scale, and that simply visiting a website can be enough on outdated software.\n## What we know and don't\nDurov did not say which vulnerabilities are involved, who is behind the attacks, or how many people have been affected. Apple has not said that any of the flaws it recently patched are being actively exploited, so the scale of the threat is unverified.\nWhat is clear is that old iOS versions carry a large backlog of fixed browser bugs. Apple patched more than 30 WebKit flaws in iOS 27.2 in late October, and 9to5Mac counts 707 iOS vulnerabilities fixed so far in 2026, roughly double the 2025 total. Web browsing on iPhones runs through WebKit, so unpatched WebKit bugs are a natural route for drive-by attacks.\n## Current versions\nAccording to 9to5Mac, the latest releases are:\n- iOS 27.2.1 for current devices\n- iOS 26.7.3 for devices that cannot run iOS 27\n- iOS 18.7.12 for older supported devices\n## Why it matters\nWhatever the true scale, the advice is sound. Phones that are a few updates behind are the easiest targets for exploit kits and commercial spyware, and many people delay updates for months.",
+    "who": "iPhone and iPad users who have not installed recent iOS or iPadOS updates.",
+    "todo": "Go to Settings > General > Software Update and install the newest version available for your device; turn on automatic updates.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "9to5Mac",
+        "url": "https://9to5mac.com/2026/11/28/telegram-issues-security-warning-to-iphone-users-running-older-ios-versions/"
+      }
+    ]
+  },
+  {
+    "slug": "morpheus-spyware-fake-interior-ministry-app-asylum-seekers-italy",
+    "date": "2026-11-27",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "Spyware posing as an Italian Interior Ministry app targeted asylum seekers, investigation finds",
+    "dek": "IrpiMedia links the Morpheus Android spyware to an Italian surveillance firm. Variants impersonated Poste Italiane and major mobile carriers; who commissioned it remains unknown.",
+    "body": "An investigation by Italian outlet IrpiMedia has traced an Android spyware campaign aimed at asylum seekers in Italy. The fake app, called FirmaDigitale, displayed the Interior Ministry's logo and posed as help for PosteID, the digital identity service run by Poste Italiane.\n## How it worked\n- The app was not on Google Play. Victims were pushed to sideload it from a look-alike support website.\n- Mobile security firm Lookout first spotted the app in 2024. In April 2026 the digital rights group Osservatorio Nessuno analyzed it and named the spyware Morpheus.\n- Other variants impersonated carriers including Fastweb, TIM, Iliad, PosteMobile and WindTre.\n- One variant used a fake biometric prompt to take over the victim's WhatsApp account.\n## Who built it\nBased on its technical analysis, IrpiMedia attributes the spyware's development to IPS, a surveillance technology company based in Latina. IPS did not respond to requests for comment. Italy's State Police said the app has nothing to do with them. It is still unknown who commissioned the campaign, how many people were targeted, and whether it was lawful intelligence work or something else.\n## Context\nItaly has a large domestic surveillance industry. IrpiMedia reports that the number of people targeted with spyware under Italian legal orders rose from 2,894 in 2021 to 5,611 in 2025. Asylum seekers are an especially exposed group: they often depend on government apps and messages they cannot easily verify.",
+    "who": "Asylum seekers and migrants in Italy, Android users in Italy, and NGOs and lawyers who work with them.",
+    "todo": "Install government and carrier apps only from official app stores, be wary of any request to sideload an app, and have suspicious phones checked by a digital-security helpline.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "IrpiMedia",
+        "url": "https://www.irpimedia.eu/en/spyware-posing-as-an-italian-interior-ministry-app-targeted-asylum-seekers/"
+      },
+      {
+        "name": "Security Affairs",
+        "url": "https://securityaffairs.com/204142/intelligence/fake-government-app-exposes-italys-expanding-spyware-surveillance-industry.html"
+      }
+    ]
+  },
+  {
+    "slug": "sys010-malware-fake-wallpaper-ads-meta-business-gmail",
+    "date": "2026-11-27",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "SYS010 malware spreads through fake wallpaper ads on Facebook to hijack Meta Business accounts and read email",
+    "dek": "Bitdefender says the new SYS01 version installs a rogue browser extension via enterprise policies that reads Gmail and Outlook messages and can delete them.",
+    "body": "Bitdefender has detailed SYS010, which it assesses as the second major version of the long-running SYS01 information stealer. The campaign has been running on Facebook since at least October 16, using ads for free animated Windows wallpapers that impersonate the popular Wallpaper Engine app.\n## The infection chain\n- The ads lead to a ZIP file of about 74 MB.\n- Inside is a renamed, legitimately signed copy of the MeisterTask desktop app, which is abused to load the attackers' files, followed by a PHP-based loader.\n- The malware then uses browser enterprise management features to force-install an extension. In Chrome it appears as \"Docs Helper.\"\nOne ad alone reached more than 6,000 people, though reach does not equal infections.\n## What it steals\nThe extension can read up to 50 recent Gmail and Outlook web messages and permanently delete some of them, a useful trick for hiding security alerts or password-reset emails. SYS010 also goes after session cookies and Meta Business accounts, which criminals use to run more malicious ads with stolen ad budgets, keeping the cycle going.\n## Why it matters\nAbusing browser management policies means the extension is installed as if an employer required it, and ordinary users may not be able to remove it from the browser's settings. Business owners and social media managers who run Facebook ad accounts are the main target.",
+    "who": "Facebook users, especially people who manage Meta Business or ad accounts, and anyone who downloaded free wallpaper software from an ad.",
+    "todo": "Download software only from the vendor or an official store, check whether your browser unexpectedly says it is 'managed by your organization', and review Meta Business admins and email deletion activity.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Cyber Security News",
+        "url": "https://cybersecuritynews.com/new-sys010-malware/"
+      }
+    ]
+  },
+  {
+    "slug": "remus-stealer-fake-google-sheets-extension-reads-gmail",
+    "date": "2026-11-27",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "Remus infostealer plants a fake 'Google Sheets' Chrome extension to keep reading victims' Gmail",
+    "dek": "The add-on survives password changes and forwards unread mail every minute. Researchers say it is a persistence trick, not a Google vulnerability.",
+    "body": "The developers of the Remus information stealer advertised a so-called Gmail \"zero-day\" on November 8, offering it in a $1,000-a-month Enterprise tier. Researchers at Gen Threat Labs have now traced what the feature actually is: a hidden Chrome extension, and Malwarebytes has published a guide for spotting it.\n## How it works\n- After infecting a Windows PC, a separate native DLL installs an unpacked extension named \"Google Sheets,\" copying the description of Google's own Docs Offline add-on.\n- It switches on Chrome's Developer mode and edits Chrome's profile integrity files so the browser does not flag the tampering.\n- Every minute, the extension reads unread Gmail messages in the logged-in account and sends the subject, body, sender and address to the attackers.\n## Why a password change isn't enough\nBecause the extension works inside the user's real browser session, it does not need the victim's password. Changing the password logs it out briefly, but as soon as the user signs back in on the infected computer, the theft resumes. Malwarebytes stresses that this is a persistence technique rather than a flaw in Gmail.\n## Why it matters\nEmail is where password resets, invoices and one-time codes land. A stealer that quietly reads new mail in real time gives criminals a steady feed for account takeovers and business email fraud.",
+    "who": "Windows users of Chrome and Gmail, especially anyone whose PC may have run a cracked app or other stealer bait.",
+    "todo": "Open chrome://extensions and remove any unpacked 'Google Sheets' extension you didn't install; clean the PC first, then change your Google password, sign out of all sessions and check mail forwarding rules.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Malwarebytes",
+        "url": "https://www.malwarebytes.com/blog/news/2026/11/malware-steals-gmail-messages-using-a-fake-google-sheets-extension"
+      }
+    ]
+  },
+  {
+    "slug": "tor-browser-one-click-ip-leak-cve-2026-92027",
+    "date": "2026-11-27",
+    "cat": "Vulnerabilities",
+    "sev": "high",
+    "title": "Researcher shows a one-click way to reveal Tor Browser users' real IP addresses on older versions",
+    "dek": "The chain abused a Firefox memory bug, CVE-2026-92027, already fixed in Tor Browser 15.0.23. There is no sign it was used in real attacks.",
+    "body": "A researcher has published a proof of concept showing that a malicious website could uncover a Tor Browser user's real IP address with a single click. Carlos Roque of security firm Calif released the work on November 26 as part of OpenAI's \"Patch the Planet\" program.\n## How the attack worked\n- It targeted Tor Browser 15.0.22 on Linux with default settings.\n- The first step exploited CVE-2026-92027, a high-severity use-after-free in Firefox's Streams code that Mozilla had fixed in advisory MFSA 2026-92. Tor Browser is built on Firefox ESR, so it inherited the bug.\n- The exploit then abused session history to make the browser open a connection outside the Tor network, which revealed the visitor's actual IP address to the attacker's server.\n## Already patched\nThe underlying fix arrived in Firefox ESR 140.16, which the Tor Project shipped in Tor Browser 15.0.23 on September 15. Tor Browser 16.0.3, released on November 24, is the latest version. The researcher's report is a demonstration; CyberInsider notes there is no indication it was used against real users.\n## Why it matters\nTor's protection depends on every connection going through the network. A single browser bug that lets a page step outside it can unmask someone, which is why journalists, activists and others who rely on Tor need to apply updates quickly.",
+    "who": "Tor Browser users, especially on Linux and anyone still running version 15.0.22 or earlier.",
+    "todo": "Update Tor Browser to 16.0.3 (or at least 15.0.23), and consider the Safer or Safest security level, which disables much of the JavaScript such exploits need.",
+    "cves": [
+      "CVE-2026-92027"
+    ],
+    "sources": [
+      {
+        "name": "CyberInsider",
+        "url": "https://cyberinsider.com/tor-browser-ip-leak-vulnerability/"
+      },
+      {
+        "name": "Cybernews",
+        "url": "https://cybernews.com/security/critical-tor-browser-flaw-exposes-users-real-ip-addresses-to-malicious-websites/"
+      }
+    ]
   }
 ]
