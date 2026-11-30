@@ -3624,5 +3624,149 @@
         "url": "https://cybernews.com/security/critical-tor-browser-flaw-exposes-users-real-ip-addresses-to-malicious-websites/"
       }
     ]
+  },
+  {
+    "slug": "easydns-breach-aws-keys-customer-data-easymail-hashes",
+    "date": "2026-11-30",
+    "cat": "Breaches",
+    "sev": "critical",
+    "title": "easyDNS breach exposed customer data, AWS keys and unsalted email password hashes",
+    "dek": "The Canadian registrar says attackers got in through an internal monitoring system, copied customer tables and misused customers' stored AWS keys. Everyone must reset passwords.",
+    "body": "Canadian domain registrar and DNS provider easyDNS has disclosed a breach in which attackers copied customer records and read AWS API keys that customers had stored with the service.\n## What happened\nAccording to the company, the intrusion began on November 25 through an internal monitoring system that let the attackers run commands on several servers. Later that day they copied customer database tables and accessed AWS keys. On the morning of November 26, easyDNS spotted unauthorized logins to AWS accounts and saw that customers' bring-your-own keys for its easyRoute53 integration were being abused. It says the entry point was identified and the attack contained by that evening.\n## What was exposed\n- Contact and account details such as names, email and postal addresses, and phone numbers, plus limited billing information.\n- Roughly 600 customer AWS keys belonging to about 550 customers, and around 150 sub-account keys.\n- Password hashes for 28,941 easyMail mailboxes across 14,780 domains, stored as unsalted SHA-256, which is relatively easy to crack.\n- An older file of 6,413 outbound SMTP passwords for inactive accounts.\nThe company says card numbers, control panel passwords and REST API keys were not taken.\n## Response\nCustomers whose AWS keys were affected were told on November 26, and about 100,000 active users were notified later in the week. CEO Mark Jeftovic said the compromised system has been taken offline and easyMail hashes have been moved to a salted, much slower scheme. The company has not named the attackers.",
+    "who": "easyDNS customers, especially those who stored AWS keys for easyRoute53 or use easyMail mailboxes.",
+    "todo": "Rotate any AWS keys you ever entered into easyDNS and review CloudTrail for unknown activity, reset your easyDNS password, change easyMail passwords (and anywhere they were reused), and watch for phishing that uses your account details.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/"
+      }
+    ]
+  },
+  {
+    "slug": "pacific-blue-cross-cyberattack-website-offline",
+    "date": "2026-11-30",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Canadian insurer Pacific Blue Cross investigates a major cyberattack that took its website offline",
+    "dek": "The British Columbia health and dental insurer, which covers about 1.7 million people, says the incident is contained and it is working to restore services.",
+    "body": "Pacific Blue Cross, a not-for-profit health, dental and travel insurer in British Columbia, is investigating a significant cyber incident that affected some of its systems and knocked its website offline.\n## What the company has said\nIn a statement on its site, the insurer said it had contained the incident and brought in outside specialists to work out how far it reached and to restore services securely. It has not said when the attack was discovered, what systems were hit, or whether any member data was taken. BleepingComputer reports that Pacific Blue Cross covers around 1.7 million people through employer group and individual plans, and that an archived copy of the notice dates from November 23.\n## Guidance for members\n- Coverage has not changed, and disability benefit payments will continue.\n- Members should hold on to claims, receipts and administrative requests until online services come back.\n- Travellers with emergency claims should contact the insurer's assistance partner, Medi-Assist, as well as Pacific Blue Cross directly.\n- The insurer says it will never ask for passwords, banking details or personal information by phone, text, email or social media.\n## Context\nThe incident is one of several attacks on Canadian organizations this month. No group has claimed it, and the company has not described it as ransomware. Health insurers hold sensitive claims and identity data, so members should watch for follow-up notices about possible data exposure.",
+    "who": "Pacific Blue Cross members and plan administrators in British Columbia.",
+    "todo": "Hold claims until services are restored, ignore unexpected messages that ask for passwords or banking details, and watch for official notices about whether personal data was affected.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/news/security/insurance-provider-pacific-blue-cross-investigates-cyberattack/"
+      }
+    ]
+  },
+  {
+    "slug": "jagex-runescape-breach-password-reset-authenticator-tokens",
+    "date": "2026-11-29",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "RuneScape developer Jagex discloses a breach and tells players to change their passwords",
+    "dek": "Attackers may have reached email addresses, authenticator token data and hashed passwords. Jagex reset all authentication tokens and briefly took login servers offline.",
+    "body": "Jagex, the UK studio behind RuneScape and Old School RuneScape, says attackers breached some of its systems. The company announced the incident in downtime notices over the weekend of November 28.\n## What may have been accessed\nJagex says the intruders may have reached players' email addresses, authenticator token information and hashed passwords. How useful the password hashes are to an attacker depends on the hashing algorithm and salting, which Jagex has not detailed. A follow-up review found no evidence that game data, payment details or other sensitive information was exposed. The company has not said how many accounts are affected or how the attackers got in.\n## What Jagex did\n- Took login servers offline as a precaution, then brought them back once it was safe.\n- Reset all authentication tokens, so players need to set up two-factor authentication again.\n- Sends the next login verification code to the email address on each Jagex Account.\nThe company said it would share details of compensation for players later in the week.\n## Why it matters\nRuneScape accounts and in-game items have real-world value, and account theft is a long-running problem in the community. With email addresses exposed, phishing that imitates Jagex support or account recovery is a likely follow-on. No ransomware or threat group has been linked to the incident.",
+    "who": "RuneScape and Old School RuneScape players with Jagex Accounts.",
+    "todo": "Change your Jagex password (and any account where you reused it), re-enable two-factor authentication, and manage your account only by typing the official website address rather than following emailed links.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/news/security/runescape-devs-warn-players-to-change-their-passwords-after-breach/"
+      }
+    ]
+  },
+  {
+    "slug": "rubygems-critical-regex-injection-flaw-gem-upload-rce",
+    "date": "2026-11-30",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "Critical RubyGems.org flaw let any gem publisher slip a malicious regex into the registry",
+    "dek": "Maintainers chained the bug with a Ruby regexp memory-corruption flaw to reach code execution in testing. They found no direct evidence of exploitation, but logs were incomplete.",
+    "body": "RubyGems.org, the main registry for Ruby packages, has fixed a critical flaw in how it processed gem metadata. The advisory, GHSA-7h7w-m82c-x2xg, rates it 9.0 on the CVSS scale. No CVE has been assigned.\n## How it worked\nAnyone holding an API key with push rights could include an attacker-controlled regular expression in a gem upload. The registry's validator ignored YAML's regexp tag, so the field looked like plain text and passed schema checks, and Ruby's Psych YAML library then compiled the pattern. The check ran before the registry confirmed the uploader owned the gem name, so an attacker did not need a gem of their own.\n## From regex to code execution\nIn local testing, maintainers combined the issue with a memory-corruption bug in Ruby's regexp compiler to run code. Their test used Ruby 4.0.9, which is affected by seven regexp and string-handling flaws the Ruby project patched on November 18. The advisory does not say which of those bugs was used.\n## Was it exploited?\nMaintainers reviewed production telemetry and about 29,100 gems published between October 5 and November 4 and found no direct evidence of exploitation. They caution that logs were short-lived and upload payloads were not stored, so earlier abuse cannot be ruled out.\n## Fixes\n- The validation fix reached the public code on November 4.\n- The hosted service now rejects regexp-tagged gemspec fields, loads metadata with a restricted loader, and caps the length of OIDC policy patterns.",
+    "who": "Operators of self-hosted RubyGems.org instances and Ruby application owners running unpatched Ruby versions. Ordinary gem users need not act for the registry fix itself.",
+    "todo": "Update self-hosted RubyGems.org deployments to a commit with the fix, and move Ruby applications to Ruby 4.0.10, 3.4.13 or 3.3.14 to close the related regexp memory bugs.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/11/critical-rubygems-flaw-could-have-let.html"
+      }
+    ]
+  },
+  {
+    "slug": "godfather-tech-android-banking-malware-182-banks-ai-profiling",
+    "date": "2026-11-30",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "'Godfather Tech' Android malware kit targets 182 banks and uses AI to rank victims by wealth",
+    "dek": "CloudSEK found the kit's development files exposed online. It is sold on Telegram, impersonates banks in 56 countries, and can capture face-check videos and one-time codes.",
+    "body": "Researchers at CloudSEK have detailed a commercial Android banking and cryptocurrency malware kit they call Godfather Tech, after finding a folder of its development files left exposed online. Despite the name, it is a different family from the GodFather banking trojan first seen in 2022.\n## Who sells it\nThe files point to a seller on Telegram, with a channel of more than 1,000 subscribers, who offers remote access trojans, source code, setup services and gambling sites. CloudSEK assesses the kit is built on the Flying Eagle framework, whose source code was stolen earlier this year, and describes a China-nexus criminal ecosystem around it. No named threat group has been tied to it.\n## What it can do\n- A builder that turns ordinary-looking apps into trojans, with lures posing as Chrome, Google Play, UnionPay and TradingView.\n- Live screen streaming, PIN and pattern capture, keylogging and fake login overlays.\n- Interception of SMS messages and one-time passcodes.\n- Text recognition on photos of ID documents and payment cards stored on the phone.\n- Capture of liveness videos to defeat facial verification checks.\n- An AI step that uses a large language model to rank infected victims by how much money they appear to have.\n## Targets\nThe kit impersonates 182 banks in 56 countries and territories, plus 38 cryptocurrency and payment platforms. The largest groups of targeted apps are from China, the United States, the United Kingdom, Hong Kong and Taiwan. The report does not claim a specific active campaign using this kit.",
+    "who": "Android users of banking, cryptocurrency and payment apps, and the financial institutions whose apps are impersonated.",
+    "todo": "Install apps only from Google Play, keep Play Protect on, refuse Accessibility permission requests from apps that don't need them, and banks should watch for overlay and remote-access fraud signals.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html"
+      }
+    ]
+  },
+  {
+    "slug": "vinci-rat-microsoft-store-setup-assistant-fake-snipping-tool",
+    "date": "2026-11-27",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "Microsoft Store app 'Setup Assistant' delivered a new PowerShell remote access trojan, Vinci RAT",
+    "dek": "eSentire traced infections to a fake Snipping Tool site. The Store app fetched attacker commands and installed a RAT; Microsoft initially said the app did not break its terms.",
+    "body": "Security firm eSentire has described a campaign that used an app listed on the Microsoft Store to deliver Vinci RAT, a previously undocumented remote access trojan written in PowerShell.\n## The infection chain\n- Victims searching for a screenshot tool were sent to a fake Snipping Tool download site.\n- The downloaded, Microsoft-signed installer pulled in Setup Assistant, an Electron app published on the Store under the name ETPS Ltd.\n- The app contacted an attacker server to fetch and run PowerShell or JavaScript, and watched the Downloads folder for installers such as Teams and Adobe Reader setup files.\n- A stager disabled Windows' AMSI scanning, created a scheduled task that runs every 10 minutes, and downloaded the RAT.\n## What the RAT does\nVinci RAT can fingerprint the machine, check for security products, open a remote shell and run shellcode, giving the operators full control of the system. Lookalike domains in the same infrastructure also spoofed Teams and Roblox downloads.\n## Store vetting questions\nThe app first appeared on June 1, 2026. eSentire says it reported the listing to Microsoft through the abuse form on November 10 and was told it was not a violation of the Store's terms. The app is no longer available, but it is unclear whether Microsoft or the operators removed it. No threat actor has been named.",
+    "who": "Windows users who download utilities through search results, and IT teams that allow Microsoft Store installs.",
+    "todo": "Use the built-in Snipping Tool rather than downloads, check for an app named Setup Assistant or unexpected scheduled tasks running PowerShell, and consider restricting Store installs on managed devices.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/11/microsoft-store-app-found-delivering.html"
+      }
+    ]
+  },
+  {
+    "slug": "new-balance-japan-karte-plaid-breach-3-74-million-records",
+    "date": "2026-11-29",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "New Balance Japan says up to 3.74 million store records were exposed in the KARTE analytics breach",
+    "dek": "The data leaked through PLAID's KARTE customer-analytics platform, used by 570 companies. Exposed fields include birth dates and purchase details; names and card data were not included.",
+    "body": "New Balance Japan has become one of the larger known victims of an attack on KARTE, a customer-analytics service run by Japanese software company PLAID. The retailer says up to 3.74 million records from its official online store may have been exposed.\n## How it happened\nThe breach did not occur in New Balance's own systems. PLAID says an attacker began accessing KARTE on November 13 and reached its management console, and it suspended all KARTE services that day. PLAID's November 20 update said 570 companies had sent data to the platform and the affected data differs from customer to customer.\n## What New Balance Japan says was exposed\n- Customer numbers, gender, date of birth and the name of the last product purchased.\n- About 120,000 email addresses in hashed form. It is not clear how much this group overlaps with the larger one.\nNames, phone numbers, payment card data and passwords were not included, according to the company's November 26 notice. The 3.74 million figure is an upper estimate of records rather than a confirmed count of people.\n## Next steps\nNew Balance Japan says it will email affected customers and review how its contractors handle data. It stresses that it will never ask for card details, PINs, verification codes or passwords by phone, email or text. No attacker has been named and the incident has not been described as ransomware. Other KARTE client companies may publish their own notices.",
+    "who": "Customers of New Balance Japan's online store and of other Japanese companies that use PLAID's KARTE service.",
+    "todo": "Be wary of emails or texts about orders or the breach that contain links, contact New Balance Japan only through its official site, and expect further KARTE-related notices from other retailers.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Cyber Security News",
+        "url": "https://cybersecuritynews.com/new-balance-japan-data-breach/"
+      }
+    ]
+  },
+  {
+    "slug": "octopus-hong-kong-cyberattack-7500-customers-22000-merchants",
+    "date": "2026-11-28",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Hong Kong payment operator Octopus says a cyberattack may have exposed data on nearly 30,000 customers and merchants",
+    "dek": "Octopus detected the attack on November 27. Names, photos and automatic top-up details may be affected; it says card and bank account numbers were not.",
+    "body": "Octopus, the operator of Hong Kong's widely used Octopus stored-value card and payment system, says it detected a cyberattack on its systems on the morning of November 27.\n## Who may be affected\nThe company says personal information belonging to about 7,500 customers and 22,000 merchants may have been exposed, close to 30,000 in total. It has described the exposure as possible rather than confirmed.\n## What data was involved\n- Names and photographs.\n- Details of automatic add-value (top-up) arrangements, such as bank codes and top-up amounts.\nOctopus says credit card numbers and bank account numbers were not included. It has not explained how the attackers got in, and no group has claimed responsibility or been named.\n## Part of a busy week in Hong Kong\nReports of the incident come alongside separate data incidents at Aeon Credit Service (Asia) and the government's SmartPLAY leisure booking app, where the privacy commissioner is looking into unsolicited verification emails. There is no indication these incidents are connected.\n## Why it matters\nOctopus cards are used by most Hong Kong residents for transit and everyday purchases, and the merchant side of the system links to business bank details. Even without account numbers, names and top-up information can make phishing that imitates Octopus or banks far more convincing.",
+    "who": "Octopus customers with automatic add-value services and Octopus merchants in Hong Kong.",
+    "todo": "Watch for an Octopus notification, treat calls, texts or emails about top-ups or refunds with suspicion, and check linked bank accounts for unexpected debits.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "DataBreaches.net",
+        "url": "https://databreaches.net/2026/11/28/hong-kongs-octopus-cyberattack-exposes-data-of-nearly-30k-customers-and-merchants/"
+      }
+    ]
   }
 ]
