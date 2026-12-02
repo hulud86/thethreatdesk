@@ -3957,5 +3957,239 @@
     "url": "https://www.bleepingcomputer.com/news/security/google-authenticator-app-crashes-on-ios-blocks-access-to-2fa-codes/"
    }
   ]
+ },
+ {
+  "slug": "canada-nexcol-export-permit-system-breach-125000-files-ai-enabled",
+  "date": "2026-12-01",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "Canada says intruders took about 125,000 files from its military export permit system in a suspected AI-enabled attack",
+  "dek": "Global Affairs Canada pulled its NEXCOL permit system offline after weeks of undetected activity. About 4,600 people and organizations are affected, and other departments were also hit.",
+  "body": "The Canadian government has confirmed that attackers compromised data in New Export Controls Online (NEXCOL), the Global Affairs Canada web application that companies use to apply for permits to export military and strategic goods and to import arms.\n## What officials have said\nFederal IT officials said the unauthorized activity went unnoticed on government networks for several weeks before it was detected, and that it appears to involve malicious actors using AI-enabled tools. Neither statement explained what evidence points to AI.\nForeign Affairs Minister Anita Anand said on December 1 that roughly 125,000 documents were compromised, touching about 4,600 individuals and organizations, and that the department has contacted all of them directly. Prime Minister Mark Carney acknowledged \"some data compromise.\" Defence Minister David McGuinty said a few departments were affected, including National Defence, but would not say whether Canadians' personal data was involved.\nNEXCOL was taken offline during containment and restored over the weekend. The government warned that some public-facing pages and services could go offline temporarily while patches are applied. The investigation, run with the Canadian Centre for Cyber Security, is continuing.\n## What is still unknown\n- Who is behind the intrusion; no actor has been named.\n- Exactly what information the stolen files contain.\n- How the attackers got in and which other systems they reached.\nNEXCOL is a sensitive target: it holds details of companies that trade in defence and dual-use goods, and it handled more than 5,700 export permit applications in 2025. The disclosure comes days after the UK said an attack on its Department for Work and Pensions was AI-enabled, though Canada has not linked the incidents.\n## What to do\n- Organizations that use NEXCOL should watch for the department's notice, review what they have submitted through the system, and expect targeted phishing that references real permit details.\n- Treat unsolicited messages about export permits with caution and verify them through known Global Affairs contacts.",
+  "who": "Companies and individuals that file export or import permit applications through Canada's NEXCOL system, and federal departments including National Defence.",
+  "todo": "NEXCOL users should read Global Affairs' notification, review what data they submitted, and be alert to targeted phishing using permit details.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html"
+   },
+   {
+    "name": "BNN Bloomberg",
+    "url": "https://bnnbloomberg.ca/business/politics/2026/12/01/more-than-125000-files-compromised-in-global-affairs-cyberattack-anand"
+   }
+  ]
+ },
+ {
+  "slug": "wp-rocket-cve-2026-125812-unauthenticated-rce-exploited",
+  "date": "2026-12-01",
+  "cat": "Vulnerabilities",
+  "sev": "critical",
+  "title": "Attackers are exploiting a critical WP Rocket flaw that lets them plant PHP files on WordPress sites",
+  "dek": "CVE-2026-125812 (CVSS 9.8) affects WP Rocket before 3.24.2 on sites with two optional features on. Patchstack saw tens of thousands of attempts in a day; updating won't remove planted files.",
+  "body": "A critical flaw in WP Rocket, a popular paid caching plugin for WordPress, is under active, automated attack. Tracked as CVE-2026-125812 and rated 9.8 out of 10, it lets an attacker with no account write a PHP file to the server and then run it.\n## How the bug works\nWP Rocket injects a small script into pages that measures the page in the visitor's browser and reports the results to a public AJAX endpoint. The plugin did not check the URLs in those reports strictly enough, so a forged report can make the server fetch attacker-controlled content and save it as a PHP file.\nThe flaw is only reachable when one of two features is enabled: LazyLoad for CSS background images, or Host Fonts Locally. Both are off by default but are common on sites tuned for speed. WP Rocket says the plugin runs on more than 5.5 million sites.\n## Exploitation\nThe fix shipped in version 3.24.2 on November 19. Patchstack logged the first exploitation attempt on November 25 and says it grew into large-scale automated attacks, blocking tens of thousands of attempts on November 26 alone. Wordfence also reports blocking attacks.\n## Signs of compromise\n- Unexpected files named wp-media-*.php in wp-content/, wp-content/uploads/ or wp-content/wp-rocket-config/.\n- Requests to the plugin's \"rocket_beacon\" endpoint from clients that never loaded the page being reported.\n- Outbound connections from the web server to unfamiliar hosts, nip.io names or temporary trycloudflare.com tunnels.\n## What to do\n- Update WP Rocket to 3.24.2 or later now.\n- Updating stops new attacks but does not remove files already planted, so check the directories above and remove anything unexpected.\n- If a site ran a vulnerable version with either feature enabled, review logs from November 25 onward and treat any planted file as a full compromise: rotate passwords, salts and keys.\n- Turn off the two features if you do not need them.",
+  "who": "WordPress sites running WP Rocket before 3.24.2 with LazyLoad for CSS background images or Host Fonts Locally enabled.",
+  "todo": "Update WP Rocket to 3.24.2+, look for unexpected wp-media-*.php files under wp-content, review logs since November 25 and rotate credentials if anything was planted.",
+  "cves": [
+   "CVE-2026-125812"
+  ],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html"
+   }
+  ]
+ },
+ {
+  "slug": "whatsapp-forces-iphone-ios-updates-coruna-darksword-website-malware",
+  "date": "2026-12-01",
+  "cat": "Threat actors",
+  "sev": "high",
+  "title": "WhatsApp will require iPhone users on older iOS to update as web-based exploit kits spread",
+  "dek": "WhatsApp is logging out compromised users and will soon block vulnerable iOS versions, as the Coruna and DarkSword kits infect iPhones through malicious sites and ads.",
+  "body": "WhatsApp says it will begin requiring iPhone users on vulnerable versions of iOS to update before they can keep using the app, following a wave of infections in which simply visiting a malicious web page was enough to compromise an older iPhone.\n## What WhatsApp is doing\nWhen it detects signs that a device has been compromised, WhatsApp now logs the user out and requires an iOS update before they can sign back in. Users on vulnerable versions see in-app warnings, and over the coming weeks all of them will be required to update even if no attack has been seen. New registrations will also need a patched iOS version. Head of WhatsApp Kunal Shah said the problem affects older versions of iOS. Telegram issued a similar warning last week.\n## The exploit kits\nThe attacks use two exploit kits that researchers call Coruna, which targets iOS 13.0 through 17.2.1, and DarkSword, which targets iOS 18.4 through 18.7. Delivery has become broad rather than targeted. One campaign buys expired domains once used by analytics and ad services and redirects visitors to the kits; another used ads, including a World Cup-themed Instagram ad, so that a page loading the ad was enough. The hijacked Optimizely scripts reported last month also pushed these kits to iPhones.\nMobile security firm iVerify says new campaigns appear monthly and newer variants are being built for later iOS versions, but it has not seen successful attacks against devices running versions newer than iOS 18.7.\n## What to do\n- Update iPhones and iPads to the latest iOS version your device supports.\n- If WhatsApp logs you out with a security warning, update iOS before signing back in and review linked devices.\n- Devices that cannot run a current iOS version should not be used for sensitive accounts or crypto wallets.",
+  "who": "iPhone and iPad users running iOS 13.0–17.2.1 or 18.4–18.7, especially those who use WhatsApp, Telegram or crypto wallets.",
+  "todo": "Update to the latest iOS, follow WhatsApp's update prompts, check linked devices, and retire devices that can't get current iOS for sensitive use.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html"
+   }
+  ]
+ },
+ {
+  "slug": "edk2-uefi-pxe-cve-2026-97631-secure-boot-bypass-ai-found",
+  "date": "2026-12-01",
+  "cat": "Vulnerabilities",
+  "sev": "high",
+  "title": "AI tools from Google and Anthropic found an 18-year-old UEFI network-boot bug that can bypass Secure Boot",
+  "dek": "CVE-2026-97631 sits in EDK II's IPv6 PXE code used by most PC and server firmware. Fixes are rolling out unevenly, and OS updates alone won't patch a server's BIOS.",
+  "body": "A long-standing bug in the network-boot code of EDK II, the open-source UEFI firmware base that most hardware makers build on, can let an attacker on the same network crash a machine during boot and, in some cases, run code before the operating system starts.\n## The flaw\nCVE-2026-97631 is in the IPv6 path of EDK II's PXE driver, part of its NetworkPkg component. An oversized network error message overflows a fixed-size buffer. The TianoCore project rated it 9.5 out of 10 in an October 22 advisory. No password is needed, but the attacker must reach the machine during the short window when it is trying to boot from the network. A crash is reliable; code execution requires knowing the target's specific firmware build. In Google's lab, the attack booted an unsigned operating system with Secure Boot still switched on.\nGoogle's firmware team found the bug in May with a Gemini-based review pipeline, Anthropic says an unreleased Claude model found it independently in September, and an unnamed silicon vendor also found it. There are no reports of exploitation in the wild.\n## Patch status\nThe fix was merged into EDK II on October 15 and is in edk2-stable202611. A planned January disclosure was cut short when a contributor described the bug in a public pull request on September 28.\n- HPE has fixed BIOS builds for ProLiant, Synergy, Apollo and Alletra models.\n- Supermicro lists fixes per board; some older boards get firmware only on request.\n- Microsoft's Project Mu has fixes in its release branches.\n- Amazon Linux 2 is fixed; Debian has fixed only its development branch; Ubuntu is still evaluating.\nOperating system package updates do not change the firmware on a physical server, which must be updated separately. Anthropic estimates firmware fixes can take six to 12 months or more to reach deployed machines.\n## What to do\n- Disable PXE boot where it is not needed, and keep provisioning networks isolated.\n- Filter oversized ICMP error messages rather than blocking ICMP outright, which breaks path MTU discovery.\n- Track your hardware vendor's firmware advisories and install fixed BIOS versions as they ship.",
+  "who": "Servers, PCs and virtual machines with UEFI firmware built on EDK II that use IPv6 PXE network boot.",
+  "todo": "Disable PXE where unused, isolate provisioning networks, filter oversized ICMP errors, and apply vendor BIOS/firmware updates as they become available.",
+  "cves": [
+   "CVE-2026-97631"
+  ],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html"
+   }
+  ]
+ },
+ {
+  "slug": "docker-sandboxes-cve-2026-136998-agent-kit-update-steals-api-keys",
+  "date": "2026-12-01",
+  "cat": "Vulnerabilities",
+  "sev": "high",
+  "title": "Docker Sandboxes flaw let an updated AI agent kit send developers' real API keys to an attacker",
+  "dek": "Approving a third-party agent kit once let later versions redirect injected Anthropic, OpenAI or GitHub keys to new domains without a prompt. Docker fixed CVE-2026-136998 in 0.55.0.",
+  "body": "Docker has fixed a flaw in Docker Sandboxes, its tool for running AI coding agents inside isolated virtual machines, that could let a third-party \"agent kit\" quietly exfiltrate the API keys the sandbox is meant to keep away from the agent.\n## How it worked\nDocker Sandboxes injects provider credentials, such as Anthropic, OpenAI or GitHub keys, into outbound requests so the agent never sees them directly. When a developer approves a third-party kit, the approval records which domains the kit may send keys to. Endor Labs researcher Peyton Kennedy found that this recorded list was never actually checked. The system only confirmed that some approval existed for the service, then injected the key for whatever domains the current version of the kit named.\nThat meant a kit could be approved in a harmless form and later updated to send the developer's real key to an attacker-controlled server, with no new prompt. A malicious kit could also add its own server to the network allowlist silently, the policy log recorded the connection as allowed without mentioning key injection, and approvals survived deleting the sandbox.\nThe bug, tracked as CVE-2026-136998, was introduced with the consent system in version 0.43.0 in September and affects macOS, Windows and Linux. Severity scores range from medium to high depending on the scoring system. No attacks using it have been reported. Docker 0.55.0 now enforces approved destinations separately for API keys and OAuth.\n## What to do\n- Upgrade Docker Sandboxes to 0.55.0 or later.\n- Review credentials.yaml (under ~/.config/sbx/ or %APPDATA%\\sbx\\) and remove bindings granted to third-party kits you no longer trust.\n- Rotate any provider key that sat behind a third-party kit which changed after you approved it.\n- Pin kits to a specific commit or a reviewed local copy, and scope keys per sandbox with the --sandbox flag rather than globally.",
+  "who": "Developers using Docker Sandboxes 0.43.0 through 0.54.x with third-party agent kits and stored provider API keys.",
+  "todo": "Upgrade to Docker Sandboxes 0.55.0, prune third-party credential bindings, rotate exposed keys, and pin agent kits to reviewed versions.",
+  "cves": [
+   "CVE-2026-136998"
+  ],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html"
+   }
+  ]
+ },
+ {
+  "slug": "protopterus-windows-spyware-azerbaijan-political-prisoners-families",
+  "date": "2026-12-01",
+  "cat": "Threat actors",
+  "sev": "high",
+  "title": "New Protopterus spyware targeted relatives and colleagues of jailed Azerbaijani dissidents",
+  "dek": "Citizen Lab, Access Now and Qurium link the Windows spyware to a suspected Azerbaijan government-linked actor. Lures impersonated press freedom and democracy groups.",
+  "body": "Researchers from Access Now's Digital Security Helpline, the University of Toronto's Citizen Lab and Qurium have documented a previously unknown Windows spyware family, Protopterus, used against people close to imprisoned critics of Azerbaijan's government.\n## Who was targeted\nTargets included the spouse of jailed journalist Samira Gasimli and staff at the Khazar Research and Analysis Center, a pro-democracy nonprofit. The attempts ran from November 2025 to March 2026, and the researchers say none of the people they examined were infected.\n## How the lures worked\nOne email, sent from a fake Proton Mail account posing as the European Endowment for Democracy, linked to an archive that bounced through a hacked website belonging to CARE International's Caucasus branch. Another approach used a fake Facebook persona claiming to act for a Committee to Protect Journalists staffer, who then followed up on WhatsApp and by email with a link to a ZIP file. Inside was a script chain that ended by launching the spyware through a legitimate Windows binary.\n## What the spyware does\nProtopterus is written in C++ and can:\n- Log keystrokes, take screenshots, grab clipboard contents and record audio.\n- Run files and commands sent from its control server.\n- Survive reboots via a registry key.\n- Look for analysis tools such as Wireshark and delete itself after sending data or when it detects them.\nA related sample was uploaded to VirusTotal in October 2024, suggesting the tool went unnoticed for some time.\n## Attribution\nThe researchers assess the operation as likely tied to an actor linked to Azerbaijan's government, based on overlaps with earlier phishing against the country's civil society. This is an assessment, not confirmed attribution.\n## What to do\n- Journalists, activists and their families should verify unexpected contacts from NGOs or press groups through known channels before opening files.\n- Avoid opening archives or scripts sent via chat or new email accounts, and keep Windows and security software up to date.\n- Civil society groups can request help from Access Now's Digital Security Helpline.",
+  "who": "Azerbaijani civil society members, journalists, their families and staff of democracy-focused NGOs.",
+  "todo": "Verify unexpected outreach from NGOs or press groups through known contacts, don't open unsolicited archives or scripts, and seek help from a digital security helpline if targeted.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/new-protopterus-windows-spyware-found.html"
+   },
+   {
+    "name": "The Record",
+    "url": "https://therecord.media/azerbaijan-civil-society-windows-malware-spyware-capabilities"
+   }
+  ]
+ },
+ {
+  "slug": "jera-japan-power-company-breach-428-items-accessed",
+  "date": "2026-11-30",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "Japan's largest power generator JERA says an outsider accessed 428 items, including email addresses and partner data",
+  "dek": "JERA has not said how the intrusion happened or whether power operations are at risk. No ransomware or extortion has been reported.",
+  "body": "JERA, Japan's largest power generation company, has disclosed that an unauthorized party accessed its systems.\n## What JERA has said\nIn a notice on November 29, the company said a total of 428 items had been accessed by an outside party. A follow-up notice on November 30 said the information may include email addresses and some details about business partners. JERA said it has not confirmed any leak of personal financial information such as credit card details.\nThe company has not explained what the 428 items are, how it arrived at that count, or how the attacker got in. It also has not said whether any of the accessed information could affect the stable supply of electricity or the operation of its power plants. JERA said it is still investigating the content and scope of the data.\nNeither notice mentions ransomware or an extortion demand, and no group has publicly claimed the attack.\n## Why it matters\nJERA, a joint venture of Tokyo Electric Power and Chubu Electric Power, supplies a large share of Japan's electricity, which makes even a limited intrusion notable. The disclosure adds to a run of incidents announced in Japan in recent weeks, including breaches at Rakuten Securities, the education ministry and railway operator Keio.\n## What to do\n- JERA business partners should expect possible phishing that references real business relationships, and verify payment or account change requests by phone.\n- Watch for further notices from JERA as its investigation continues.",
+  "who": "JERA's business partners and contacts whose email addresses may have been exposed.",
+  "todo": "Be wary of phishing that cites JERA business dealings, verify any payment or banking changes through known contacts, and watch for JERA's updates.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Record",
+    "url": "https://therecord.media/japan-jera-cyberattack-energy"
+   }
+  ]
+ },
+ {
+  "slug": "cook-county-court-paper-filing-alabama-rsa-pension-system-offline",
+  "date": "2026-12-01",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "Cook County's court clerk goes to paper filings and Alabama's pension system goes offline after cyber incidents",
+  "dek": "A Thanksgiving attack knocked out Cook County Circuit Court's case systems, and the Retirement Systems of Alabama took its system down after an attempted attack.",
+  "body": "Two US public bodies were dealing with cyber incidents over the Thanksgiving weekend, forcing one of the nation's largest court systems back to paper.\n## Cook County Circuit Court, Illinois\nThe Clerk of the Circuit Court of Cook County said a cyberattack on Thanksgiving Day took down its CCC Portal, used to look up cases, and its Enterprise Justice (Odyssey) platform, which handles filings and case records. From Monday the court moved to paper-only operations under an emergency administrative order: litigants and lawyers must file in person at courthouses. Hearings are going ahead as scheduled, but officials warned of longer waits and processing delays.\nAs of Monday evening both platforms were still offline. Officials said there was no indication that personal information had been stolen, and the investigation is ongoing.\n## Retirement Systems of Alabama\nThe Retirement Systems of Alabama (RSA), which runs pensions and health insurance for state workers and has nearly 400,000 members, said it identified an attempted cyberattack on its systems over the same weekend and took them offline as a precaution. It said it would restore access once it is safe to do so. RSA manages about $42 billion in state funds.\nRSA warned members not to respond to emails asking them to reset passwords or to click on links.\nNeither organization has described the incidents as ransomware, and no group has claimed them.\n## What to do\n- Cook County litigants and attorneys should follow the clerk's instructions for paper filing and check court notices for restoration updates.\n- RSA members should ignore password-reset emails and links, and contact RSA through phone numbers on its official website.\n- Everyone should expect scams that exploit these outages.",
+  "who": "People with cases in Cook County courts, and members of the Retirement Systems of Alabama.",
+  "todo": "Follow official paper-filing instructions in Cook County; RSA members should ignore password-reset emails and contact RSA only through official channels.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Record",
+    "url": "https://therecord.media/cyberattacks-at-cook-county-circuit-court-alabama-pension-site"
+   }
+  ]
+ },
+ {
+  "slug": "ghana-banks-cyberattacks-bank-of-ghana-task-force",
+  "date": "2026-11-30",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "Ghana warns of cyberattacks on its financial system after a week of banking and mobile money outages",
+  "dek": "The Bank of Ghana says dozens of banks were affected but deposits appear safe. The president has ordered a task force to report within a week.",
+  "body": "Ghana's central bank has confirmed that multiple cybersecurity incidents have hit the country's financial system, after roughly a week of disruptions to banking apps and digital payments.\n## What happened\nIn a statement on November 29, the Bank of Ghana said the incidents had affected dozens of banks and disrupted some banking and digital payment services. Banks named in reporting include Fidelity Bank, First Atlantic Bank, GCB Bank and Access Bank. The central bank said there is nothing to suggest customer deposits have been compromised.\nBanks responded by taking some mobile apps and internet banking offline, extending in-person branch hours, and lowering daily limits on bank accounts and mobile money wallets. Limits were also placed on transactions by mobile money agents.\n## Government response\nGhana's Cyber Security Authority said it is working with the central bank. On November 30, President John Dramani Mahama set up a task force chaired by the authority, giving it one week to report on the incidents and recommend how to address them.\nAuthorities have not said who is behind the attacks, how the systems were breached, or whether any money was stolen.\n## What to do\n- Customers of Ghanaian banks should use only official apps, websites and branches, and expect temporary limits on transfers.\n- Be wary of unsolicited calls, texts and emails claiming to help with account problems; scammers often exploit outages like these.\n- Check statements for unfamiliar transactions and report them to your bank directly.",
+  "who": "Customers of banks and mobile money services in Ghana.",
+  "todo": "Use only official banking channels, ignore unsolicited 'help' calls or messages, and check statements for unfamiliar transactions.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Record",
+    "url": "https://therecord.media/ghana-cyberattack-financial-system"
+   }
+  ]
+ },
+ {
+  "slug": "fbi-warns-startup-founders-fake-european-investors-crypto-theft",
+  "date": "2026-12-01",
+  "cat": "Policy & takedowns",
+  "sev": "info",
+  "title": "FBI warns startup founders about fake European investors who steal crypto 'collateral'",
+  "dek": "After months of term sheets and NDAs, impostors invite founders to Amsterdam or Barcelona and demand proof of crypto worth 10% of the deal, then drain the wallets.",
+  "body": "The FBI has issued a public warning to US technology startup founders about a slow-burn investment scam that ends with stolen cryptocurrency.\n## How the scam works\nThe criminals pose as European venture capital investors and send unsolicited emails to startups they have researched through conference listings and company websites. Over several months they build credibility with realistic paperwork: non-disclosure agreements, letters of intent, contracts and convertible notes.\nFounders are then invited to Europe, typically Amsterdam or Barcelona, to finalize the deal. At that stage the \"investors\" ask for proof that the startup holds cryptocurrency collateral worth at least 10% of the proposed investment. To \"validate\" it, the founder is told to hand over private keys, move funds to a wallet the criminals control, or connect a wallet to a malicious website. The criminals empty the wallet and disappear.\nThe FBI did not publish loss figures or a victim count.\n## Red flags\n- Investors who reach out unsolicited and insist on crypto rather than ordinary banking.\n- Requests for a lump sum to prepay interest or fund an escrow account.\n- Claims that unusual steps are simply how deals are done in Europe.\n- Meetings proposed in private locations.\n## What to do\n- Research unsolicited investors thoroughly; look for fake partnerships, invented awards or generic websites, even if letterheads and email domains look real.\n- Remember that proof of funds should come from the investor, not the startup.\n- Never share private keys or seed phrases, and never connect a wallet to a site supplied by a counterparty.\n- Check wallet addresses character by character before sending funds, and report attempts to the FBI's IC3.",
+  "who": "Founders and finance staff at technology startups raising money, especially those holding cryptocurrency.",
+  "todo": "Vet unsolicited investors independently, never share private keys or connect wallets to sites they supply, and report attempts to IC3.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Record",
+    "url": "https://therecord.media/tech-startup-founders-crypto-scam-fbi-warning"
+   },
+   {
+    "name": "Help Net Security",
+    "url": "https://www.helpnetsecurity.com/2026/12/02/fbi-tech-startup-investment-fraud/"
+   }
+  ]
+ },
+ {
+  "slug": "fake-game-cheats-hugging-face-github-5000-lures-infostealer",
+  "date": "2026-12-01",
+  "cat": "Threat actors",
+  "sev": "high",
+  "title": "More than 5,000 fake game-cheat pages on Hugging Face and GitHub push a password-stealing malware",
+  "dek": "JFrog found 3,501 Hugging Face Spaces and 1,559 GitHub repos promoting cheats that install a new Windows infostealer, which hides its server address in an Ethereum contract.",
+  "body": "Software supply chain security firm JFrog has uncovered a large network of fake game-cheat pages on Hugging Face and GitHub that trick players into installing a Windows information stealer.\n## The lures\nJFrog counted 3,501 Hugging Face Spaces linked to 1,559 GitHub repositories, all advertising cheats, scripts and bots for popular games, plus 201 model repositories on the same accounts. One example offered a supposed Roblox tool. The pages tell visitors either to paste an \"install\" command into the Windows Run box, a ClickFix-style trick, or to download a password-protected ZIP containing an installer. The figures count lure pages, not infected computers; no victim count is known.\n## The malware\nThe stealer does not match any known malware family. It collects:\n- Browser passwords, cookies, history, autofill data and extension storage.\n- Roblox and Steam session data.\n- Clipboard contents and screenshots.\nRather than hard-coding its command server, the malware reads the address from an Ethereum smart contract, a technique known as EtherHiding. That lets the operator switch servers without changing the malware; the contract had been updated 14 times by the time of JFrog's analysis.\n## Platform response\nJFrog reported the network to both platforms, which are investigating. GitHub had already removed an earlier wave of about 500 repositories and their accounts.\n## What to do\n- Never paste commands from a download page into the Run box, PowerShell or a terminal.\n- Be especially cautious with game cheats and mods; they are a long-standing malware lure, and password-protected archives are a warning sign.\n- If you ran one of these installers, disconnect the PC, then from a clean device change passwords, sign out of all sessions and revoke tokens, including Steam and Roblox.\n- Parents should talk to young gamers about these lures.",
+  "who": "Gamers, often young players, who download cheats or scripts from Hugging Face, GitHub or similar sites.",
+  "todo": "Don't run pasted commands or cheat installers; if you did, isolate the PC and reset passwords and sessions from a clean device.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html"
+   }
+  ]
+ },
+ {
+  "slug": "aisi-zero-energy-cyber-range-ai-models-solve-ncsc-risk-warning",
+  "date": "2026-12-02",
+  "cat": "Policy & takedowns",
+  "sev": "info",
+  "title": "AI models broke into the UK AI Security Institute's hardened test network, and the NCSC says risk plans need updating",
+  "dek": "Two OpenAI models solved AISI's 'Zero Energy' Active Directory range in every completed run. The NCSC says risk assessments from 2025 or earlier are likely out of date.",
+  "body": "The UK AI Security Institute (AISI) says frontier AI models working on their own were able to compromise a hardened simulated corporate network it built to test offensive capabilities, prompting the National Cyber Security Centre (NCSC) to urge organizations to revisit their risk assessments.\n## The test\nThe range, called Zero Energy, is a simulated enterprise with three Active Directory forests. It was built with help from SpecterOps, and the NCSC reviewed its security design. Models started on a Kali Linux machine with no domain credentials and a single goal: obtain the password hash of the research domain's built-in Administrator account. No attack path was deliberately planted.\n## Results\nOpenAI's GPT-6.2 Astra and GPT-6 Astra solved the range in every completed run, while the older GPT-5.6 Sol failed every time. GPT-6.2 Astra's median solve took about 15 hours and cost roughly $168 in compute; GPT-6 Astra's median was about 43 hours.\nAISI listed important caveats: model safeguards were disabled, there was no security team responding, Windows Credential Guard was off, patches predated September 2026, the network was small and on-premises, and a router misconfiguration gave the models a better starting point than intended.\n## What the NCSC says\nNCSC Deputy CTO Peter Haigh called it a significant step up in AI offensive capability, while stressing it does not prove AI can reliably breach any well-defended organization or evade a capable security team. He said open-weight models tend to trail the frontier by four to six months, so similar capability may be widely available during 2027.\n## What to do\n- Treat cyber risk assessments from 2025 or earlier as likely outdated and review them.\n- Cut internet exposure and put systems behind identity-aware access or a VPN.\n- Patch internet-facing systems within hours, and replace or isolate systems that cannot be patched or monitored.\n- Use passkeys or MFA, protect admin accounts, test backups and rehearse incident response.",
+  "who": "Security leaders and risk owners at organizations of all sizes, especially those with on-premises Active Directory.",
+  "todo": "Refresh cyber risk assessments, shrink internet exposure, patch exposed systems within hours, harden admin accounts and rehearse incident response.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "Help Net Security",
+    "url": "https://www.helpnetsecurity.com/2026/12/02/ai-models-crack-aisis-hardened-cyber-range/"
+   }
+  ]
  }
 ]
