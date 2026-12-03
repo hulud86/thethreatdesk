@@ -4191,5 +4191,260 @@
     "url": "https://www.helpnetsecurity.com/2026/12/02/ai-models-crack-aisis-hardened-cyber-range/"
    }
   ]
+ },
+ {
+  "slug": "nsa-urges-immediate-post-quantum-migration-ai-cryptography-discoveries",
+  "date": "2026-12-02",
+  "cat": "Policy & takedowns",
+  "sev": "info",
+  "title": "NSA tells national security system owners to speed up post-quantum migration after AI firms disclose cryptography findings",
+  "dek": "The NSA says private disclosures by frontier AI companies threaten cryptography, while a joint NSA, CISA and ONCD statement says there is no immediate, widespread threat to today's encryption.",
+  "body": "The US National Security Agency has told owners, operators and vendors of National Security Systems to accelerate their move to post-quantum cryptography right away, citing private disclosures from frontier AI companies about new findings in cryptography.\nIn a separate joint statement, the NSA, CISA and the Office of the National Cyber Director said the advances do not pose an immediate and widespread threat to the cryptography in use today. Neither statement named the algorithms involved, the companies that made the disclosures, or what exactly was found.\n## Industry backing\nEight companies (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle) publicly backed the guidance and urged organizations to adopt NIST's post-quantum standards. Cloudflare CEO Matthew Prince said his company had been briefed and called the matter a big deal, but said details cannot yet be shared.\nEarlier in the week Anthropic published research describing a new quantum algorithm against the module-lattice problems behind ML-KEM and ML-DSA. It is not confirmed whether that is what the government warning refers to. An independent panel of cryptographers, Cloudflare and the UK NCSC all said that research does not affect deployed systems, because it would still need a large quantum computer and enormous computation.\n## Why act now\nThe core argument is \"harvest now, decrypt later\": adversaries can record encrypted traffic today and decrypt it once they have the means. Migration cannot protect data that has already been captured.\n## What the NSA wants\n- Make CNSA 2.0 a requirement in every new purchase.\n- Inventory where public-key encryption, signatures and firmware validation are used.\n- Plan replacements for equipment that cannot switch algorithms, and design for future algorithm changes.\n- Build quantum-resistant firmware signing and hardware roots of trust in at purchase.\n- In the meantime, move TLS services to TLS 1.3 with post-quantum key exchange where available.",
+  "who": "Operators and vendors of US National Security Systems, federal agencies, and any organization protecting data that must stay secret for years.",
+  "todo": "Inventory public-key cryptography, require post-quantum support (CNSA 2.0 or NIST ML-KEM/ML-DSA) in new purchases, enable hybrid post-quantum TLS 1.3, and plan replacements for hardware that can't be upgraded.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html"
+   },
+   {
+    "name": "The Record",
+    "url": "https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance"
+   }
+  ]
+ },
+ {
+  "slug": "jetbrains-teamcity-cve-2026-136858-build-agent-impersonation",
+  "date": "2026-12-02",
+  "cat": "Vulnerabilities",
+  "sev": "critical",
+  "title": "Critical TeamCity flaw lets unauthenticated attackers impersonate build agents and tamper with builds",
+  "dek": "CVE-2026-136858 (CVSS 9.1) affects every on-premises TeamCity version. JetBrains has fixed releases and a patch plugin, and reports no exploitation so far.",
+  "body": "JetBrains has patched a critical authentication bypass in on-premises TeamCity, its CI/CD server, that lets an attacker pose as a legitimate build agent without any account or credentials.\nThe flaw, tracked as CVE-2026-136858 with a CVSS score of 9.1, can be exploited by anyone who can reach the TeamCity server over HTTP or HTTPS. Researcher Jiawei Guo reported it on November 24.\n## What an attacker could do\nBy impersonating an authorized agent, an attacker could push out a real agent and take over its builds. From there they could collect credentials and other secrets handed to the agent, fake build results, or publish tampered artifacts. Any downstream build that consumes those artifacts could then run the attacker's code, which makes this a software supply chain risk as well as a server compromise.\n## Affected and fixed versions\nAll on-premises TeamCity versions are affected. TeamCity Cloud customers do not need to do anything. Fixes are in 2026.1.7, 2026.2.3 and 2026.3. For servers that cannot be restarted right away, JetBrains offers a security patch plugin for TeamCity 2021.2 and later.\nJetBrains says it has seen no evidence of exploitation. TeamCity servers are a known target, though: CISA reported that a different critical TeamCity bug, CVE-2026-63077, was exploited in attacks about four months ago.\n## What to do\n- Upgrade to 2026.1.7, 2026.2.3, 2026.3 or later, or apply the patch plugin.\n- At the reverse proxy, allow requests to /app/agents and its subpaths only from the IP addresses your build agents use, including cloud agent egress and NAT gateways.\n- Review recently registered agents and recent build artifacts for anything unexpected.",
+  "who": "Organizations running self-hosted JetBrains TeamCity servers, especially ones reachable from the internet.",
+  "todo": "Upgrade to TeamCity 2026.1.7, 2026.2.3 or 2026.3 (or install the security patch plugin), and restrict /app/agents to known build agent IP addresses.",
+  "cves": [
+   "CVE-2026-136858"
+  ],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html"
+   }
+  ]
+ },
+ {
+  "slug": "iran-cyberav3ngers-plc-campaign-us-uk-water-energy-unit-42",
+  "date": "2026-12-03",
+  "cat": "Threat actors",
+  "sev": "high",
+  "title": "Iran-linked CyberAv3ngers group widens its attacks on exposed PLCs at US and UK water and energy sites",
+  "dek": "Unit 42 says the IRGC-linked group moved from opportunistic defacements to a methodical multi-vendor campaign that can alter PLC logic and tamper with operator displays.",
+  "body": "A pro-Iranian hacking group has stepped up a long-running campaign against internet-exposed industrial control systems at water, wastewater and energy organizations in the US and UK, according to Palo Alto Networks' Unit 42.\nUnit 42 tracks the cluster as TGR-STA-1128. It is better known as CyberAv3ngers and also goes by names including Bauxite, GreenJuliett, Hydro Kitten and UNC5691. Researchers have tied it to the Shahid Kaveh group, which operates under Iran's Islamic Revolutionary Guard Corps.\n## From defacements to deliberate tampering\nIn late 2023 the group mostly defaced operator screens with political messages. Unit 42 says that between February 2025 and August 2026 it moved from tools for a single vendor to tools that work across several major PLC makers. It connects using normal industrial protocols to blend in, then can pull project files, change or delete controller logic, and manipulate HMI and SCADA displays.\nThe group also scans widely, including active Common Industrial Protocol traffic aimed at state and local government, healthcare and higher education networks. It runs layered infrastructure on rented European VPS servers and sets up replacement servers months in advance.\n## AI in the attack chain\nRecorded Future reports the group has begun using AI to find exposed devices, test credentials and write scripts. Its infrastructure hosted a LiteLLM setup that talked to Claude through an anonymizing network.\nThe same actor has been linked to this autumn's attacks on supermarket refrigeration controllers in France and to scanning of Fortinet firewalls across the Middle East.\n## What to do\n- Take PLCs and HMIs off the public internet, or put them behind a VPN with MFA.\n- Change default and shared passwords on controllers and engineering software.\n- Keep offline copies of PLC project files so logic changes can be detected and reversed.\n- Watch for unexpected programming or CIP traffic from outside the plant network.",
+  "who": "Water, wastewater and energy utilities in the US and UK, and anyone with internet-reachable PLCs or HMIs.",
+  "todo": "Remove PLCs and HMIs from direct internet exposure, change default credentials, keep verified backups of controller logic, and alert on unexpected programming traffic.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html"
+   }
+  ]
+ },
+ {
+  "slug": "android-december-2026-security-update-85-flaws-mpeg2-ims",
+  "date": "2026-12-01",
+  "cat": "Vulnerabilities",
+  "sev": "high",
+  "title": "Android's December update fixes 85 flaws, including video decoder and IMS bugs that need no user interaction",
+  "dek": "Google's Android 17 QPR2 notes list 85 fixes. Two remote code execution bugs need no user action, and Google says none is known to be exploited.",
+  "body": "Google has started rolling out Android's December security update, with the Android 17 QPR2 notes listing 85 vulnerabilities. Devices are covered once they report a security patch level of 2026-12-01 or later.\n## The flaws to watch\nThree high-rated flaws in the System component could let an attacker run code without the user doing anything:\n- CVE-2026-59024, a logic error in the MPEG-2 video decoder that can write outside memory bounds. CISA scored it 9.8.\n- CVE-2026-59039, a race condition in the IP Multimedia Subsystem (IMS) that carriers use for calling. CISA scored it 8.1, noting high attack complexity.\n- CVE-2026-49928, an integer overflow that can only be triggered by someone nearby.\nGoogle rated just one flaw critical: CVE-2026-45530, a permission bypass in the code that reads APEX update packages. It needs local access. CISA also gave a 9.8 score to CVE-2026-58897, a remote permission bypass. Google and CISA rate differently, so their severities don't always match.\nGoogle says it has no reports of any of the new flaws being exploited, and none appeared in CISA's Known Exploited Vulnerabilities catalog at the time of writing.\n## Rollout\nQPR2 reached supported Pixels early, on November 10, but with a November patch level, so it isn't clear those builds include every fix. Google lists 23 Pixel models, from the Pixel 6a to the Pixel 11 Pro Fold. Other manufacturers will ship the fixes over the coming months.\nThe release also adds optional Advanced Protection features, such as USB protection and a setting that stops phones automatically rejoining unsecured Wi-Fi networks.\n## What to do\n- Check Settings for a security patch level of 2026-12-01 or later, rather than relying on the Android version number.\n- Install the update as soon as your manufacturer offers it.\n- On high-risk devices, consider turning on Advanced Protection.",
+  "who": "Android phone and tablet users, and IT teams managing Android fleets.",
+  "todo": "Install the December update and confirm a security patch level of 2026-12-01 or later.",
+  "cves": [
+   "CVE-2026-59024",
+   "CVE-2026-59039",
+   "CVE-2026-49928",
+   "CVE-2026-45530",
+   "CVE-2026-58897"
+  ],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html"
+   },
+   {
+    "name": "Help Net Security",
+    "url": "https://www.helpnetsecurity.com/2026/12/02/android-advanced-protection-features-update/"
+   }
+  ]
+ },
+ {
+  "slug": "hpe-networking-central-on-premises-13-critical-flaws-hard-coded-credentials",
+  "date": "2026-12-02",
+  "cat": "Vulnerabilities",
+  "sev": "critical",
+  "title": "HPE patches 13 critical flaws in Networking Central On-Premises, two rated a perfect 10",
+  "dek": "Hard-coded credentials in HPE Networking Central On-Premises 2.5.8.12 and earlier could give attackers full SSH admin access. Version 2.5.8.13 fixes all 13 bugs.",
+  "body": "HPE has released Networking Central On-Premises (COP) 2.5.8.13 to fix 13 serious vulnerabilities, two of which carry the maximum CVSS score of 10.0. Every flaw is rated 8.3 or higher.\nNetworking Central On-Premises is the self-hosted version of HPE's network management platform, used to configure and monitor fleets of switches, access points and gateways. That makes a takeover of the appliance especially damaging, since it controls the devices it manages.\n## The worst bugs\n- CVE-2026-137285 (10.0): hard-coded credentials let an unauthenticated attacker log in over SSH with full administrative control.\n- CVE-2026-137286 (10.0): another hard-coded credential flaw that lets a remote attacker read or change sensitive data.\n- CVE-2026-137289 (9.8): insecure deserialization in an API endpoint that allows authentication bypass and access to data on the system and nearby hosts.\n- CVE-2026-137295 (9.1): broken authentication that lets an unauthenticated attacker change the configuration of managed devices.\nThe rest include further authentication bypasses, command injection, privilege escalation, SSRF and CSRF issues. A third hard-coded credential bug, CVE-2026-137294, is rated 9.1.\nHPE says it found the flaws itself and knows of no exploitation. It still urged customers to upgrade as soon as possible, citing the flaws' complexity, breadth and impact.\n## What to do\n- Upgrade every COP instance running 2.5.8.12 or earlier to 2.5.8.13.\n- Put the CLI and web management interfaces on a dedicated management VLAN or layer 2 segment.\n- Add firewall rules to limit who can reach the appliance, and turn on accounting so admin activity is logged.",
+  "who": "Organizations running HPE Networking Central On-Premises version 2.5.8.12 or earlier.",
+  "todo": "Upgrade to 2.5.8.13 and restrict management interfaces to a dedicated, firewalled admin network.",
+  "cves": [
+   "CVE-2026-137285",
+   "CVE-2026-137286",
+   "CVE-2026-137287",
+   "CVE-2026-137288",
+   "CVE-2026-137289",
+   "CVE-2026-137290",
+   "CVE-2026-137291",
+   "CVE-2026-137292",
+   "CVE-2026-137293",
+   "CVE-2026-137294",
+   "CVE-2026-137295",
+   "CVE-2026-137296",
+   "CVE-2026-137297"
+  ],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html"
+   }
+  ]
+ },
+ {
+  "slug": "django4shell-cve-2026-124827-geodjango-rasterfield-rce",
+  "date": "2026-12-02",
+  "cat": "Vulnerabilities",
+  "sev": "critical",
+  "title": "Django4Shell: a GeoDjango flaw lets a staff user write files and run code on the server",
+  "dek": "CVE-2026-124827 (CVSS 9.0) is the third fix in a row for GeoDjango raster handling. Django 6.1.4, 6.0.11 and 5.2.20 close it along with six other bugs.",
+  "body": "The Django project has shipped security releases fixing seven vulnerabilities, led by a critical GeoDjango bug that researcher Mohamed K. Fathy of Robusta Technology Group has named Django4Shell.\n## How it works\nCVE-2026-124827, rated 9.0, sits in the RasterField assignment path of django.contrib.gis. A crafted JSON raster body lets an attacker pick the file path, name and content of a file written on the server. Writing a sitecustomize.py file into the worker's directory, for example, makes Python run it the next time the interpreter starts, with the web server's privileges. From there an attacker could read secrets and environment variables, change data, or move deeper into the network. No database write is needed.\nThis is the third round of fixes in the same area. An August flaw (CVE-2026-15307) allowed file writes through raster parsing, October's fix for it was incomplete (CVE-2026-87890), and the October protections in turn missed the RasterField assignment path.\n## Who is exposed\nThe main hurdle is that the attacker needs staff-level access. Beyond that, Fathy says most conditions are met by default: the app must use GeoDjango with a RasterField model, that field must be exposed through a ModelForm, writable serializer or the default admin, and the server's GDAL build must include the common EHdr driver. GIS-heavy sites in government, mapping, agriculture and environmental work are the most likely to qualify.\nNo exploitation has been reported.\n## Other fixes\nThe same releases address SQL injection in range and in lookups (CVE-2026-132092), possible XSS in the truncatechars_html filter (CVE-2026-115868) and cache poisoning via dot segments in request paths (CVE-2026-125673).\n## What to do\n- Upgrade to Django 6.1.4, 6.0.11 or 5.2.20.\n- Check whether any RasterField is exposed in the admin or forms, and audit who holds staff accounts.",
+  "who": "Developers and operators of Django applications, especially GeoDjango sites with RasterField models exposed in the admin or forms.",
+  "todo": "Upgrade to Django 6.1.4, 6.0.11 or 5.2.20, and review which accounts have staff access.",
+  "cves": [
+   "CVE-2026-124827",
+   "CVE-2026-132092",
+   "CVE-2026-115868",
+   "CVE-2026-125673"
+  ],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html"
+   }
+  ]
+ },
+ {
+  "slug": "microsoft-cyberstrikeai-isp-intrusion-three-servers-13-minutes",
+  "date": "2026-12-02",
+  "cat": "Threat actors",
+  "sev": "high",
+  "title": "Microsoft: attackers using an AI pentest console hit three ISP servers with web shells in 13 minutes",
+  "dek": "Microsoft tied the intrusion to an attacker-run CyberStrikeAI instance. Subscriber records were queried about seven minutes in, and the actor has since switched to a modified ARTEX.",
+  "body": "Microsoft Threat Intelligence has described a fast-moving intrusion at an unnamed internet service provider in which the attacker planted PHP web shells on three peer servers within 13 minutes, adjusting tactics each time something failed.\n## How it unfolded\nThe attack began on a custom PHP application on a Linux server. After quick reconnaissance, the intruder pulled database credentials from the application's configuration and reused the app's own database helper to run queries against another host. About seven minutes after the first recorded command, they were querying subscriber records, including names, addresses, phone numbers, account IDs and identifiers tied to customer equipment.\nThey then found an upload handler, used it to drop web shells on other servers, and, when direct outbound connections were blocked, built an internal relay through a peer that could reach the internet. Data theft, spreading and relay setup often ran in parallel.\n## The AI link\nThe compromised hosts talked to infrastructure serving a CyberStrikeAI console, an AI-driven penetration testing platform that ThreatBook recently withdrew after criminals abused it. Microsoft says this ties the operation to an attacker-controlled instance, but it cannot tell how work was split between the human and the AI, and it found no evidence the attack was fully autonomous. In the past month the same actor replaced that console with a modified ARTEX build branded \"Hounded.\"\nMicrosoft has seen seven other intrusions with a similar rapid, trial-and-error pattern against targets including a government body, a rail operator, a payment provider and a university. It stresses these share a style, not a confirmed attacker.\n## Takeaway\nThe techniques themselves were familiar. What changed was the speed, which leaves defenders minutes rather than days to respond.\n- Keep secrets out of application config files where possible, and limit what app database accounts can reach.\n- Lock down file upload handlers and alert on new PHP files in web directories.\n- Restrict outbound and server-to-server traffic so relays are harder to build.",
+  "who": "ISPs, telecoms and any organization running internet-facing custom web applications on Linux.",
+  "todo": "Harden upload handlers, restrict database credentials and east-west traffic, and alert on new web shells and unusual subscriber-data queries.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html"
+   }
+  ]
+ },
+ {
+  "slug": "lapdogs-chinese-orb-proxy-network-resurfaces-uat-7810",
+  "date": "2026-12-03",
+  "cat": "Threat actors",
+  "sev": "info",
+  "title": "Twice-exposed Chinese relay network LapDogs rebuilt itself within a month, and reused file names gave it away",
+  "dek": "Dakota State University researchers tracked the China-linked UAT-7810 proxy network to new servers, including two hosted in Nanjing, and reported them to the FBI.",
+  "body": "A Chinese operational relay box (ORB) network that security firms have exposed twice was back online on new servers within about a month, according to Dakota State University researchers Adam Dorian Wong and Cody Welu.\nORB networks chain together hijacked home routers, IoT devices and rented servers so that state-linked hackers can hide where their traffic really comes from. Victims only see the last hop.\n## Background\nSecurityScorecard first documented the network, called LapDogs, in 2025 after tracing a self-signed certificate made to look like it belonged to the Los Angeles Police Department. It led to a backdoor called ShortLeash running on more than 1,000 nodes. In July 2026 Cisco Talos attributed the network with high confidence to a China-linked group it tracks as UAT-7810, which builds relay infrastructure that other groups use. Talos also found a newer backdoor, LONGLEASH, that mainly targets unpatched Ruckus wireless routers.\n## How it was found again\nAfter the servers Talos identified went quiet this summer, the researchers searched Hunt.io's archive of open directories for a file name seen on one of the old servers. That turned up one new server, which led to several more. The operators also kept habits such as web services on unusual ports and familiar exploit scripts and proxy configs.\nThe servers held Mimikatz, the exploit code behind the 2017 WannaCry outbreak, SSH keys, FTP logins and tunnelling tools, with some Chinese-language comments. The researchers said the setup was gradually reaching full operating capability.\n## Attribution clues\nTwo servers sat on a network run by a Nanjing hosting company located close to the Jiangsu office of China's Ministry of State Security and a PLA Cyberspace Force base. The researchers believe UAT-7810 may be a contractor for the Jiangsu office, though this rests on location evidence. They reported the servers to the FBI's IC3.\n## Takeaway\n- Blocking IP addresses alone won't stop ORB-based activity, since operators rotate them.\n- Patch and replace end-of-life edge devices such as Ruckus routers, which these networks recruit.",
+  "who": "Defenders tracking Chinese state-linked activity, and owners of internet-facing routers and IoT devices that relay networks recruit.",
+  "todo": "Patch or retire exposed edge devices such as Ruckus routers, and hunt on behaviors and file artifacts rather than relying on IP blocklists.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "Help Net Security",
+    "url": "https://www.helpnetsecurity.com/2026/12/03/chinese-orb-proxy-network-rebuilt/"
+   }
+  ]
+ },
+ {
+  "slug": "sophos-enterprise-ransomware-2026-median-demand-2-million-comparitech-november-record",
+  "date": "2026-12-03",
+  "cat": "Ransomware",
+  "sev": "info",
+  "title": "Enterprise ransom demands nearly double to a $2 million median as November sets a record for attacks",
+  "dek": "Sophos says enterprise ransom demands nearly doubled and encryption is rising again. Comparitech counted 1,122 ransomware attacks in November, an all-time monthly high.",
+  "body": "Two new reports paint a picture of ransomware getting more expensive for large companies and more frequent overall.\n## Sophos: bigger demands for enterprises\nSophos' State of Ransomware in Enterprise 2026 report finds the median ransom demand against enterprises nearly doubled to $2 million, while the median payment reached $1.54 million, the highest in three years. Demands and payments fell for mid-sized organizations.\nAttackers encrypted data in more than half of enterprise incidents, and the share of attacks involving encryption rose after two years of decline. Attacks combining encryption and data theft also increased.\nCompromised credentials were the most common way in, followed by malicious email, phishing and exploited vulnerabilities. Almost every enterprise breached through stolen credentials had some form of MFA, yet attackers still encrypted data at about two-thirds of them. Most firms said their firewalls spotted the attack before ransomware was deployed, but about half of those still ended up with encrypted data.\nOn the positive side, recovery got faster for the second year running, averaging just under three weeks, and about two-thirds of victims with encrypted data used backups. Just over half paid and got data back, with some using both methods. Median recovery costs, excluding ransoms, doubled.\n## Comparitech: a record November\nSeparately, Comparitech counted 1,122 ransomware attacks in November 2026, an all-time monthly high, with notable increases in healthcare, finance, legal and retail. It said ransomware groups had made more than 120 claims in the first day or so of December.\n## What to do\n- Treat MFA as necessary but not sufficient: use phishing-resistant methods and monitor for token and session theft.\n- Make sure firewall and EDR alerts lead to fast containment, not just detection.\n- Test offline or immutable backups and restoration times regularly.",
+  "who": "Large enterprises, security leaders and incident response teams planning for ransomware.",
+  "todo": "Move to phishing-resistant MFA, make sure detections trigger quick containment, and regularly test backup restores.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "Help Net Security",
+    "url": "https://www.helpnetsecurity.com/2026/12/03/sophos-enterprise-ransomware-recovery-report/"
+   },
+   {
+    "name": "The Record",
+    "url": "https://therecord.media/accenture-foxconn-ransomware-cyber"
+   }
+  ]
+ },
+ {
+  "slug": "foxconn-accenture-confirm-breaches-whitearmor-inc-ransomware-claims",
+  "date": "2026-12-02",
+  "cat": "Ransomware",
+  "sev": "high",
+  "title": "Foxconn and Accenture confirm breaches after the WhiteArmor and INC ransomware gangs claim attacks",
+  "dek": "WhiteArmor says it took 12 GB from Foxconn and wants $15 million. INC claims 35 GB from Accenture, which says the incident was limited to a single environment.",
+  "body": "Electronics maker Foxconn and consulting giant Accenture have both acknowledged security incidents after ransomware groups listed them on leak sites this week.\n## Foxconn\nThe WhiteArmor gang, which surfaced in November and recently claimed an attack on shipping firm Maersk, posted Foxconn on its leak site on November 30. It says it stole 12 GB of data about employees, suppliers and factories and is demanding $15 million.\nFoxconn said it is aware of the claims. It said no malicious encryption of its systems has been detected, compromised servers have been secured, the vulnerabilities involved have been patched, and IT services are running normally. It expects no material effect on its finances or business.\nIt is not the company's first incident. An earlier ransomware attack in 2026 disrupted production at North American factories, and its semiconductor unit was hit by LockBit in 2024.\n## Accenture\nAccenture confirmed a recent data breach and said it is investigating claims by the INC ransomware group, which says it took 35 GB of data on employees and network infrastructure. A spokesperson said the incident was confined to a single environment, with no evidence of wider impact on Accenture or client systems.\nINC has a long list of victims since 2024, including Yamaha Motor, Xerox and the State Bar of Texas.\n## Context\nBoth claims came as Comparitech reported a record 1,122 ransomware attacks in November. Neither company's claimed data has been independently verified.\n## What to do\n- Foxconn and Accenture employees, suppliers and clients should watch for targeted phishing that uses details from the stolen data.\n- Companies that work with either firm should ask whether shared systems or credentials were involved.",
+  "who": "Employees, suppliers and clients of Foxconn and Accenture.",
+  "todo": "Watch for targeted phishing, rotate any credentials shared with either company, and ask your account contacts whether your data was involved.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Record",
+    "url": "https://therecord.media/accenture-foxconn-ransomware-cyber"
+   }
+  ]
+ },
+ {
+  "slug": "init-cloud-solutions-cyberattack-deutschlandticket-transit-apps-down",
+  "date": "2026-12-02",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "Suspected cyberattack on vendor INIT knocks out the Deutschlandticket app and other German transit apps for a week",
+  "dek": "Passengers in Berlin, Dresden, Bielefeld, Mainz and elsewhere couldn't buy or show mobile tickets. INIT hasn't said whether passenger data was taken.",
+  "body": "Several German public transport apps, including the Deutschlandticket app, have been out of action for nearly a week after a security incident at the vendor that runs their ticketing platform.\nINIT Cloud Solutions said it spotted irregularities in its IT infrastructure on November 25 and isolated the affected systems. It confirmed a security incident on December 1, said it is working around the clock to restore service, and said it will only reopen the platform once it can be run securely. It gave no timeline.\n## Who is affected\nTransit operators in Berlin and Brandenburg (the VBB association), Bielefeld, Dresden and Mainz, the municipal operator in Dormagen, the Ludwigslust-Parchim district and several smaller regional networks have been affected. INIT has not published a full list, citing confidentiality agreements with customers.\nPassengers could not log in, buy mobile tickets, open tickets they had already bought, or renew some monthly subscriptions. In Bielefeld the outage also hit some physical ticket sales and the city's bike rental system.\n## Data and cause unclear\nINIT has not said how attackers got in, who they are, whether ransomware was involved, or whether customer data was taken. German outlet Heise, citing several sources, reported that personal information may have been accessed. Ludwigslust-Parchim said its provider found no sign that personal data had leaked.\n## What passengers should do\n- Use ticket machines, ticket offices or other operators' apps until service returns.\n- Check your operator's guidance: some are accepting subscription emails plus photo ID and offering to cancel fines.\n- Be wary of emails or texts about refunds or ticket problems that ask you to log in or pay, since scammers often exploit outages like this.",
+  "who": "Passengers using the Deutschlandticket app and other German transit apps built on INIT's platform, and the operators that use it.",
+  "todo": "Use machines, offices or other apps for tickets, follow your operator's guidance on fines, and ignore unexpected refund or login messages.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Record",
+    "url": "https://therecord.media/germany-transit-cyberattack-ticketing-system-disrupted"
+   }
+  ]
+ },
+ {
+  "slug": "bazaarvoice-breach-dm-noel-leeming-customer-order-data",
+  "date": "2026-12-01",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "Breach at review platform Bazaarvoice exposes order data of dm and Noel Leeming customers",
+  "dek": "Attackers accessed names, emails, order numbers and order values between October 15 and 22. Bazaarvoice says many retailers worldwide were affected.",
+  "body": "Bazaarvoice, the Texas company whose software powers star ratings and customer reviews on many online stores, has suffered a breach that exposed data from retailers and brands that use it. Bazaarvoice says numerous companies worldwide were affected.\n## dm in Germany and Central Europe\nGerman drugstore chain dm says attackers accessed data on its online customers between October 15 and 22, 2026. For German customers this includes first names, email addresses, order numbers and order values. In Austria and the Czech Republic, last names were exposed too. Passwords and payment details were not affected, and dm says its own systems were not attacked.\nBazaarvoice told dm it has blocked the attackers and is investigating with outside specialists. dm has demanded a full investigation, is considering filing a criminal complaint, and says it has no concrete evidence the data has been misused.\n## Noel Leeming in New Zealand\nElectronics retailer Noel Leeming says names, email addresses, order numbers, amounts paid and partial IP addresses were exposed. Phone numbers, delivery addresses, passwords and payment data were not. Customers didn't need to have written a review: because Bazaarvoice emails buyers on retailers' behalf to ask for reviews, anyone who ordered online could be included. Noel Leeming has stopped sharing customer data with Bazaarvoice and notified New Zealand's privacy regulator.\n## Why it matters\nOrder numbers and amounts are exactly the details that make fake \"problem with your order\" emails convincing. Expect more retailers to notify customers as Bazaarvoice's investigation continues.\n## What to do\n- Treat emails about recent orders, refunds or reviews with caution, even when they quote a real order number.\n- Don't enter passwords or card details from links in such emails. dm says it never asks for them by email.\n- Retailers using Bazaarvoice should ask what data of theirs was accessed and review what they share.",
+  "who": "Online customers of dm (Germany, Austria, Czech Republic), Noel Leeming and other retailers that use Bazaarvoice for reviews.",
+  "todo": "Be suspicious of order or refund emails quoting real order details, and never enter passwords or card numbers from email links.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "Help Net Security",
+    "url": "https://www.helpnetsecurity.com/2026/12/01/bazaarvoice-data-breach-dm/"
+   }
+  ]
  }
 ]
