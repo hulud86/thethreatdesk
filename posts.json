@@ -4446,5 +4446,272 @@
     "url": "https://www.helpnetsecurity.com/2026/12/01/bazaarvoice-data-breach-dm/"
    }
   ]
+ },
+ {
+  "slug": "woolworths-breach-14-million-customer-database-everyday-rewards",
+  "date": "2026-12-04",
+  "cat": "Breaches",
+  "sev": "critical",
+  "title": "Woolworths says hackers breached a customer database holding data on 14 million Australians",
+  "dek": "Names, birth dates, home addresses, contact details and Everyday Rewards card numbers were exposed. Woolworths has restricted the Rewards app and website and says no ransom demand has arrived.",
+  "body": "Woolworths Group, Australia's largest supermarket chain, told the Australian Securities Exchange on December 4 that cybercriminals had broken into a database containing information on about 14 million customers. The company is still working out exactly how many people are affected, and says the database has been contained.\n## What was exposed\nAccording to Woolworths, the database held full names, dates of birth, home addresses, email addresses, phone numbers and Everyday Rewards loyalty card numbers. The company says credit card details, bank information and passwords were not affected.\nAs a precaution, Woolworths has restricted access to the Everyday Rewards app and website. Shopping in stores and online continues. Chief executive Amanda Bardwell apologised to customers at a press conference.\n## Response\nWoolworths says it has not received a ransom demand and that its policy is not to pay ransoms. It has notified the Australian Cyber Security Centre and the Office of the Australian Information Commissioner, and is investigating with outside security specialists. The company has not said how the attackers got in or when the intrusion began, and no group has publicly claimed it.\n## Why it matters\nIf the full figure holds, this would rank alongside the 2023 Latitude Financial breach as the largest in Australia's history, ahead of MediSecure and Optus. The combination of birth dates, home addresses and phone numbers is exactly what scammers use to sound legitimate, and loyalty card numbers can be abused to drain points. Woolworths apologised in November to customers whose gift cards were drained, but no link between that and this breach has been established.\n## What to do\n- Expect scam calls, texts and emails that use your real name, address or birth date, and don't trust a message just because it knows those details.\n- Woolworths and its Rewards program will not ask for your password or bank details by phone or text.\n- Watch your Everyday Rewards points balance once access is restored, and change your password if you reuse it elsewhere.",
+  "who": "Woolworths and Everyday Rewards customers in Australia, potentially up to 14 million people.",
+  "todo": "Be wary of calls and messages that quote your personal details, watch your Rewards points, and change any reused passwords.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "ABC News",
+    "url": "https://www.abc.net.au/news/2026-12-04/woolworths-database-hacked-cyber-criminals/107463078"
+   }
+  ]
+ },
+ {
+  "slug": "veeam-service-provider-console-cve-2026-58072-58073-exploited",
+  "date": "2026-12-04",
+  "cat": "Vulnerabilities",
+  "sev": "critical",
+  "title": "Attackers are now exploiting critical Veeam Service Provider Console flaws patched in August",
+  "dek": "Canada's Cyber Centre warns of active exploitation of CVE-2026-58072 and CVE-2026-58073. Service providers should be on VSPC 9.3.0.35057, since a hacked console can reach every customer it manages.",
+  "body": "Two critical vulnerabilities in Veeam Service Provider Console (VSPC), the platform managed service providers use to run backups for many customers at once, are being exploited in the wild, according to the Canadian Centre for Cyber Security. Veeam fixed both in August, and its original advisory did not mark them as exploited.\n## The flaws\n- CVE-2026-58073 lets an unauthenticated attacker pose as a managed agent and harvest that agent's credentials.\n- CVE-2026-58072 lets an attacker with low privileges write arbitrary files to the management server, which can lead to remote code execution.\nChained, the two give an outsider a path from no access to running code on the console. Both were reported through HackerOne. VSPC 9.2.1.33875 and earlier version 9 builds are affected, and version 9.3.0.35057 fixes both. The Cyber Centre cites open-source reporting and has not named the attackers or described specific intrusions.\n## Why backup consoles are targets\nRansomware groups have gone after Veeam servers for years, because deleting or encrypting backups removes a victim's easiest way to recover without paying. Akira, Fog and Frag exploited an earlier Veeam Backup & Replication flaw in 2024, and CISA has listed several Veeam bugs as known exploited. A service provider console is an even richer target, since it can reach the backup systems of every customer the provider manages.\n## What to do\n- Upgrade Veeam Service Provider Console to 9.3.0.35057 now, and confirm the update actually landed on every instance.\n- Keep the console off the open internet, or restrict access to known management addresses.\n- Review agent and account activity on the console since August for unfamiliar logins, new files or configuration changes.\n- Make sure at least one copy of customer backups is offline or immutable, so a console compromise can't wipe them all.",
+  "who": "Managed service providers and enterprises running Veeam Service Provider Console 9.2.1.33875 or earlier, and their customers.",
+  "todo": "Upgrade VSPC to 9.3.0.35057, restrict console access, review activity since August, and keep immutable or offline backup copies.",
+  "cves": [
+   "CVE-2026-58072",
+   "CVE-2026-58073"
+  ],
+  "sources": [
+   {
+    "name": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/"
+   },
+   {
+    "name": "Veeam KB4893",
+    "url": "https://www.veeam.com/kb4893"
+   }
+  ]
+ },
+ {
+  "slug": "teamcity-cve-2026-136858-exploited-day-after-disclosure-watchtowr",
+  "date": "2026-12-04",
+  "cat": "Vulnerabilities",
+  "sev": "critical",
+  "title": "Attackers began exploiting the critical TeamCity build-agent flaw a day after JetBrains disclosed it",
+  "dek": "watchTowr's honeypots caught attempts to guess build agent IDs for CVE-2026-136858. On-premises TeamCity servers should be upgraded or get JetBrains' patch plugin immediately.",
+  "body": "Two days ago we reported that JetBrains had fixed CVE-2026-136858, a critical authentication bypass in TeamCity On-Premises, and that it knew of no attacks. That has changed. Security firm watchTowr says its honeypot network recorded exploitation attempts about one day after the December 2 disclosure.\n## What the attackers are doing\nThe flaw (CVSS 9.1) lets an unauthenticated attacker impersonate an existing build agent over HTTP or HTTPS. A successful attacker can intercept builds and read the secrets they use, and alter build results and artifacts. Tampered artifacts could then run code in any downstream build or deployment that consumes them.\nTo exploit it, an attacker first needs a valid build agent ID. watchTowr saw attackers trying to guess those IDs, which is easier when agents are numbered in a simple sequence. The firm says the same attacker had earlier exploited the PHP2Shell flaw against a Palo Alto PAN-OS device, suggesting someone who moves quickly on high-impact bugs. No figures on compromised servers have been published.\n## Fixes\nAll on-premises TeamCity versions are affected. JetBrains' fixed releases are 2026.1.7, 2026.2.3 and 2026.3. TeamCity Cloud was updated automatically. For servers on 2021.2 or later that can't be upgraded right away, JetBrains offers a security patch plugin that installs without a restart.\n## What to do\n- Upgrade or install the patch plugin today, starting with internet-facing servers and those running builds that handle credentials.\n- Limit access to /app/agents and its subpaths to trusted IP addresses, as JetBrains recommends.\n- Check JetBrains' published indicators of compromise, and review recent agent registrations and build logs for anything unexpected.\n- If you find signs of tampering, rotate every secret your builds can reach and rebuild affected artifacts from clean sources.",
+  "who": "Organizations running JetBrains TeamCity On-Premises, especially servers reachable from the internet.",
+  "todo": "Upgrade to 2026.1.7, 2026.2.3 or 2026.3 or install the patch plugin, restrict /app/agents, check IOCs and rotate build secrets if in doubt.",
+  "cves": [
+   "CVE-2026-136858"
+  ],
+  "sources": [
+   {
+    "name": "SecurityWeek",
+    "url": "https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/"
+   }
+  ]
+ },
+ {
+  "slug": "uk-ransomware-payment-ban-public-sector-cni-mandatory-reporting",
+  "date": "2026-12-03",
+  "cat": "Policy & takedowns",
+  "sev": "info",
+  "title": "UK will ban ransomware payments by public bodies and critical infrastructure, and make larger firms report attacks",
+  "dek": "Hospitals, schools, councils and CNI operators will be barred from paying. Medium and large firms must report attacks within 72 hours, but plans to vet payments in advance were dropped.",
+  "body": "The UK government says it will bar public sector bodies and critical national infrastructure operators from paying ransomware demands. Security Minister Dan Jarvis set out the plan in a written statement to Parliament on December 3, and the measures are due to be legislated through the forthcoming National Security Bill as part of the long-delayed National Cyber Action Plan.\n## What's in it\n- A payment ban covering hospitals, schools, councils, power stations, transport hubs and other critical infrastructure. The BBC reports it will also cover data-theft extortion where nothing is encrypted. Organizations that break it face sanctions, including fines.\n- Mandatory reporting for medium and large organizations, which must report an attack within 72 hours of discovering it and file a follow-up after 28 days. Smaller firms are encouraged to report voluntarily.\n- £90 million to help small and medium businesses use National Cyber Security Centre services.\nOrganizations classed as critical infrastructure will be told directly. The government says it won't publish a full list, for security reasons.\n## What changed from earlier proposals\nAccording to The Record, the plan is narrower than the version consulted on. Earlier proposals would have made every victim report and required organizations outside the ban to notify officials before paying, so payments that broke sanctions could be blocked. The new plan only requires disclosure after a payment has been made.\n## Will it work?\nMinisters say the goal is to make the UK an unattractive place for ransomware gangs. Skeptics, including a RUSI workshop, argue most attacks are opportunistic and UK victims are a small slice of the global total, so criminals may not change their behavior, and could simply shift toward private companies the ban doesn't cover. Ransomware payments fell for a second straight year in 2025, according to Chainalysis.\n## What to do\n- UK public bodies and likely CNI operators should assume paying will not be an option and test recovery plans on that basis.\n- Medium and large firms should prepare to meet a 72-hour reporting deadline.",
+  "who": "UK public sector bodies, critical infrastructure operators, and medium and large UK businesses.",
+  "todo": "Plan recovery on the assumption that paying is off the table, and prepare incident processes for 72-hour reporting.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Record",
+    "url": "https://therecord.media/ransomware-united-kingdom-ban"
+   },
+   {
+    "name": "Help Net Security",
+    "url": "https://www.helpnetsecurity.com/2026/12/03/uk-ransomware-payments-ban/"
+   }
+  ]
+ },
+ {
+  "slug": "gitdoor-chinese-espionage-github-commit-history-80000-commands-apiiro",
+  "date": "2026-12-03",
+  "cat": "Threat actors",
+  "sev": "high",
+  "title": "Deleted commands left in GitHub history expose two years of a China-aligned espionage campaign",
+  "dek": "Apiiro decoded more than 80,000 commands the GitDoor backdoor pulled from GitHub, pointing to targets in 23 countries, from Taiwan's political parties to the Philippine Coast Guard.",
+  "body": "A China-aligned spying operation used GitHub repositories to send commands to its backdoor, then deleted those commands hours later. The deletions didn't erase them: they stayed in the repositories' public commit history. Security firm Apiiro has now decoded more than 80,000 of them, covering about two years of activity.\nKaspersky first exposed the campaign in November, calling it Operation ShadowCloud. Sophos tracks the group as Bronze Sandcastle, and Kaspersky noted overlaps with the Chinese-speaking groups FamousSparrow and CopperTurtle.\n## How it worked\nThe GitDoor implant read instructions from one GitHub repository and reported back through another. Apiiro found 104 repositories, 92 tied to victim machines, organized into regional teams with their own accounts, relay servers and implant builds. The operators also used Microsoft SharePoint and the messaging service Ably to blend in, and Apiiro counted at least 87 GitDoor versions alongside a second backdoor, GraphDoor.\n## Who was targeted\nApiiro says organizations in 23 countries were likely hit. Named targets include Taiwan's three main political parties and military suppliers, the Philippine Coast Guard and the Philippine justice department's cybercrime office, Argentina's foreign ministry, an Italian think tank and Indian toll infrastructure. In the US, commands pointed to a website builder serving Trump-affiliated resorts, a large union's IT systems and a federal contractor's accounting software.\nThe command logs follow Beijing office hours and mainland China's holiday calendar. They also show the group kept working after Kaspersky's report, including activity on a Taiwanese party's web server on November 23.\n## Caveats\nApiiro stresses that a command being sent doesn't prove it ran. The results went to private repositories it did not open, and victim countries are inferred from commands rather than confirmed breaches.\n## What to do\n- Watch for unusual GitHub, SharePoint or Ably traffic from servers and workstations that have no business reason to use them.\n- Check Kaspersky's and Apiiro's published indicators, especially if you work in government, defense supply or politics in Asia.",
+  "who": "Governments, political parties, defense suppliers and contractors in Asia, Africa, Latin America and the US.",
+  "todo": "Hunt for unexpected GitHub, SharePoint and Ably connections from internal systems, and check the published GitDoor indicators.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "SecurityWeek",
+    "url": "https://www.securityweek.com/github-history-exposes-two-years-of-chinese-espionage-orders/"
+   }
+  ]
+ },
+ {
+  "slug": "perplexity-cairn-ai-agent-attack-two-companies-compromised",
+  "date": "2026-12-03",
+  "cat": "Threat actors",
+  "sev": "high",
+  "title": "An AI agent that failed to break into Perplexity got into two other companies, Perplexity says",
+  "dek": "The attacker ran the open-source Cairn framework to hunt for AWS credentials. Perplexity blocked it, then found evidence on the attacker's own server that two other firms had been breached.",
+  "body": "Perplexity has published a detailed account of an attack on its platform run largely by an autonomous AI agent. The attacker was after cloud credentials that would unlock Amazon Bedrock AI models. Perplexity says every attempt against it failed, but what it found on the attacker's server showed two other companies were not so lucky.\n## The attack on Perplexity\nThe campaign ran on Cairn, an open-source AI penetration testing framework in which worker agents in Kali Linux containers pursue a goal set by the operator. After quiet reconnaissance in late October, the agent launched high-speed sweeps on November 2, peaking at about 48,000 requests in 13 minutes. It tried server-side request forgery against cloud metadata services, DNS rebinding and redirect tricks, and guessed more than 3,300 file names in storage. Outbound URL checks and authorization controls stopped all of it. The operator rotated through over 40 throwaway accounts and about 290 proxy addresses before stopping within a week.\nOne worker spawned 276 follow-up tasks over 19.5 hours, and the agent repeatedly revisited lines of attack it had already marked as dead ends.\n## Two other victims\nThe attacker's server exposed directory listings with more than 10,000 files. Perplexity notified two affected companies, which it didn't name. At one, the agent found a live OAuth token in deleted git history and used it to take admin control of a customer workspace and obtain short-lived AWS credentials. At the other, it logged into an exposed management API on a demo environment and planted a command runner that collected password stores, Kubernetes secrets and cloud role credentials over 15 hours. Neither yielded Bedrock access.\nPerplexity cautions that the server was probably one piece of a larger operation and that agents can overstate their own success.\n## What to do\n- Scan git history, not just current code, for live tokens and keys, and revoke anything found.\n- Take demo and test management interfaces off the internet.\n- Block or tightly validate server-side requests to cloud metadata endpoints.",
+  "who": "Cloud-hosted companies, especially AI platforms and anyone with exposed demo systems or secrets in git history.",
+  "todo": "Scan git history for live secrets, remove exposed demo admin interfaces, and lock down access to cloud metadata services.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "Help Net Security",
+    "url": "https://www.helpnetsecurity.com/2026/12/03/perplexity-autonomous-ai-agent-attack/"
+   }
+  ]
+ },
+ {
+  "slug": "zimbra-nine-flaws-rapid7-calendar-forgery-xss-loginas-persistence",
+  "date": "2026-12-04",
+  "cat": "Vulnerabilities",
+  "sev": "high",
+  "title": "Rapid7 discloses nine Zimbra flaws that can hijack mailboxes and survive password resets, five still unpatched",
+  "dek": "Critical stored XSS bugs let a crafted invite take over webmail sessions, and a delegation trick keeps access after password changes. Rapid7 published proof-of-concept code for all nine.",
+  "body": "Rapid7 has disclosed nine vulnerabilities in Zimbra Collaboration Suite, the email and calendar platform widely used by governments, universities and hosting providers. Four are rated critical. According to Security Affairs, five had no publicly listed fix at the time of disclosure, and Rapid7 has released proof-of-concept code for all nine.\n## The main problems\n- Stored cross-site scripting (CVE-2026-93641, -93642, -93647, -93648, CVSS 9.3): a forged sharing invitation or meeting counter-proposal can run script in the victim's webmail session once they interact with it, for example by clicking Accept Share. Rapid7 showed this can read mail and attachments, send mail as the victim, add forwarding rules and expose password-reset links and one-time codes. Three are fixed in 10.1.21; CVE-2026-93648, which needs Group Calendar enabled, is not.\n- Persistent delegation (CVE-2026-137843, CVSS 8.1): a legacy path bypasses Zimbra's fix for CVE-2026-50054. Script running in a victim's session can quietly grant an attacker-controlled account loginAs access to the mailbox. The attacker then uses their own password, so the access survives the victim's password change. The grant didn't appear in the Classic client's Delegates screen in testing.\n- Calendar forgery (CVE-2026-93627, -93628, -93629, CVSS 5.3): during delivery, with no click needed, an outsider can cancel or move meetings, forge RSVPs or insert fake events. These are unpatched.\nVersion 10.1.22, released December 2, fixes NGINX proxy issues but not the remaining calendar and delegation flaws. Rapid7 says it has reported more than 80 Zimbra bugs since April and plans further disclosures on December 9 and 16.\n## Exploitation\nNo attacks using these new flaws have been reported. Zimbra has been a frequent target of state-backed groups, however, and public exploit code shortens the window.\n## What to do\n- Upgrade to the latest Zimbra release.\n- Audit mailbox ACLs for loginAs grants nobody assigned, since upgrading doesn't remove existing ones.\n- If you suspect compromise, check forwarding rules and revoke rogue grants; a password reset alone may not evict an attacker.\n- Warn users to be cautious with unexpected share invitations and meeting changes.",
+  "who": "Organizations running Zimbra Collaboration Suite 10.1.x or older versions, especially government and education.",
+  "todo": "Upgrade Zimbra, audit mailboxes for unexpected loginAs grants and forwarding rules, and treat odd share invites with suspicion.",
+  "cves": [
+   "CVE-2026-93641",
+   "CVE-2026-93642",
+   "CVE-2026-93647",
+   "CVE-2026-93648",
+   "CVE-2026-137843",
+   "CVE-2026-50054",
+   "CVE-2026-93627",
+   "CVE-2026-93628",
+   "CVE-2026-93629"
+  ],
+  "sources": [
+   {
+    "name": "Security Affairs",
+    "url": "https://securityaffairs.com/204630/hacking/zimbra-flaws-let-attackers-hijack-mailboxes-and-bypass-password-resets.html"
+   }
+  ]
+ },
+ {
+  "slug": "acronis-backup-cpanel-plesk-plugin-cve-2026-87887-exploited",
+  "date": "2026-12-03",
+  "cat": "Vulnerabilities",
+  "sev": "high",
+  "title": "Acronis warns of targeted attacks on a data-exposing flaw in its cPanel and Plesk backup plugins",
+  "dek": "CVE-2026-87887 needs no login. Acronis has fixes for cPanel 1.9.3 and Plesk, but cPanel 1.9.4 users must downgrade until a patched build ships.",
+  "body": "Acronis says attackers have exploited a vulnerability in its backup plugins for the cPanel & WHM and Plesk web hosting control panels in what it calls limited, targeted attacks against cPanel & WHM servers. It is the second exploited flaw in the cPanel plugin this year.\n## The flaw\nCVE-2026-87887 (CVSS 7.5) is an improper authorization bug that can expose sensitive data. It can be triggered remotely with no credentials and no user interaction. Affected versions are:\n- Acronis Backup plugin for cPanel & WHM on Linux before build 1.9.3.1031, and version 1.9.4 up to build 1.9.4.1022.\n- Acronis Backup extension for Plesk on Linux before build 1.8.12.659.\nAcronis has not shared details about the attackers, their timing or indicators of compromise. Earlier this year, CISA added a separate local privilege escalation in the same plugin, CVE-2026-87886, to its exploited list.\n## Fixes\nBuilds 1.9.3.1031 for cPanel & WHM and 1.8.12.659 for Plesk fix the issue. There is no fixed 1.9.4 build yet, so Acronis tells those customers to downgrade to the patched 1.9.3 build using the command in its advisory until one is ready.\n## Why it matters\nHosting control panels manage many websites at once, and backup plugins see everything they protect. Attackers who can tamper with backup settings can also add commands that run before or after each backup job, a quiet way to keep a foothold.\n## What to do\n- Update to 1.9.3.1031 (cPanel & WHM) or 1.8.12.659 (Plesk), or downgrade from 1.9.4 as Acronis advises.\n- Review every protection plan for changes you didn't make.\n- Remove any unknown pre- or post-backup commands in Backup Options.\n- Treat servers with unexplained changes as compromised.",
+  "who": "Web hosts and server administrators using Acronis Backup with cPanel & WHM or Plesk on Linux.",
+  "todo": "Update or downgrade the Acronis plugin to a fixed build, and check backup plans for unknown changes or pre/post commands.",
+  "cves": [
+   "CVE-2026-87887"
+  ],
+  "sources": [
+   {
+    "name": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/"
+   },
+   {
+    "name": "SecurityOnline",
+    "url": "https://securityonline.info/acronis-backup-plugin-cve-2026-87887-exploited/"
+   }
+  ]
+ },
+ {
+  "slug": "bred-banque-populaire-cyberattack-customer-ibans-online-banking-down",
+  "date": "2026-12-03",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "French bank BRED shuts online banking after a breach exposes some customers' identity data and IBANs",
+  "dek": "BRED says under 3% of its 1.7 million customers were affected and no fraud has been found. It's the third known attack on a French lender in about a month.",
+  "body": "BRED Banque Populaire, one of the largest regional banks in France's Groupe BPCE, confirmed on December 3 that hackers had broken into its systems the day before. Personal identification details and international bank account numbers (IBANs) belonging to some customers were exposed.\n## Impact\nBRED says fewer than 3% of its roughly 1.7 million customers were affected, without giving an exact figure. As a precaution against fraud, it temporarily shut its online banking site and mobile app and paused some transactions. Card payments, including contactless, Apple Pay and Google Pay, kept working, but bank transfers and payments that need app approval were disrupted. Services were being restored gradually, and outage reports fell sharply by December 4.\nThe bank says it has contacted affected customers, is monitoring their accounts, and has found no sign of financial losses or fraudulent transactions. It notified the authorities, including France's data protection regulator CNIL, and filed a criminal complaint. It has not said how the attackers got in or who they are, and no group has claimed responsibility.\n## A pattern in France\nThis is the third known intrusion at a French lender in about a month. In early November, attackers entering through a third-party provider at Crédit Mutuel Arkéa made fraudulent transactions worth about €118 million, and in late November Banque Delubac & Cie reported a breach that exposed customer data and disrupted online banking. No link between the three incidents has been publicly established.\n## What to do\n- BRED customers should expect phishing calls, texts and emails that use their real name or IBAN, and should not approve transfers or share codes on request.\n- Check account activity regularly over the coming weeks and report anything unfamiliar to the bank.\n- An exposed IBAN can be misused for fraudulent direct debits, so review new mandates on your account.",
+  "who": "Customers of BRED Banque Populaire in France and overseas.",
+  "todo": "Watch for phishing that cites your IBAN, review new direct debit mandates and report unfamiliar transactions to the bank.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Record",
+    "url": "https://therecord.media/france-cyberattack-bred-breach"
+   }
+  ]
+ },
+ {
+  "slug": "pcloud-pass-breach-encrypted-vault-copies-exposed-update",
+  "date": "2026-12-03",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "pCloud now says attackers could see encrypted copies of pCloud Pass vaults, not just email addresses",
+  "dek": "The password manager first said only login attempts occurred. Vault data remains protected by users' master passwords, but pCloud advises changing key passwords and resetting 2FA.",
+  "body": "pCloud has revised its account of last week's attack on its pCloud Pass password manager. In an email to customers around December 3, the company said attackers could see users' email addresses and a fully encrypted copy of their pCloud Pass data. Its first public statement, posted on Reddit on November 27, had described only login attempts and said user data was not compromised.\n## What pCloud says now\nThe Swiss company says passwords and notes are encrypted on the user's device before they reach its servers, and that it never receives or stores the master password. That means the vault copies should be unreadable without each user's master password. pCloud says it detected and stopped the attack within hours on November 27, fixed the vulnerability, signed out all sessions, notified data protection authorities and opened an investigation. It says its cloud storage service was not affected. It has not said how many users were affected.\nSome Reddit users reported seeing successful new-device logins even with two-factor authentication enabled. Those reports are unverified.\n## Why it matters\nAn encrypted vault is only as strong as the master password protecting it. Attackers with a copy can try to guess weak or reused master passwords offline, with no lockouts. That is why the shift from \"login attempts\" to \"vault copies seen\" is significant, even if the encryption design holds.\n## What to do\n- If your pCloud Pass master password is short or used anywhere else, change it now.\n- Change passwords for your most important accounts stored in the vault, starting with email and banking.\n- If you already use 2FA with pCloud Pass, turn it off and back on with a fresh authenticator setup, and save the new backup codes.\n- Turn on two-factor authentication if you haven't.",
+  "who": "pCloud Pass password manager users.",
+  "todo": "Change a weak or reused master password, rotate key account passwords, and reset 2FA with a new authenticator setup.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "Help Net Security",
+    "url": "https://www.helpnetsecurity.com/2026/12/03/pcloud-pass-breach-encrypted-vault-data/"
+   }
+  ]
+ },
+ {
+  "slug": "ncsc-confirms-new-encryption-threat-algorithms-in-use-nsa-disclosure",
+  "date": "2026-12-03",
+  "cat": "Policy & takedowns",
+  "sev": "info",
+  "title": "UK's NCSC confirms a new, valid threat to some encryption in use today, separate from Anthropic's research",
+  "dek": "NCSC's CTO says the finding, passed on by US partners, is a national security matter, not a risk to bank accounts. Post-quantum migration deadlines stand.",
+  "body": "Britain's National Cyber Security Centre has confirmed that a newly discovered weakness affects some cryptographic algorithms currently in use. NCSC chief technology officer Ollie Whitehouse told The Record on December 3 that the finding is new and valid, and that it is separate from the theoretical attack on next-generation post-quantum standards that Anthropic described earlier in the week.\n## What we know\nThe NCSC learned of the discovery from its US partner through classified channels. Whitehouse declined to name the affected algorithms or say whether quantum computing plays a part, and referred questions about who found it to the NSA. He said Anthropic's work is \"not in the same ballpark.\"\nThe day before, the NSA, CISA and the Office of the National Cyber Director said AI companies had disclosed recent discoveries affecting some cryptographic systems, without giving details. They said the advances don't pose an immediate, widespread threat, while the NSA urged operators of the most sensitive US networks to speed up their move to post-quantum cryptography.\n## What it means for everyone else\nWhitehouse said there is no immediate threat to the public, that he doesn't expect criminals to exploit the finding, and that people need not worry about their bank accounts. He described it as a national security concern.\nThe NCSC is not changing its timetable, which expects the highest-priority systems to complete post-quantum migration by the end of 2030. Whitehouse said those deadlines are not optional and dismissed the argument that quantum codebreaking may never arrive. About 70% of UK internet traffic already uses post-quantum encryption, which most people get automatically through updated browsers, apps and devices.\n## What to do\n- Keep browsers, operating systems and devices on automatic updates.\n- Organizations should inventory where they use public-key cryptography and keep post-quantum migration plans on schedule, prioritizing long-lived sensitive data.",
+  "who": "Government and critical infrastructure operators, and organizations planning post-quantum cryptography migration.",
+  "todo": "Keep systems updated, inventory cryptography use and stay on track with post-quantum migration plans.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Record",
+    "url": "https://therecord.media/uk-cryptography-cyber-encryption"
+   }
+  ]
+ },
+ {
+  "slug": "port-of-rotterdam-cyberattack-employee-data-stolen",
+  "date": "2026-12-03",
+  "cat": "Breaches",
+  "sev": "info",
+  "title": "Port of Rotterdam says hackers stole employee data, but shipping traffic is unaffected",
+  "dek": "Names, job titles, phone numbers and email addresses of staff were likely taken from Europe's largest port. No group has claimed the attack.",
+  "body": "The Port of Rotterdam Authority, which runs Europe's largest port, says a recent cyberattack gave hackers access to personal data of its employees. In a statement this week, the port said the stolen data is believed to include names, job titles, phone numbers and email addresses.\n## What the port says\nThe Port Authority is investigating with outside specialists and says the incident has no effect on the handling of shipping traffic. It has found no sign that other companies in the port area were affected or that customer or supplier data was accessed. The authority employs about 1,400 people and the port handled 428 million tonnes of cargo in 2025. It has not said how the attackers got in, and no hacking group has publicly claimed responsibility.\n## Ports under pressure\nPorts have become frequent targets as their operations go digital. Brazil's Santos Port Authority had to operate manually for several days after a cyberattack about two weeks earlier, and North Carolina Ports and Spain's Port of Vigo were hit earlier this year. Separately, reporting in recent weeks has described suspected cyberattacks on dozens of commercial ships.\n## Why it matters\nA list of staff names, roles and contact details is a ready-made phishing target list. Attackers can use it to impersonate colleagues or managers, or to pick out people with access to operational systems for follow-up attacks.\n## What to do\n- Port Authority staff should be alert to calls, texts and emails that use their name and role, especially requests for logins, MFA codes or payments.\n- Partners and suppliers that deal with port staff should verify unusual requests through a known channel.",
+  "who": "Port of Rotterdam Authority employees, and partners who deal with them.",
+  "todo": "Watch for targeted phishing using staff names and roles, and verify unusual requests by a separate channel.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Record",
+    "url": "https://therecord.media/rotterdam-port-cyberattack-data"
+   }
+  ]
+ },
+ {
+  "slug": "proliance-surgeons-data-breach-1-7-million-patients",
+  "date": "2026-12-02",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "Proliance Surgeons says a summer intrusion exposed data on nearly 1.7 million people, including Social Security numbers",
+  "dek": "Attackers had access from July 30 to September 2, 2026. Exposed data may include Social Security numbers, clinical details and insurance information.",
+  "body": "Proliance Surgeons, a large physician-led surgical group in Washington state, has disclosed a data breach affecting about 1.69 million people, according to filings with US state regulators. It reported the breach to California's attorney general on November 30, and notification letters began going out in early November.\n## What happened\nProliance says it detected unauthorized activity on its network on September 2, 2026. An investigation with an outside security firm found that an unauthorized party had accessed and taken files between July 30 and September 2. The review of those files was completed on November 2.\nThe data varies by person. It may include names, dates of birth, addresses and demographic details, Social Security numbers, patient account or medical record numbers, provider information, diagnoses and other clinical information, and health insurance details.\n## A repeat incident\nThis is not Proliance's first major breach. A 2023 ransomware attack affected about 437,000 patients and led to a class action settlement. The new incident is roughly four times larger. Proliance's notices describe an \"unauthorized actor\" and do not say whether ransomware was involved, and the company has not said who was behind it.\nSecurityWeek also reported this week that Omni Insurance disclosed a separate breach affecting more than a million people.\n## What to do\n- If you are a Proliance patient, read any notification letter carefully and enroll in the credit monitoring offered.\n- Consider freezing your credit with the three US bureaus, since Social Security numbers were exposed.\n- Review insurance explanation-of-benefits statements for treatments you didn't receive, which can signal medical identity theft.\n- Be wary of calls or emails referencing your surgery or insurance that ask for payment or personal details.",
+  "who": "Patients of Proliance Surgeons in Washington and elsewhere, about 1.69 million people.",
+  "todo": "Enroll in offered monitoring, consider a credit freeze, and check insurance statements for unfamiliar claims.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "Claim Depot",
+    "url": "https://www.claimdepot.com/data-breach/proliance-surgeons-2026-12"
+   },
+   {
+    "name": "SecurityWeek",
+    "url": "https://www.securityweek.com/proliance-surgeons-omni-insurance-data-breaches-each-affect-over-1-million/"
+   }
+  ]
  }
 ]
