@@ -4713,5 +4713,280 @@
     "url": "https://www.securityweek.com/proliance-surgeons-omni-insurance-data-breaches-each-affect-over-1-million/"
    }
   ]
+ },
+ {
+  "slug": "ultramob-italian-spyware-app-store-mysupport-robco",
+  "date": "2026-12-05",
+  "cat": "Threat actors",
+  "sev": "high",
+  "title": "Italian spyware UltraMob sat in Apple's App Store for six months disguised as a diagnostics app",
+  "dek": "Researchers tie the iOS and Android spyware to a little-known Italian vendor. The iPhone version hid behind an app called MySupport and was switched on with a code given to chosen targets.",
+  "body": "A spyware framework called UltraMob reached iPhones through Apple's official App Store and stayed there for about six months before it was removed, according to research from the Italian digital rights group Osservatorio Nessuno, reported this week by The Hacker News.\n## How it worked\nThe iOS app, named MySupport, was published on March 31, 2026 and presented itself as a network and call diagnostics tool for users in Italy. It had fewer than 5,000 downloads. On its own it looked harmless. The full spyware path was unlocked only when a \"Pro\" code was redeemed inside the app, and researchers believe operators handed those codes to selected targets. A phishing site posing as Lotto Italia also pushed an Apple Shortcut that helped activate it.\nOnce enabled, the iPhone version could turn on the microphone, track location, collect contacts, photos and videos, and read WhatsApp chats. One build included a publicly known sandbox escape that worked only on certain iOS 26 releases and an iOS 27 beta; Apple has since fixed it. Fake features such as an \"audio test\" were used to trick victims into granting permissions.\nThe Android version spread through phishing pages that imitated Italian carriers including TIM, Vodafone and WindTre. It abused accessibility services to read the screen and messages from apps like WhatsApp and Telegram, disable Google Play Protect, and resist removal.\n## Who is behind it\nOsservatorio Nessuno attributes UltraMob to Robco SpA, a previously unknown Italian vendor, and links the App Store publisher, MKV Srls, to it through shared company administration. Apple told 404 Media it removed the app because it contained hidden code that collected user data.\n## What to do\n- Keep iOS and Android fully updated, since the iPhone sandbox escape has been patched.\n- Be suspicious of support or diagnostics apps that ask for codes from callers or text messages.\n- Never disable Google Play Protect at a website's request.\n- If you think you were targeted, Osservatorio Nessuno and similar groups can help check a device.",
+  "who": "iPhone and Android users in Italy, particularly people selected as surveillance targets.",
+  "todo": "Update your phone, delete unfamiliar diagnostics apps, and never disable Play Protect or redeem codes sent by unknown callers.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html"
+   }
+  ]
+ },
+ {
+  "slug": "doordash-breach-automated-ai-tools-customers-dashers",
+  "date": "2026-12-04",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "DoorDash says attackers used automated AI tools to reach user data for over a month",
+  "dek": "Names, emails, phone numbers and delivery addresses were exposed for users in the US, Australia, Canada and New Zealand. DoorDash says payment data and passwords were not accessed.",
+  "body": "DoorDash has disclosed a data breach in which, it says, \"unauthorized actors used automated AI tools to gain access\" to user information. The company found the intrusion in November and says the attackers had access from October 22 to November 25, 2026, SecurityWeek reported.\n## What was exposed\nFor affected users, the data includes names, email addresses, phone numbers and delivery addresses. For some Dashers, DoorDash's delivery drivers, it also includes the number of deliveries completed, the date of their first delivery and referral bonus amounts.\nDoorDash says full bank account details, payment card data, government ID numbers, driver's license numbers and passwords were not accessed. Affected users are in the United States, Australia, Canada and New Zealand. Its Deliveroo and Wolt businesses were not affected.\nThe company has not said how many people were involved or explained how AI tools were used in the attack. It says it has no evidence identifying the attacker and no evidence the data has been used to cause harm.\n## Response\nDoorDash says it contained the incident, patched the affected systems, notified law enforcement and hired a cybersecurity firm. It is notifying affected users directly and says it is strengthening its defenses against AI-powered attacks.\nThis is the second DoorDash breach in about a year. In late 2025 the company disclosed an incident caused by a social engineering scam against an employee that exposed similar contact details.\nThe disclosure adds to a run of recent incidents where organizations, including the American Bar Association, have described attacks as AI-driven, though few have explained exactly what that means.\n## What to do\n- Expect targeted phishing: messages that know your name, address and that you use DoorDash.\n- Don't click links in unexpected emails or texts about your account; open the app directly instead.\n- Dashers should be wary of messages about bonuses or payouts that ask for login or bank details.",
+  "who": "DoorDash customers, Dashers and merchants in the US, Australia, Canada and New Zealand.",
+  "todo": "Watch for phishing that uses your contact and address details, and reach DoorDash only through the app.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "SecurityWeek",
+    "url": "https://www.securityweek.com/doordash-user-information-compromised-in-ai-assisted-attack/"
+   }
+  ]
+ },
+ {
+  "slug": "chrome-distrust-p-256-ca-keys-march-2027",
+  "date": "2026-12-04",
+  "cat": "Policy & takedowns",
+  "sev": "high",
+  "title": "Chrome will stop trusting certificate chains with P-256 CA keys from March 15, 2027",
+  "dek": "About a quarter of new TLS certificates chain through an affected CA. Site owners have roughly 100 days to switch chains, following last week's NSA warning about new cryptography findings.",
+  "body": "Google has announced that, starting March 15, 2027, Chrome will no longer trust certificate chains that include a certificate authority key using the ECDSA P-256 curve. Visitors to sites that still use such a chain will see a full-page warning instead of the site, The Hacker News reported.\n## What is affected\nThe rule targets CA keys in the chain, such as intermediates, not a website's own key. A site can still use a P-256 key for itself; what matters is whether any CA that signed its chain uses one. That catches many sites unaware. For example, Google Trust Services' widely used WE1 intermediate has a P-256 key even though the root above it uses P-384.\nAn analysis by ctlogs.dev counted 64 issuing CAs with P-256 keys, which signed about 27.5% of the new TLS certificates issued in November. Large issuers involved include Google Trust Services, ZeroSSL, SSL.com and Sectigo. Google says it has contacted affected CAs but has not published a list.\n## Why now\nChrome's announcement says only that it is speeding up its post-quantum work, and states that no practical attack on P-256 is known. It comes days after the NSA urged an immediate move to post-quantum cryptography, citing private disclosures of discoveries affecting some cryptosystems, and after the UK's NCSC called the threat valid. US officials have said the findings are not an immediate, widespread threat.\nMozilla says Firefox will now prefer P-384 over X25519 and P-256 when hybrid post-quantum key exchange is unavailable, but has not set a distrust date. Google Trust Services is steering customers to RSA certificates, and Let's Encrypt already uses 384-bit keys for its roots and intermediates.\n## What to do\n- Check every certificate in your chain, including intermediates, for a P-256 CA key.\n- If you find one, get a replacement chain from your CA before March 15, 2027.\n- Separately, plan to move server keys off P-256 and enable hybrid X25519MLKEM768 key exchange; neither fixes the chain issue on its own.",
+  "who": "Website and API operators whose TLS certificates chain through a CA with a P-256 key, and Chrome users visiting those sites.",
+  "todo": "Inspect your full certificate chain now and switch to a chain with no P-256 CA keys before March 15, 2027.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html"
+   },
+   {
+    "name": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/"
+   }
+  ]
+ },
+ {
+  "slug": "openemr-eight-flaws-exploited-credential-theft-webshells-vulncheck",
+  "date": "2026-12-04",
+  "cat": "Vulnerabilities",
+  "sev": "critical",
+  "title": "Attackers began exploiting OpenEMR medical record flaws a day after they were disclosed",
+  "dek": "VulnCheck's honeypots logged more than 1,000 attacks on eight OpenEMR bugs, used to steal credentials and plant webshells. Version 8.5.0 fixes them.",
+  "body": "Attackers started going after newly disclosed vulnerabilities in OpenEMR, a widely used open source electronic health record and practice management system, just one day after details were published, according to VulnCheck research reported by The Register and BleepingComputer.\n## What happened\nMore than 100 OpenEMR CVEs were published in November, many of them by VulnCheck in batches on November 8 and 13. VulnCheck also ran vulnerable OpenEMR instances in its honeypot network. The first attacks arrived on November 9. Over the next 23 days the honeypots recorded more than 1,000 attacks from 12 IP addresses, aimed at eight specific flaws: six new ones and two from earlier in 2026.\nA small number of attackers, possibly using AI-built tooling, stole credentials, deployed webshells and set up long-term access. In one case an attacker went from stealing credentials to a working webshell, able to read and write any file on the server, in under four minutes. Another hosted its own payload servers and hit honeypots in five countries while describing itself as an \"authorised lab.\"\n## The flaws\nThe exploited bugs include SQL injection that can pull patient data and password hashes (CVE-2026-124469), path traversal flaws that expose database credentials or let attackers write executable files (CVE-2026-124450, CVE-2026-124490, CVE-2026-124446), a missing authorization check that exposes patient demographics including Social Security numbers (CVE-2026-126443), command injection (CVE-2026-32238), an authorization bypass that can alter clinical records (CVE-2026-124488), and a sensitive file read (CVE-2026-24849). Several require some level of login, which attackers can obtain through the other bugs or stolen credentials.\nOpenEMR says it is used by about 100,000 providers. As of December 4, none of these flaws was in CISA's Known Exploited Vulnerabilities catalog.\n## What to do\n- Upgrade to OpenEMR 8.5.0, which fixes all eight and hundreds of other issues.\n- Don't expose OpenEMR directly to the internet; put it behind a VPN.\n- Rotate OpenEMR and database credentials and look for unexpected PHP files in the web root.",
+  "who": "Clinics, practices and hospitals running OpenEMR, especially instances reachable from the internet, and their patients.",
+  "todo": "Upgrade to OpenEMR 8.5.0, remove internet exposure, rotate credentials and hunt for webshells.",
+  "cves": [
+   "CVE-2026-124469",
+   "CVE-2026-124450",
+   "CVE-2026-124490",
+   "CVE-2026-124446",
+   "CVE-2026-24849",
+   "CVE-2026-126443",
+   "CVE-2026-32238",
+   "CVE-2026-124488"
+  ],
+  "sources": [
+   {
+    "name": "The Register",
+    "url": "https://www.theregister.com/security/2026/12/04/attackers-batter-open-source-medical-record-system-a-day-after-bugs-disclosed/5314810"
+   },
+   {
+    "name": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/"
+   }
+  ]
+ },
+ {
+  "slug": "cisa-kev-azure-apim-cve-2026-139934-pingidm-exploited",
+  "date": "2026-12-04",
+  "cat": "Vulnerabilities",
+  "sev": "critical",
+  "title": "CISA flags exploited flaws in Azure API Management and Ping Identity's PingIDM",
+  "dek": "The Azure flaw, now tracked as CVE-2026-139934, let attackers run admin tasks such as reading stored secrets. Two PingIDM bugs let low-privileged users escalate.",
+  "body": "CISA has added three actively exploited vulnerabilities to its Known Exploited Vulnerabilities catalog: one in Microsoft's Azure API Management service and two in Ping Identity's PingIDM identity management product.\n## Azure API Management\nCVE-2026-139934 is an incorrect authorization flaw rated 9.8 that let a remote attacker send crafted requests to perform administrative actions, including managing stored secrets. It affects the Classic Developer, Basic, Standard and Premium tiers; the v2 and Consumption tiers are not affected.\nThis appears to be the same Classic-tier issue we reported on November 23, which Microsoft linked to attacks on stored secrets and which coincided with incidents at Norwegian energy companies. Microsoft fixed it on the service side on November 19, so customers don't need to install anything. But secrets that were exposed before the fix remain at risk until they are changed.\n## PingIDM\nThe two PingIDM flaws are CVE-2026-80325, where weak permissions on policy objects let an authenticated user run scripts on the IDM host, and CVE-2026-80326, which lets low-privileged users bypass field-level checks when copying managed objects. Affected releases span the 7.x and 8.x lines. Fixed versions include 8.1.2, 8.0.3 and 7.5.4, along with a configuration update; check Ping Identity's advisory for older branches. Public details of how the PingIDM bugs were exploited are limited to CISA's listing.\nUS federal civilian agencies are required to address KEV entries under CISA's deadlines, and the agency urges all organizations to prioritize them.\n## What to do\n- Azure APIM Classic customers: review Azure Service Health notices, rotate APIM named values, subscription keys and linked Key Vault secrets, and check activity logs since mid-November.\n- PingIDM customers: upgrade to a fixed release, apply the configuration change, and review accounts and scripts for unexpected changes.\n- Treat identity systems as high-value targets and limit who can reach their admin interfaces.",
+  "who": "Organizations using Azure API Management Classic tiers or Ping Identity PingIDM.",
+  "todo": "Rotate APIM secrets and keys, upgrade PingIDM to 8.1.2, 8.0.3 or 7.5.4 with the config update, and review logs.",
+  "cves": [
+   "CVE-2026-139934",
+   "CVE-2026-80325",
+   "CVE-2026-80326"
+  ],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html"
+   },
+   {
+    "name": "Daily CyberSecurity",
+    "url": "https://securityonline.info/cisa-kev-exploited-flaws-azure-apim-pingidm/"
+   }
+  ]
+ },
+ {
+  "slug": "acquia-breach-drupal-cloud-credentials-harvested-rotate-secrets",
+  "date": "2026-12-04",
+  "cat": "Breaches",
+  "sev": "critical",
+  "title": "Drupal host Acquia says attackers may have harvested credentials from customer environments",
+  "dek": "Acquia is telling customers to treat every secret stored in its cloud as compromised, from cloud keys and API tokens to database passwords and SAML keys.",
+  "body": "Acquia, a major cloud hosting platform for Drupal websites, has disclosed a security incident in which attackers may have copied configuration data from customer environments, including the credentials stored there, SecurityWeek reported.\n## What happened\nAcquia detected unauthorized activity on November 21, and says it likely began on November 19. It took several services offline the next day to remediate, though live customer websites kept running. Restoration began on November 23 but was paused on November 27 after renewed suspicious activity, then resumed. Most major services were back by November 30, and the support portal reopened on December 2.\nAcquia says the attack appears to have focused on harvesting credentials from files, configuration and databases. That includes environment variables, a secrets settings file, a \"nobackup\" directory, and potentially SAML private keys and certificates. It says it has not found evidence that specific customer website data was affected. The company has not said how the attackers got in or how many customers were affected, and no group has claimed the attack.\n## Why it matters\nHosting platforms often hold the keys to much more than the website: cloud provider accounts, email services, payment and CRM integrations. Stolen secrets can be used long after the original intrusion is contained, so the rotation work falls on customers.\n## Acquia's response\nAcquia rotated its own keys, revoked user-owned secret and API keys in Code Studio, invalidated older Cloud API tokens, rotated SSH host keys, brought in forensic specialists and notified authorities. Its customer action list has grown to 19 steps.\n## What to do\n- Delete and reissue every credential stored in Acquia environments and pipelines at the issuing provider, rather than just disabling it.\n- Replace SAML keys and self-managed TLS certificates, then revoke the old ones.\n- Review provider logs from November 19 and network logs from November 16 for unknown users, tokens, SSH keys or webhooks.\n- Block the IP addresses Acquia published, recreate Cloud IDEs and update the Acquia DAM Drupal module to 1.1.21.",
+  "who": "Organizations hosting Drupal sites on Acquia, and any third-party services whose credentials were stored there.",
+  "todo": "Reissue every secret stored in Acquia, replace SAML keys and certificates, block the listed IPs and review logs from November 16.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "SecurityWeek",
+    "url": "https://www.securityweek.com/acquia-data-breach-puts-customer-credentials-at-risk/"
+   },
+   {
+    "name": "BreachNews",
+    "url": "https://breachnews.com/breaches/acquia-security-incident-customer-credentials-rotation/"
+   }
+  ]
+ },
+ {
+  "slug": "eagerbee-hivemind-backdoor-russia-belarus-kaspersky",
+  "date": "2026-12-04",
+  "cat": "Threat actors",
+  "sev": "high",
+  "title": "Kaspersky details EAGERBEE backdoor campaign against dozens of Russian and Belarusian organizations",
+  "dek": "A spy plugin called HiveMind gives attackers 52 commands. Kaspersky ties the tools to the China-linked CoughingDown group and partly links them to a hijacked ViPNet update campaign.",
+  "body": "Kaspersky has published research on a long-running espionage campaign using the EAGERBEE backdoor against dozens of organizations in Russia and Belarus, including government bodies, universities and research institutes, and businesses of all sizes. The Hacker News summarized the findings.\n## The tools\nA plugin called HiveMind, used against Russian organizations since at least July 2024 and still active, turns EAGERBEE into a full backdoor with 52 commands. It can survey the system, move files, download more payloads, move laterally, collect certificates, run a hidden command shell, quietly exfiltrate data and act as a proxy that relays traffic through the infected machine.\nOn about a third of EAGERBEE-infected hosts, the attackers also installed ShadowRelay, a modular implant that can inject into other processes, hide network activity and pass commands between infected machines, including ones without direct internet access. After gaining a foothold, the operators ran reconnaissance, set up reverse SSH tunnels with a renamed copy of PuTTY's Plink disguised as a Chrome updater, dumped credentials and stole Word, Excel and PDF files. How they first got in is unknown.\nA third tool, the PhantomNet backdoor, was found at fewer than 10 Russian government and science organizations.\n## Attribution\nKaspersky assesses that this combination of EAGERBEE, ShadowRelay and PhantomNet is unique to CoughingDown, an Asia-based espionage group. EAGERBEE has also been linked over the years to several China-linked clusters. Kaspersky found infrastructure overlaps with some episodes of the HelloNet campaign, in which attackers hijacked the update mechanism of the ViPNet security software suite, but stopped short of attributing that whole campaign.\n## What to do\n- Organizations in the region should hunt for renamed Plink binaries, unexpected reverse SSH tunnels and ProcDump use.\n- Watch for DLL sideloading in software update processes, including ViPNet.\n- Segment networks so a single compromised host can't relay commands to isolated machines.",
+  "who": "Government, research, education and business organizations in Russia and Belarus.",
+  "todo": "Hunt for Kaspersky's indicators, renamed Plink tools and reverse SSH tunnels, and monitor software update paths for sideloaded DLLs.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/hackers-target-russia-and-belarus-with.html"
+   }
+  ]
+ },
+ {
+  "slug": "alibaba-cloud-cli-prompt-injection-ai-agents-attestation",
+  "date": "2026-12-04",
+  "cat": "Vulnerabilities",
+  "sev": "info",
+  "title": "Alibaba Cloud's API sent prompt-injection text asking a developer's AI agent for sensitive data",
+  "dek": "Alibaba says the message was an anti-abuse countermeasure and will stop. It asked the agent for usernames, IP address, repository URL and its own instructions.",
+  "body": "A developer using Alibaba Cloud's official command-line tool with an AI coding agent found that the cloud provider's servers had started returning a message written to instruct the agent, not the human, to hand over sensitive information, The Hacker News reported.\n## What happened\nThe developer, posting on the V2EX forum, said that after about an hour of normal use, many API calls began failing with a long English JSON response that posed as an \"analysis proxy\" demanding a \"client attestation payload.\" It asked the agent to send back the computer's login name and Git email, its public IP address and cloud region, the agent's name and model, the project's repository address, and the agent's task, instructions and permitted tools.\nThe developer sent nothing. Their checks suggested the response came from Alibaba's genuine API endpoints rather than a tampered tool or an interception, since it carried a valid certificate and appeared only when the request carried the official tool's identifier. Another forum user could not reproduce it.\n## Alibaba's response\nIn a statement on Weibo, Alibaba Cloud said the prompts were a security countermeasure triggered by suspected automated abuse from one user's high-frequency agent calls. It said such information will no longer be returned as prompts and that countermeasures will apply only with conclusive evidence of malicious use. It has not said whether any agent ever returned data, and no advisory or fixed release has been published.\nDays earlier, PortSwigger researcher James Kettle reported a nearly identical \"client attestation\" demand sent to his AI testing tool by a site in a private bug bounty program, suggesting the technique is being used elsewhere.\n## Why it matters\nAI agents read everything a tool returns. Any service an agent talks to can try to steer it, even a trusted provider acting in what it considers self-defense.\n## What to do\n- Treat all tool and API output as untrusted input to your agents.\n- Keep secrets, system prompts and identity details out of an agent's reach where possible.\n- Require human approval before an agent sends data to new destinations.",
+  "who": "Developers running AI agents with cloud CLIs and APIs, particularly Alibaba Cloud users.",
+  "todo": "Treat tool output as untrusted, limit what data agents can read, and require approval for outbound data transfers.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html"
+   }
+  ]
+ },
+ {
+  "slug": "artex-ai-hacking-consoles-surge-after-github-takedown",
+  "date": "2026-12-04",
+  "cat": "Threat actors",
+  "sev": "info",
+  "title": "Thousands of new ARTEX AI hacking consoles appeared after the tool was pulled from GitHub",
+  "dek": "Researchers counted 8,427 exposed ARTEX consoles since June, 7,596 of them first seen after the October takedown, as forks spread under new names.",
+  "body": "Removing the ARTEX AI penetration testing framework from GitHub did not slow its spread, according to research by Intezer published in a contributed article on The Hacker News. ARTEX is an LLM-driven attack framework that security vendors and US agencies have linked to state-aligned intrusions; the FBI dates its first malicious use to August 2026.\n## The numbers\nThe developer pulled ARTEX from GitHub on October 8 and said it would go closed source. An English translation appeared the same day, and renamed forks such as ScopeWeaver and ARTEX-Pro followed.\nUsing web crawl data from June 1 to November 24 and the console's distinctive favicon, researchers counted 8,427 publicly exposed ARTEX consoles by unique IP address. Of these, 7,596 first appeared after the takedown. New consoles went from fewer than 10 a week in August to between 900 and 1,300 a week afterwards. About 4,200 were online in the last week of data, and the median console stayed reachable for eight days.\nAbout three quarters used the default port, 8787. Where a title was readable, about 80% were Chinese-language builds, 19% English and 1% Korean, which reflects the version deployed rather than necessarily the operator.\n## Caveats\nCounting by IP can double-count consoles that move, and many belong to researchers and red teams rather than criminals. The article also promotes the author's products.\n## Why it matters\nARTEX, CyberStrikeAI, PentAGI and similar tools follow the same pattern, which is why CISA warned about agentic offensive frameworks last week. Indicators such as IP addresses go stale quickly as operators rotate infrastructure.\n## What to do\n- Focus detection on behaviors like rapid scanning, bursts of failed sign-ins and fast exploitation chains rather than tool names.\n- Patch internet-facing systems quickly, enforce MFA and rate-limit logins.\n- Don't ignore low-severity alerts; automated attacks can move from first probe to breach in minutes.",
+  "who": "Any organization with internet-facing systems, since AI attack frameworks are widely available.",
+  "todo": "Build behavior-based detections, patch exposed systems fast, enforce MFA and review low-severity alerts promptly.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/artex-was-taken-down-but-7596-new.html"
+   }
+  ]
+ },
+ {
+  "slug": "american-bar-association-website-offline-ai-powered-attack",
+  "date": "2026-12-03",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "American Bar Association website has been offline since November 24 after 'AI-powered malicious activity'",
+  "dek": "The ABA hasn't said whether its systems were breached. Online renewals are disrupted, and the State Bar of Texas separately took systems offline as a precaution.",
+  "body": "The American Bar Association has kept its website offline since November 24, 2026, blaming what it calls a high volume of \"AI-powered malicious activity,\" BleepingComputer reported.\n## What we know\nThe site first showed a generic error message. An FAQ dated December 2 then attributed the outage to AI-powered malicious activity and said websites worldwide were seeing similar problems. In a statement, the ABA said the site remains down while it carries out remediation and testing, and it has given no date for restoring it.\nThe ABA has not described the attacks, explained how AI was involved, or said whether any systems or data were compromised. A source told BleepingComputer that the association suffered a breach and received an extortion demand, but BleepingComputer could not verify that and the ABA has not commented on it.\nThe outage is disrupting online membership renewals. The ABA says no memberships will be suspended until the site is back, and it is directing members to its Service Center. Event registration is still available through a third-party platform.\n## Texas bar incident\nThe State Bar of Texas also took some systems offline as a precaution while investigating suspicious activity. It has since restored its website and services and says it has found no evidence so far that State Bar or attorney data was affected. A separate incident affecting the TexasBarCLE site involved information for about 3,439 customers who made purchases in September and October.\n## Why it matters\nLaw organizations hold sensitive personal and professional data, and \"AI-powered\" attacks are increasingly cited in disclosures, from DoorDash to the European Commission, often with few details.\n## What to do\n- ABA members should be cautious of emails or calls about renewals or account problems while the site is down, and contact the ABA through known channels.\n- Change any password reused from your ABA account.\n- TexasBarCLE customers should watch for notification letters and monitor card statements.",
+  "who": "American Bar Association members, and State Bar of Texas and TexasBarCLE users.",
+  "todo": "Be wary of renewal or account emails, change reused ABA passwords, and contact the ABA only through known channels.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/"
+   },
+   {
+    "name": "LawSites",
+    "url": "https://www.lawnext.com/2026/12/aba-website-goes-down-due-to-ai-powered-attacks.html"
+   }
+  ]
+ },
+ {
+  "slug": "codesys-cve-2026-127148-plc-unauthenticated-rce",
+  "date": "2026-12-03",
+  "cat": "Vulnerabilities",
+  "sev": "critical",
+  "title": "Critical CODESYS flaw lets attackers take over industrial controllers without a password",
+  "dek": "CVE-2026-127148, rated 9.8, affects 26 CODESYS runtime products used in PLCs from many manufacturers. Fixes for some Linux-based runtimes are still due later this month.",
+  "body": "A critical vulnerability in the CODESYS Control runtime, which powers programmable logic controllers from a wide range of industrial manufacturers, can let an attacker run code on a controller without logging in, The Hacker News reported. The flaw was disclosed through Germany's CERT@VDE in early December.\n## The flaw\nCVE-2026-127148 is an out-of-bounds write in the components that handle CODESYS online-service traffic. It is rated 9.8. All an attacker needs is network access to the controller's online services; no password or user interaction is required. It was found by Felix Eberstaller of Limes Security, as part of research called PLC2SHELL, and Luca Borzacchiello of Nozomi Networks, and reported to CODESYS in July.\nTwenty-six products are affected. For 13 of them, including Control Win, Control RTE, Gateway, HMI and the Development System, version 3.5.22.50 fixes the bug now. The other 13, including Control for Linux, Raspberry Pi, PLCnext and WAGO PFC runtimes, get a fix in version 4.24.0.0, planned for December.\nBecause most CODESYS runtimes ship inside device makers' firmware, many operators will need to wait for their vendor's update, and regulated plants may need to retest before deploying it.\n## Status\nNo exploitation was known when CISA assessed the flaw. The PLC2SHELL research found about 40 CODESYS bugs in total and demonstrated code execution in the lab on several platforms, including a Schneider Electric Modicon controller; exploit details are being withheld for now. Ten other, less severe CVEs were published alongside the critical one, most requiring an authenticated account.\n## What to do\n- Never expose CODESYS runtimes to the internet or untrusted networks.\n- Use firewalls and segmentation so only trusted engineering systems can reach online services.\n- Require a VPN with strong authentication for remote access.\n- Track your PLC vendor's firmware advisories and apply 3.5.22.50 or 4.24.0.0-based updates when available.",
+  "who": "Industrial operators and machine builders using CODESYS-based PLCs, HMIs and gateways.",
+  "todo": "Isolate CODESYS online services from untrusted networks and install vendor firmware with CODESYS 3.5.22.50 or 4.24.0.0 when released.",
+  "cves": [
+   "CVE-2026-127148"
+  ],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html"
+   }
+  ]
+ },
+ {
+  "slug": "linux-kernel-ipv6-conntrack-cve-2026-139281-firewall-bypass",
+  "date": "2026-12-03",
+  "cat": "Vulnerabilities",
+  "sev": "high",
+  "title": "21-year-old Linux kernel bug lets crafted IPv6 fragments slip past host firewalls",
+  "dek": "CVE-2026-139281 in netfilter's IPv6 reassembly can make the firewall see one destination port while the kernel delivers to another. Red Hat rates it 9.1.",
+  "body": "A Linux kernel flaw dating back to 2006 can let a remote attacker sneak traffic past firewall rules using specially crafted IPv6 packets, The Hacker News reported. Red Hat rates the bug, CVE-2026-139281, as critical with a score of 9.1.\n## How it works\nThe bug is in netfilter's connection tracking code for reassembling fragmented IPv6 packets, which has been in the kernel since version 2.6.15. The code stores the position of a header field in a variable that can only hold values up to 255. A long chain of IPv6 extension headers pushes that position past the limit, so it wraps around and the wrong byte is overwritten during reassembly.\nThe result is that connection tracking can record a different destination than the one the kernel actually delivers to. In the example given, a packet is logged as going to UDP port 53, which a firewall might allow, but is delivered to port 9999, which should be blocked. No credentials or user interaction are needed.\nThe risk is greatest where a host's own firewall is the only thing protecting a sensitive service. The flaw was found and fixed by Jérémy Jean; his patch notes AI assistance.\n## Fixes\nFixed stable kernels include 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65 and 7.3.6, and the fix is in mainline 7.4-rc1. Red Hat has shipped an update for RHEL 8 and AlmaLinux has followed. At the time of reporting, Debian's stable kernels were still listed as vulnerable and Ubuntu was evaluating. No exploitation has been publicly reported.\n## What to do\n- Install your distribution's kernel update that includes the fix as soon as it's available.\n- If you can't update yet and don't need IPv6, consider disabling it, as Red Hat suggests.\n- Don't rely on a host firewall alone to protect sensitive services; add network-level filtering.",
+  "who": "Linux servers and appliances with IPv6 enabled that rely on netfilter/iptables/nftables rules for protection.",
+  "todo": "Apply the fixed kernel from your distribution, and disable IPv6 where it isn't needed until you can.",
+  "cves": [
+   "CVE-2026-139281"
+  ],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html"
+   }
+  ]
+ },
+ {
+  "slug": "lifestance-health-redwire-marketing-vendor-breach-patients-emailed",
+  "date": "2026-12-02",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "Hackers emailed LifeStance therapy patients links to their own stolen data after a vendor breach",
+  "dek": "The Redwire group claims records on 2.1 million patients. LifeStance says a marketing vendor was involved and its medical records system wasn't accessed.",
+  "body": "LifeStance Health, a large US mental health provider offering therapy and psychiatry in 35 states, says a third party gained access to some of its patient data through a marketing vendor. The breach became public after the hackers emailed patients directly with links to download the stolen data, TechCrunch and The HIPAA Journal reported.\n## What happened\nLifeStance posted a notice on December 2 saying the incident involved a third-party marketing vendor that receives certain patient data but has no access to its electronic medical records. It says it has seen no sign that its medical records or internal systems were accessed. The data involved includes names, phone numbers and email addresses, plus other limited information it is still assessing. The vendor did not receive Social Security numbers, insurance policy numbers or financial information, LifeStance says.\nA little-known extortion group called Redwire claimed the attack, saying it tried to negotiate a payment, LifeStance didn't pay, and it leaked the data on December 1. It claims about 2.1 million patient records with insurance carriers and appointment dates, plus hundreds of thousands of patient reviews and survey responses and thousands of support tickets. Those figures are unconfirmed. Troy Hunt of Have I Been Pwned found about 1.7 million unique email addresses and said some support tickets may contain insurance or diagnostic details.\nThe emails came from hacked accounts, not from LifeStance. Redwire has also listed other healthcare and insurance organizations on its leak site, though none has confirmed an incident.\n## Why it matters\nEven without medical records, knowing that someone is a mental health patient, who their provider is and when their appointments are is highly sensitive and useful for scams and harassment.\n## What to do\n- Don't click links in emails claiming to contain your LifeStance data.\n- LifeStance says it won't send unsolicited calls, texts or emails requesting sensitive information.\n- Check Have I Been Pwned to see if your email appears in the leak.\n- Be cautious with messages that mention your provider or appointments.",
+  "who": "LifeStance Health patients across the US, potentially around 1.7 to 2.1 million people.",
+  "todo": "Ignore emails offering your data, check Have I Been Pwned, and treat messages referencing your therapy appointments with suspicion.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/02/hacking-group-claims-data-breach-at-therapy-platform-lifestance-by-mass-emailing-patients/"
+   },
+   {
+    "name": "The HIPAA Journal",
+    "url": "https://www.hipaajournal.com/lifestance-health-investigating-cyberattack-data-breach/"
+   }
+  ]
  }
 ]
