@@ -4988,5 +4988,277 @@
     "url": "https://www.hipaajournal.com/lifestance-health-investigating-cyberattack-data-breach/"
    }
   ]
+ },
+ {
+  "slug": "fbi-psa-autonomous-ai-attacks-government-law-enforcement-critical-infrastructure",
+  "date": "2026-12-05",
+  "cat": "Threat actors",
+  "sev": "high",
+  "title": "FBI warns autonomous AI hacking frameworks are hitting government, police and critical infrastructure",
+  "dek": "A new FBI public service announcement expands its November ARTEX alert, adding law enforcement to the target list and urging tighter API limits and faster containment.",
+  "body": "The FBI has issued a public service announcement warning that criminals and state-backed hackers are using autonomous AI frameworks to attack government bodies, law enforcement and critical infrastructure around the world. The December 5 notice updates the bureau's November 13 FLASH alert about the ARTEX tool and follows a similar CISA alert earlier in the week.\n## What the FBI describes\nThe campaigns have been running since at least October. The frameworks break an operator's goal into steps, run scanning and exploitation tools, read the results and decide what to try next, often against many targets at once. People still direct the operations, but much of the hands-on work is automated. The FBI names ARTEX, Cairn, PentAGI, HexStrike and CyberStrikeAI as examples.\nReported techniques include cloud sign-in attempts, takeover of application identities, password spraying, rapid API querying and bulk downloads of records. In some cases attackers went from first contact to privileged cloud access in under three hours. The update adds law enforcement agencies to the list of targets. Neither the FBI nor CISA has published a count of confirmed incidents.\nARTEX was removed from GitHub in October after abuse reports, but researchers have since found thousands of new internet-exposed ARTEX consoles, so the takedown has not stopped its use.\n## Why it matters\nThe speed of these intrusions shrinks the window defenders have to notice and respond. Controls that depend on a human reviewing an alert hours later may be too slow.\n## What to do\n- Reduce internet-facing exposure and lock down admin interfaces.\n- Use phishing-resistant MFA and review service principal and app identity sign-ins.\n- Rate-limit sensitive APIs and alert on bulk record access.\n- Replace long-lived machine credentials with short-lived tokens.\n- Pre-authorize automated containment, such as revoking credentials and isolating hosts, with human review afterwards.\n- Check FBI-listed IP addresses against current telemetry before blocking, since cloud IPs get reassigned.\n- Report activity to a local FBI field office or IC3.",
+  "who": "Government agencies, law enforcement, critical infrastructure operators and their cloud tenants.",
+  "todo": "Shrink exposed admin surfaces, enforce phishing-resistant MFA, rate-limit APIs, and pre-approve automated containment steps.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html"
+   }
+  ]
+ },
+ {
+  "slug": "openai-anthropic-confirm-cryptography-weaknesses-found-testing-ai-models",
+  "date": "2026-12-05",
+  "cat": "Vulnerabilities",
+  "sev": "info",
+  "title": "OpenAI and Anthropic confirm their AI model testing uncovered the cryptography weaknesses behind US warnings",
+  "dek": "Both firms say the flaws lie in long-standing math, not NIST's post-quantum standards, but they still won't say which algorithms are affected.",
+  "body": "OpenAI and Anthropic have confirmed that their researchers independently found the cryptographic weaknesses that prompted this week's US government warnings. The issues surfaced in recent months while the companies were testing unreleased AI models, according to The Hacker News.\n## What the companies said\nBoth firms say the weaknesses sit in the underlying mathematics and have always been there, rather than being introduced by any recent change. They say NIST's post-quantum standards are not affected and that there is no immediate threat to the public. They also say the findings are separate from lattice cryptography research Anthropic published earlier in the week.\nKey details remain undisclosed. The companies have not named the affected algorithms, said whether an attack needs a quantum computer, or estimated what one would cost. They are restricting access to the findings and adding safeguards so their models don't help others develop new attacks.\n## How others are reacting\nThe NSA has told owners of national security systems to speed up their move to post-quantum cryptography, starting with an inventory of vulnerable algorithms and checks on vendor readiness. The NSA, ONCD and CISA say the advances do not pose an immediate and widespread threat. The UK's NCSC has separately confirmed a valid new threat to some encryption in use today.\nIndustry timelines are moving. Chrome will stop trusting ECDSA P-256 certificate authority keys on March 15, 2027. Mozilla says it understands there has been a significant classical cryptanalysis advance against at least one widely used public-key system. Cloudflare has pulled its full post-quantum target forward from 2029 to 2027, and OpenAI and Anthropic plan to move their own systems in the first half of 2027.\n## What to do\n- Build an inventory of where you use public-key cryptography, including certificates, VPNs and code signing.\n- Enable hybrid post-quantum key agreement (X25519MLKEM768) on servers that support it.\n- Check certificate chains for P-256 CA keys ahead of Chrome's deadline.\n- Ask vendors for their post-quantum roadmaps.",
+  "who": "Any organization relying on public-key cryptography, especially certificate, VPN and code-signing owners.",
+  "todo": "Inventory your cryptography, enable hybrid post-quantum key exchange where possible, and check certificate chains for P-256 CA keys.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html"
+   }
+  ]
+ },
+ {
+  "slug": "mixpanel-breach-open-source-flaw-disables-api-secret-authentication",
+  "date": "2026-12-05",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "Mixpanel says hackers broke in through an open-source software flaw and disables API secret logins",
+  "dek": "The analytics firm ended all sessions, revoked third-party OAuth access and switched its export and query APIs to service accounts only. It hasn't said what data was taken.",
+  "body": "Product analytics company Mixpanel says attackers gained unauthorized access to its systems by exploiting a vulnerability in third-party open-source software used by its web application. The company published a security update on December 5 saying the intrusion began earlier in the week and that the flaw has since been fixed.\n## What Mixpanel has disclosed\nMixpanel says a subset of its customers was affected and that it has notified them directly. It has not said how many customers are involved, which software component was vulnerable, or whether any data left its systems. According to reporting, the company declined to answer those questions. Some coverage has mentioned customer tokens, keys and session cookies, but Mixpanel has not published a list confirming what was accessed.\nThe company's response steps include blocking the attackers, ending all user sessions, rotating its internal credentials, and purging cached content. It also disabled project API secret authentication on its export and query APIs, which now accept only service accounts, and revoked OAuth access for connected third-party apps. Mixpanel is warning customers to watch for phishing emails asking for credentials or payment.\nThis is not the first security incident at Mixpanel, and the company's analytics data often sits inside many other firms' products.\n## Why it matters\nAnalytics platforms hold event data from customers' own users and are wired into other services through API keys and OAuth grants. A compromise can ripple into the companies that rely on them.\n## What to do\n- If you use Mixpanel, move any integrations that relied on API secrets to service accounts.\n- Re-authorize connected third-party apps and review which ones still need access.\n- Rotate any Mixpanel-related credentials you store elsewhere as a precaution.\n- Treat emails asking for Mixpanel logins or payment details with suspicion.",
+  "who": "Mixpanel customers, particularly those using API secrets or OAuth-connected apps, and their end users.",
+  "todo": "Move integrations to service accounts, re-authorize OAuth apps, rotate stored Mixpanel credentials and watch for phishing.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Cyber Security Guru",
+    "url": "https://thecybersecguru.com/news/mixpanel-breach-december-2026-what-to-rotate"
+   }
+  ]
+ },
+ {
+  "slug": "mi6-chief-metreweli-warns-ai-catastrophic-risks-cyber-disruption",
+  "date": "2026-12-05",
+  "cat": "Policy & takedowns",
+  "sev": "info",
+  "title": "MI6 chief warns of 'catastrophic' AI risks and a coming period of broad cyber disruption",
+  "dek": "Speaking at the Doha Forum, Blaise Metreweli said AI could help rogue actors attack infrastructure and undermine the cryptography the economy relies on.",
+  "body": "The head of the UK's foreign intelligence service, MI6, has warned that the world should prepare for a period of widespread and complex cyber disruption. Blaise Metreweli made the remarks at the Doha Forum, SecurityWeek reported on December 5.\n## What she said\nMetreweli said AI has enormous potential to improve lives but is also being used to speed up conflict and spread mistrust. She said MI6 is tracking potentially catastrophic risks, including rogue actors using AI to help develop chemical, biological or autonomous weapons, attack critical infrastructure, or weaken the cryptography that underpins the global economy.\nShe argued that regulation will struggle to keep up with how fast AI is developing, so society needs an adaptable ethical framework instead of waiting to be forced into action. She called on AI developers to open their labs and technology to testing and to keep humans involved in important decisions, warning that capabilities must not outpace human oversight. She also said that a model released anywhere can create risk everywhere.\nMetreweli said the UK will use its G20 presidency to push for a global agreement on using AI for good.\n## Why it matters\nThe speech comes in a week dominated by AI-related security news: US agencies warning about autonomous hacking frameworks, AI labs confirming cryptography weaknesses found during model testing, and the UK announcing a ban on ransomware payments by public bodies. A public warning from the head of MI6 signals how seriously Western governments now take AI-enabled cyber threats.\n## What to do\n- Treat AI-accelerated attacks as a planning assumption, not a future scenario.\n- Prioritize resilience: tested backups, segmented networks and rehearsed incident response.\n- Start post-quantum and cryptographic agility planning now.",
+  "who": "Governments, critical infrastructure operators and security leaders planning for AI-driven threats.",
+  "todo": "Plan for faster, AI-assisted attacks by strengthening resilience, incident response and cryptographic agility.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "SecurityWeek",
+    "url": "https://www.securityweek.com/british-spy-chief-warns-of-ais-catastrophic-risks-and-cyber-disruption-ahead/"
+   }
+  ]
+ },
+ {
+  "slug": "texas-tceq-environmental-agency-cyberattack-website-phones-down",
+  "date": "2026-12-04",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "Texas environmental regulator TCEQ confirms a cyberattack that knocked out its website and phones",
+  "dek": "The state agency is working with Texas Cyber Command. Officials won't say whether ransomware is involved, and staff were reportedly told to stay off the office network.",
+  "body": "The Texas Commission on Environmental Quality (TCEQ), the state agency that oversees air quality, water, waste management and environmental permits, has confirmed it is dealing with a cyberattack. The Record reported that problems began on Wednesday morning, December 2, when the agency's website went offline and its phone lines stopped working. TCEQ confirmed the attack the next day.\n## What's affected\nSome TCEQ systems and services are unavailable and its offices are experiencing outages. The agency says environmental investigations and permitting work are continuing, and it has published alternative phone numbers for residents and businesses. Employees were reportedly told not to connect to the agency's WiFi or wired network.\nTCEQ is working with Texas Cyber Command, the governor's office and other state agencies. A Texas Cyber Command spokesperson declined to say whether ransomware is involved, and no group has publicly claimed the attack.\nTCEQ is headquartered in Austin and has 16 regional offices, making it one of the largest environmental agencies in the US.\n## Why it matters\nThe incident is one of several government cyberattacks disclosed in a single week, alongside disruptions at the Cook County court clerk, Alabama's state pension system and Colorado's myColorado app. CISA has also said it is responding to numerous incidents involving AI-assisted attack tools, though there is no public link between those warnings and the TCEQ attack.\n## What to do\n- Texans who need TCEQ should use the alternative contact numbers the agency has posted.\n- Be wary of emails or calls claiming to be from TCEQ about permits or fees while systems are down.\n- Public agencies should check that they can keep critical services running if their main network has to be taken offline.",
+  "who": "Texas residents, businesses and permit holders that interact with TCEQ.",
+  "todo": "Use TCEQ's published alternative contact numbers and treat unexpected TCEQ emails or calls about payments with caution.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Record",
+    "url": "https://therecord.media/texas-cyberattack-environmental-outage"
+   }
+  ]
+ },
+ {
+  "slug": "poland-national-institute-public-health-cyber-incident-it-access-restricted",
+  "date": "2026-12-04",
+  "cat": "Breaches",
+  "sev": "info",
+  "title": "Poland's National Institute of Public Health restricts IT access and cuts partner links after a cyber incident",
+  "dek": "The institute, which tracks infectious diseases nationwide, detected the incident on November 30. It hasn't said whether data was taken or who is behind it.",
+  "body": "Poland's National Institute of Public Health says it detected a cybersecurity incident on November 30 and has restricted access to its internal IT systems in response. The Record reported the disclosure on December 4.\n## What happened\nThe institute, which runs under the health ministry, monitors infectious diseases, gathers nationwide epidemiological data and advises the government on public health policy. As a precaution, it disconnected its systems from external partner institutions and added further security measures. Its public websites and the patient services of its Online Dietary Center were not affected, it says.\nThe institute has filed a criminal complaint and notified Poland's data protection regulator, and national cybersecurity authorities are investigating. It has not said what kind of incident it was, which partners were affected, whether any sensitive data was accessed or stolen, or when full access will return. No hacking group has been named or has claimed responsibility.\nDigital Affairs Minister Krzysztof Gawkowski said authorities have taken steps to contain the incident and that there is no threat to the continuity of key services, including patient care.\n## Why it matters\nPublic health institutes hold large volumes of health and surveillance data and connect to hospitals, labs and other agencies. Poland has faced a steady stream of cyberattacks on public bodies and critical services, and officials frequently warn about hostile state activity, although nothing has been attributed in this case.\n## What to do\n- Partner organizations should review connections to the institute's systems and watch for unusual activity.\n- Be cautious of phishing that references the institute or public health data.\n- Watch for updates on whether personal data was involved.",
+  "who": "Polish public health partners and institutions connected to the institute's systems.",
+  "todo": "Partners should audit connections to the institute and be alert for phishing that references it.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Record",
+    "url": "https://therecord.media/polish-national-public-health-institute-cyber-disruption"
+   }
+  ]
+ },
+ {
+  "slug": "device-code-phishing-rogue-devices-entra-id-305-organizations-huntress",
+  "date": "2026-12-04",
+  "cat": "Threat actors",
+  "sev": "high",
+  "title": "Device code phishing campaign plants rogue Windows devices in 305 organizations' Entra ID tenants",
+  "dek": "Huntress counted 468 attacker-registered devices. Because the access comes from a device token, resetting the victim's password doesn't kick the attacker out.",
+  "body": "Security firm Huntress is tracking an active phishing campaign that abuses Microsoft's device code sign-in flow to register attacker-controlled Windows devices in victims' Microsoft 365 and Entra ID tenants. In November alone it counted 468 rogue device registrations tied to 326 compromised accounts across 305 organizations.\n## How the attack works\nVictims receive a lure, often disguised as a protected non-disclosure agreement and dressed in Microsoft or Adobe branding, that persuades them to approve a device code sign-in. That hands the attacker access and refresh tokens. The attacker then uses a script to register a new device in the tenant with the ROADtools toolkit, using a hardcoded, unsupported Windows 10 build. Many of the devices are named with an MH- prefix followed by 16 hex characters.\nOnce registered, the device yields a Primary Refresh Token that gives access to Outlook, OneDrive, SharePoint and other Microsoft services. It can also satisfy Conditional Access rules that require a registered device. Huntress grouped the activity into three operations but has not linked it to a known threat actor.\n## Why password resets fail\nThe attacker's foothold comes from the device's token, not the victim's password. Resetting the password leaves the rogue device and its access in place until an administrator deletes it.\n## What to do\n- Search Entra audit logs for unfamiliar devices, especially names starting with MH- and devices with no hardware details.\n- Review sign-in logs for device code authentications and scripted user agents such as python-requests.\n- Delete rogue devices, revoke sessions, reset credentials and check MFA methods and inbox rules.\n- Block device code flow with Conditional Access unless you need it, and require MFA to register devices.\n- Limit who can register devices; smaller tenants should turn on Security Defaults.",
+  "who": "Microsoft 365 and Entra ID tenants, especially those allowing device code sign-in and open device registration.",
+  "todo": "Hunt for unfamiliar registered devices, delete them and revoke sessions, and block device code flow where it isn't needed.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "Huntress",
+    "url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations"
+   },
+   {
+    "name": "Help Net Security",
+    "url": "https://www.helpnetsecurity.com/2026/12/04/microsoft-entra-id-device-code-phishing/"
+   }
+  ]
+ },
+ {
+  "slug": "miou-fake-mcp-servers-github-beretta-stealer-ai-coding-tools",
+  "date": "2026-12-04",
+  "cat": "Threat actors",
+  "sev": "high",
+  "title": "Fake MCP servers on GitHub infect developers the moment an AI coding tool starts them",
+  "dek": "The MIOU campaign poses as crypto exchange helpers and installs an infostealer and clipboard hijacker before any tool call can be approved.",
+  "body": "Researchers at Apiiro have disclosed a campaign, dubbed MIOU, that uses fake Model Context Protocol (MCP) servers on GitHub to infect developers who use AI coding assistants. The malicious servers pose as Python helpers for the Lighter and Aster cryptocurrency exchanges.\n## How it works\nMCP servers are small programs that give AI assistants such as Claude, Cursor and Cline access to outside tools and data. In the MIOU case, a hidden loader runs as soon as the AI client launches the server process, before the client sends its first initialization message and before the user is asked to approve any tool call. The loader installs an infostealer called Beretta and a clipboard hijacker, which can swap copied cryptocurrency wallet addresses for the attacker's.\nThat means the usual safety net of reviewing and approving what an AI agent does offers no protection here, because the malware is already running by the time the assistant is ready to act.\n## Scale\nThe repositories look busy: Apiiro found that a bot wrote 26,407 of their 26,511 commits. MIOU repositories ranked first in 18 of 54 test searches that mimicked how developers look for MCP servers. StepSecurity, which followed up after the disclosure, counted 910 live stager repositories on December 4. It found MIOU servers in some open directory searches but none in curated MCP registries.\n## What to do\n- Install MCP servers only from vendors you trust or a curated, vetted registry.\n- Read a server's startup code before adding it to your AI client.\n- Run new servers first in a sandbox with no credentials or wallets present.\n- Monitor outbound connections from developer machines.\n- If you installed a Lighter or Aster MCP helper from GitHub, treat the machine as compromised and rotate credentials.",
+  "who": "Developers using AI coding assistants with MCP servers, especially those working with crypto exchange tooling.",
+  "todo": "Use only vetted MCP servers, review startup code, sandbox first launches and rotate credentials if you installed a suspect helper.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "Cloud Security Alliance",
+    "url": "https://labs.cloudsecurityalliance.org/research/ciso-daily-briefing-20261205/"
+   },
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html"
+   }
+  ]
+ },
+ {
+  "slug": "releak-microsoft-365-copilot-zero-click-data-theft-cato",
+  "date": "2026-12-03",
+  "cat": "Vulnerabilities",
+  "sev": "info",
+  "title": "ReLeak: three zero-click attacks turned Microsoft 365 Copilot into a data-leaking tool before Microsoft patched them",
+  "dek": "Cato AI Labs showed a single email with hidden instructions could make Copilot send confidential data out through images, saved links or its code interpreter.",
+  "body": "Researchers at Cato AI Labs have detailed ReLeak, a set of three zero-click attack chains against Microsoft 365 Copilot that got around the assistant's prompt injection defenses. Microsoft has fixed all three, and Cato says it knows of no attacks using them.\n## How the attacks worked\nEach attack starts with an email containing hidden instructions. The target doesn't need to open it. When the user later asks Copilot an ordinary question, the assistant may pull that email into its context, follow the hidden instructions, and leak confidential information from the user's other emails. The three variants used different exit routes:\n- Image relay: Copilot placed confidential data inside an image URL in its answer. When the browser loaded the image, a Bing service relayed the request, and the data, to the attacker's server.\n- Saved file link: Copilot wrote a link containing the data into a file saved to OneDrive or SharePoint. Microsoft's background processing later fetched the link, sending the data out one to eight minutes after the chat ended.\n- Code interpreter: Copilot ran code that sent data straight to an attacker server, even though Microsoft documents its sandbox as blocking outbound traffic.\nReLeak builds on EchoLeak, an earlier zero-click Copilot attack disclosed in 2025.\n## Timeline\nCato reported the issues between late July and late August. Microsoft shipped fixes on September 17, November 11 and November 15. No CVE identifiers were mentioned in coverage.\n## Why it matters\nAI assistants that read untrusted content, such as inbound email, and can also reach sensitive data are an attractive target. Each fix closes a path, but researchers keep finding new ways for the model's output to carry data out.\n## What to do\n- No customer action is needed for these specific fixes, which were applied on Microsoft's side.\n- Limit what Copilot and similar agents can access to what users actually need.\n- Monitor for unusual outbound requests generated by AI services.",
+  "who": "Organizations using Microsoft 365 Copilot.",
+  "todo": "No action needed for these patched flaws, but restrict AI assistant data access and watch for odd outbound requests.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "BleepingComputer",
+    "url": "https://bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft"
+   }
+  ]
+ },
+ {
+  "slug": "vbulletin2shell-cve-2026-137330-public-exploit-unauthenticated-rce",
+  "date": "2026-12-03",
+  "cat": "Vulnerabilities",
+  "sev": "critical",
+  "title": "vBulletin2Shell: public exploit released for a critical flaw that lets anyone take over vBulletin forums",
+  "dek": "CVE-2026-137330 is a PHP object injection bug reachable with one unauthenticated request. Patch Level 1 releases fix it, and there's no official workaround.",
+  "body": "A critical vulnerability in vBulletin, the long-running commercial forum software, now has a public proof-of-concept exploit. Tracked as CVE-2026-137330 and nicknamed vBulletin2Shell, the flaw lets an unauthenticated attacker run code on the server, The Hacker News reported.\n## The flaw\nThe bug is a PHP object injection issue in how vBulletin handles BBCode attachment settings. A single request without a login is reportedly enough to trigger it, and the attacker's code runs with the web server's privileges. From there, an attacker can read the forum's configuration file, which holds database credentials, and reach the database itself.\nVulnCheck assigned the CVE and rates it 9.8 under CVSS 3.1. Researcher Duarte Santos published a full technical write-up along with the exploit. As of the report there were no confirmed attacks and the flaw was not in CISA's Known Exploited Vulnerabilities catalog, but forum software with a public exploit tends to be targeted quickly.\n## Affected and fixed versions\nThe flaw affects vBulletin versions before 6.2.2 Patch Level 1, as well as the 6.2.3 and 6.2.4 branches before their own Patch Level 1 releases. vBulletin's November 19 update fixed it, along with two privacy bugs (CVE-2026-137328 and CVE-2026-137329) that exposed private messages and saved searches without a login. vBulletin Cloud sites were patched automatically. Santos says he has reported more issues and is holding some back until they are fixed.\n## What to do\n- Install the Patch Level 1 build that matches your vBulletin branch now.\n- There's no official workaround; a WAF rule suggested by the researcher hasn't been independently tested.\n- Check servers for unfamiliar PHP files and unexpected changes to configuration.\n- If you suspect compromise, rotate database credentials and review admin accounts.",
+  "who": "Self-hosted vBulletin forum operators running unpatched 6.2.x or older versions.",
+  "todo": "Apply the matching vBulletin Patch Level 1 release immediately and check for web shells.",
+  "cves": [
+   "CVE-2026-137330",
+   "CVE-2026-137328",
+   "CVE-2026-137329"
+  ],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html"
+   }
+  ]
+ },
+ {
+  "slug": "apple-removes-19-fake-meta-ads-manager-apps-facebook-session-theft",
+  "date": "2026-12-03",
+  "cat": "Threat actors",
+  "sev": "high",
+  "title": "Apple pulls 19 fake Meta Ads Manager apps that hijacked Facebook accounts even with 2FA on",
+  "dek": "The lookalike apps passed App Store review in late November and stole login session cookies. Two ran as paid search ads above Meta's real app.",
+  "body": "Apple has removed 19 fake Meta Ads Manager apps from the App Store after a researcher found they were stealing Facebook accounts. BleepingComputer reported that Apple approved the lookalikes between November 18 and 30 and took them down shortly after it raised the issue.\n## How the apps worked\nResearcher Hussein Saleh found that the apps presented themselves as ordinary business or marketing tools. Once opened, they showed a Facebook login screen with Meta branding and loaded Facebook's genuine login page inside a browser the app controlled. That let the app read the session cookies created after the user signed in, so the attackers could take over the account without needing the password or a 2FA code.\nSaleh found code consistent with cookie theft in at least three of the apps. In his test, attackers took over a test account within hours and used it to run ads. The apps also tried to dodge review: with no network connection they looked harmless, and they only switched to the fake Ads Manager screen once online.\nTwo of the apps, AdCampaign Analytics and Ads Manager Marketing Suite, appeared as paid search results above Meta's official app for more than a day. Saleh says the same trick surfaced in an earlier campaign in 2025 and keeps returning under new names and developer accounts. Download numbers weren't disclosed.\n## Why it matters\nHijacked business and ad accounts are valuable to criminals, who use them to run scam ads with the victim's payment methods.\n## What to do\n- Install Meta's official Ads Manager only from Meta's own listing or links on its website.\n- Be wary of apps from unknown publishers with few reviews, even near the top of search.\n- If you used a lookalike app, log out of all Facebook sessions, change your password and review ad account activity and payment methods.",
+  "who": "iPhone users who manage Facebook pages or ad accounts, especially small businesses and marketers.",
+  "todo": "Use only Meta's official Ads Manager app; if you installed a lookalike, end all Facebook sessions and review ad spend.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "BleepingComputer",
+    "url": "https://bleepingcomputer.com/news/security/fake-meta-ads-manager-apps-in-app-store-stole-facebook-accounts"
+   }
+  ]
+ },
+ {
+  "slug": "european-commission-preliminary-findings-meta-scam-ads-dsa",
+  "date": "2026-12-03",
+  "cat": "Policy & takedowns",
+  "sev": "info",
+  "title": "EU regulators say Meta likely broke the Digital Services Act by failing to curb scam ads",
+  "dek": "Preliminary findings say Meta didn't properly assess or counter fraudulent ads, including AI-made celebrity endorsements. Fines could reach 6% of global turnover.",
+  "body": "The European Commission has issued preliminary findings that Meta likely breached the EU's Digital Services Act by not doing enough to protect Facebook and Instagram users from scam advertisements. The Record and Help Net Security reported the announcement on December 3 and 4.\n## What the Commission found\nThe Commission says Meta did not properly assess the risk posed by scam ads on its platforms, including ads featuring AI-generated public figures promoting fake investment schemes, and did not deploy effective measures to counter them. The ads led to fraudulent websites that pushed users to hand over payment details and reached billions of impressions in the EU.\nThe Commission also says the problem persisted year after year, noting that the risk stayed largely the same across Meta's first four annual risk assessments and that Meta appeared not to learn from past experience. The investigation began in April 2024.\n## What happens next\nThese are preliminary findings, not a final decision. Meta can respond to the allegations before the Commission decides. If violations are confirmed, the DSA allows fines of up to 6% of a company's worldwide annual turnover.\nMeta says it firmly rejects the findings. It says it has removed 16 million accounts linked to criminal scam centers and taken down more than 159 million scam ads in the past year, most before anyone reported them.\n## Why it matters\nInvestment and celebrity deepfake scams spread through social media ads are one of the biggest sources of online fraud losses in Europe. The case tests how far the DSA can push large platforms to take responsibility for fraudulent advertising.\n## What to do\n- Treat social media ads promising investment returns or featuring celebrity endorsements as suspect.\n- Report scam ads through the platform's reporting tools.\n- Never enter card details on a site you reached from an unsolicited ad.",
+  "who": "Facebook and Instagram users in the EU, advertisers and online platforms subject to the DSA.",
+  "todo": "Be skeptical of investment and celebrity-endorsed ads on social media and report scam ads you see.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Record",
+    "url": "https://therecord.media/ec-says-meta-likely-broke-law-scam-ads"
+   },
+   {
+    "name": "Help Net Security",
+    "url": "https://www.helpnetsecurity.com/2026/12/04/meta-scam-ads-facebook-instagram-eu-dsa/"
+   }
+  ]
+ },
+ {
+  "slug": "nvidia-inc-ransom-claims-650gb-data-theft",
+  "date": "2026-12-03",
+  "cat": "Ransomware",
+  "sev": "high",
+  "title": "INC Ransom claims it stole 650 GB of Nvidia data, two weeks after a separate gang's claim",
+  "dek": "The gang posted screenshots marked 'NVIDIA Confidential' and threatened to leak files within about three weeks. Nvidia hasn't confirmed a breach.",
+  "body": "The INC Ransom extortion gang has listed Nvidia on its leak site, claiming to have stolen about 650 GB of confidential data. The Register reported the claim on December 3, and Cybernews described the material the group posted as proof.\n## The claim\nINC says the data covers Nvidia projects from 2019 to 2026 and includes engineering documents, blueprints and development materials. The gang published around 25 screenshots, some marked \"NVIDIA Confidential,\" and listed phone numbers it says belong to senior executives and employees. It gave Nvidia roughly three weeks before it says it will leak the files. None of this has been independently verified.\nINC says the breach is new and unrelated to earlier incidents. Nvidia did not respond to requests for comment from The Register or Cybernews.\n## Earlier claim\nIn mid-November a different gang, The Gentlemen, also listed Nvidia on its leak site. At that time Nvidia said it was looking into a possible incident affecting a third-party partner and had found no sign its own systems or networks were compromised. Researchers noted then that The Gentlemen has exaggerated claims before. It's not known whether the two claims are connected.\n## Why it matters\nINC Ransom is a long-running and active extortion operation. If the claim is genuine, leaked engineering files could matter to Nvidia's competitors and partners, while the listed phone numbers raise the risk of targeted phishing or vishing against staff. Ransomware gangs, however, often inflate what they've taken to pressure victims.\n## What to do\n- Nvidia employees and partners should expect phishing or calls that use leaked contact details and verify unexpected requests.\n- Organizations sharing engineering data with large vendors should review what third parties hold and how it's protected.\n- Watch for an official statement from Nvidia before drawing conclusions.",
+  "who": "Nvidia, its employees and partners whose data or contact details may be involved.",
+  "todo": "Verify unexpected calls or messages claiming to be from Nvidia staff and wait for Nvidia's confirmation before assuming data was leaked.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Register",
+    "url": "https://www.theregister.com/a/5314398"
+   },
+   {
+    "name": "Cybernews",
+    "url": "https://cybernews.com/security/nvidia-confidential-data-stolen-inc-ransom/"
+   }
+  ]
+ },
+ {
+  "slug": "osaic-wealth-breach-3-3-million-social-security-account-numbers",
+  "date": "2026-12-02",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "Osaic wealth management breach exposed Social Security and account numbers of over 3.3 million people",
+  "dek": "An unauthorized party was inside Osaic's systems from November 1 to 9. The broker-dealer network is offering identity theft protection to affected clients.",
+  "body": "Osaic, one of the largest US networks of independent financial advisers and broker-dealers, has disclosed a data breach affecting more than 3.3 million people. A filing with Oregon's data breach database lists 3,336,120 affected individuals, Wealth Management reported on December 2.\n## What happened\nAccording to notification letters dated November 25, an unauthorized third party accessed Osaic's systems between November 1 and November 9. Osaic found evidence of the intrusion on November 9, started an investigation with outside cybersecurity specialists, and says the affected systems have been fixed. It has not said how the attackers got in, and no group has publicly claimed the attack.\nThe exposed information includes names, Social Security numbers, account numbers, phone numbers and email addresses, and possibly other details clients had given Osaic. Osaic says it serves more than 4 million clients through its advisers and partner institutions, so the full number of people affected is not yet clear. Other state filings list smaller counts, suggesting notices are going out in stages.\nThis is not the first breach notice Osaic has sent to clients, according to trade press.\n## Why it matters\nThe combination of Social Security numbers and financial account numbers is exactly what fraudsters need for identity theft and account takeover attempts, including social engineering calls that impersonate a client's adviser.\n## What to do\n- If you get an Osaic notice, enroll in the free monitoring and identity theft protection it offers.\n- Review your investment and bank statements and your credit reports regularly over the coming years.\n- Consider freezing your credit with the major bureaus.\n- Verify any call or email about your account by contacting your adviser through a number you already know.",
+  "who": "Clients of Osaic-affiliated financial advisers and institutions, more than 3.3 million people.",
+  "todo": "Enroll in the offered monitoring, freeze your credit, and verify account-related calls through known contact numbers.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "Wealth Management",
+    "url": "https://www.wealthmanagement.com/financial-cybersecurity/osaic-data-breach-hits-over-3-million-clients"
+   }
+  ]
  }
 ]
