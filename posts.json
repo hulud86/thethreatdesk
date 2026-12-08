@@ -5457,5 +5457,233 @@
         "url": "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html"
       }
     ]
+  },
+  {
+    "slug": "hashicorp-github-bot-accounts-hijacked-ci-secrets-stolen-releases-paused",
+    "date": "2026-12-07",
+    "cat": "Breaches",
+    "sev": "critical",
+    "title": "HashiCorp pauses software releases after hijacked GitHub bots stole CI secrets, possibly signing keys",
+    "dek": "Attackers took over two HashiCorp bot accounts, planted credential-stealing code in 12 repositories and lifted secrets tied to Terraform providers, Vault and Packer.",
+    "body": "HashiCorp, the IBM-owned maker of Terraform and Vault, disclosed on December 7 that attackers had hijacked two of its GitHub bot accounts and used them to slip credential-stealing code into 12 repositories. The company says it spotted the activity on December 5 and has restricted new software releases while it investigates and rotates secrets.\n## What was taken\nThe malicious code harvested secrets from HashiCorp's continuous integration pipelines. According to analysis by Aikido Security and StepSecurity reported by SecurityWeek, the stolen material may include release-signing keys, and some credentials ended up visible in public GitHub workflow logs.\n- Credentials linked to the Terraform providers for AWS, Google Cloud and Azure, plus Vault, Packer and the HashiCorp developer portal, were exposed.\n- One stolen token could have let attackers change download links and install instructions on HashiCorp's website.\n- One compromised account had rights to modify Vault's main codebase and publish Vault plugin releases. Access to the private Vault Enterprise repository is possible but not confirmed.\nStepSecurity could not determine how the first bot account was compromised.\n## Releases look clean so far\nHashiCorp says it has found no evidence that published community or enterprise releases were tampered with. Aikido found no malicious code in shipped releases or on the production developer site, and StepSecurity had seen no new releases from the affected projects since the intrusion.\n## Why it matters\nTerraform providers and Vault sit at the heart of many organizations' cloud and secrets infrastructure. If signing keys were stolen, attackers could try to pass off tampered builds as genuine until those keys are replaced.\n## What to do\n- Pause automated upgrades of HashiCorp tools and Terraform providers for now.\n- Pin Terraform providers and modules to known-good versions and verify checksums.\n- Review CI, Terraform Cloud and Vault audit logs for unusual activity.\n- Watch HashiCorp's advisories for key rotation and any re-signed releases.",
+    "who": "Organizations using Terraform, the AWS, Google Cloud and Azure Terraform providers, Vault, Packer and other HashiCorp tools.",
+    "todo": "Pause automatic HashiCorp upgrades, pin provider versions, check logs and follow HashiCorp's advisories on key rotation.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/hashicorp-restricts-software-releases-following-cyberattack/"
+      }
+    ]
+  },
+  {
+    "slug": "teamviewer-cve-2026-125690-cvss-10-remote-code-execution-patch",
+    "date": "2026-12-07",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "TeamViewer patches a maximum-severity flaw chain that allows remote code execution",
+    "dek": "CVE-2026-125690 affects TeamViewer Remote, Tensor and ONE on nearly every platform. No attacks have been seen, and technical details are being held back for now.",
+    "body": "TeamViewer has released updates for a critical chain of vulnerabilities, tracked as CVE-2026-125690 and rated 10.0 on the CVSS scale, that could let an attacker run code on a device over the network. The Hacker News reported the fix on December 7.\n## What is affected\nThe flaw was reported by an independent researcher through TeamViewer's bug bounty program late on Friday, December 4, and patches followed within days.\n- Affected: TeamViewer Remote, TeamViewer Tensor and TeamViewer ONE.\n- Not affected: TeamViewer DEX, Frontline and Engage.\nTeamViewer has not listed specific version numbers. Security firm watchTowr, which says it reproduced the bug and confirmed its impact, described it as affecting almost every version on every operating system, though it noted some preconditions for a targeted attack.\n## Exploitation status\nTeamViewer says it has no evidence the chain has been exploited. It is withholding technical details until customers have had time to update, after which it will publish them in a security bulletin. Remote access tools are a favorite target for ransomware crews, so the window before details leak or are reverse-engineered from the patch may be short.\n## Stopgap protection\nTeamViewer added a server-side safeguard so vulnerable clients only accept new connections from partners they have connected with before. The company stresses this does not replace the update.\n## What to do\n- Update every TeamViewer Remote, Tensor and ONE installation to the latest version now.\n- Inventory where TeamViewer is installed, including on servers and kiosks you may have forgotten.\n- If you cannot update, stop TeamViewer services on those machines.\n- Where TeamViewer is not needed, consider blocking port 5938 and TeamViewer domains, as watchTowr suggests.",
+    "who": "Users and administrators of TeamViewer Remote, TeamViewer Tensor and TeamViewer ONE on any operating system.",
+    "todo": "Update TeamViewer immediately; if that is not possible, stop its services. Block port 5938 where the tool is not used.",
+    "cves": [
+      "CVE-2026-125690"
+    ],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html"
+      }
+    ]
+  },
+  {
+    "slug": "nhn-cloud-breach-nvidia-gpu-driver-flaw-hypervisor-gwangju",
+    "date": "2026-12-07",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "NHN Cloud says attackers used Nvidia GPU driver flaws to break out of containers and reach hypervisors",
+    "dek": "The South Korean provider says intruders compromised GPU containers in its Gwangju region, planted malware on some hypervisors and reached customer servers.",
+    "body": "South Korean cloud provider NHN Cloud has confirmed that attackers exploited vulnerabilities in Nvidia GPU drivers to break into its Gwangju region, which hosts a national AI data center. The company disclosed the incident on December 6 and 7, about a week after the first intrusion.\n## How the attack unfolded\nThe first intrusion attempt came at about 5:25 a.m. Seoul time on November 29. The attackers exploited a driver flaw in GPU container environments, then moved down to the hypervisor layer that keeps customer virtual machines apart on shared hardware. Malware was installed on some hypervisors, and several customer virtual servers showed signs of communicating with outside systems.\nNHN Cloud has not said which Nvidia vulnerabilities were used. IT-Connect notes that Nvidia's September 30 bulletin fixed 114 driver and vGPU flaws, including root-escalation bugs and a guest-to-host vGPU manager issue, but any link to this attack is unconfirmed.\n## Response and impact\n- NHN Cloud isolated affected nodes, blocked two attacker IP addresses, shut down the API of a compromised admin tool and revoked leaked credentials.\n- Its console and APIs were down for several hours during emergency work; API access returned in all regions on December 7.\n- The company reported the breach to KISA and notified affected customers individually.\nNo leak of personal data has been confirmed. The Gwangju facility runs AI workloads for about 200 institutions and businesses, according to Dataconomy.\n## Why it matters\nGPU drivers run with high privileges and are now standard in shared AI infrastructure. A container escape through a driver bug undermines the isolation that multi-tenant clouds depend on.\n## What to do\n- Bring Nvidia GPU drivers and vGPU software up to the latest fixed releases in the September 2026 bulletin or later.\n- Treat GPU containers as untrusted and limit their access to host devices.\n- NHN Cloud customers in Gwangju should review their instances for unknown outbound connections and rotate credentials.",
+    "who": "NHN Cloud customers, especially in the Gwangju region, and any operator of shared GPU infrastructure.",
+    "todo": "Patch Nvidia GPU and vGPU drivers, restrict container access to GPU devices, and check Gwangju instances for unusual outbound traffic.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Dataconomy",
+        "url": "https://dataconomy.com/2026/12/07/nhn-cloud-confirms-nvidia-gpu-driver-breach-at-ai-data/"
+      },
+      {
+        "name": "IT-Connect",
+        "url": "https://www.it-connect.tech/nhn-cloud-confirms-nvidia-gpu-driver-flaws-used-to-breach-hypervisors/"
+      }
+    ]
+  },
+  {
+    "slug": "nestle-investigates-cyberattack-emperador-80-million-ransom-demand",
+    "date": "2026-12-07",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Nestlé investigates possible cyberattack after a group demands $80 million for allegedly stolen files",
+    "dek": "A group calling itself Emperador claims it took 51 GB of Nestlé data and set a December 26 deadline. Nestlé says operations are running normally.",
+    "body": "Nestlé is investigating what it calls indications of a cybersecurity incident after a group calling itself Emperador claimed to have stolen data from the food and drinks giant and demanded an $80 million ransom, AFP reported on December 8.\n## The claim\nThe group posted its claim on Sunday evening, December 6, according to the monitoring sites FrenchBreaches and Cyberattaque.org.\n- It says it took about 360,000 files totaling 51 GB.\n- It wants $80 million in Bitcoin or Monero.\n- It set a 20-day countdown, threatening to publish the data around December 26.\nThe group released samples, but FrenchBreaches said the attack remains to be confirmed and Cyberattaque.org urged caution about several elements of the claim. A ransom demand of this size is far above what extortion groups typically ask, which is one reason observers are treating it carefully.\n## What Nestlé says\nNestlé told AFP it has brought in outside cybersecurity experts and has not identified any impact on its operations, which continue as normal. It said it could not comment further while the investigation is under way. The company has not confirmed that any data was taken or said what kind of data might be involved.\n## Why it matters\nWhether or not the claim holds up, food manufacturers have become frequent extortion targets because production stoppages are costly and supply chains are tightly linked. Suppliers, distributors and employees should expect phishing that references the incident.\n## What to do\n- Nestlé partners and staff should be wary of unexpected emails or calls citing the incident or asking for credentials or payment changes.\n- Verify any change to banking details through a known contact.\n- Watch for official notices from Nestlé rather than relying on leak-site claims.",
+    "who": "Nestlé employees, suppliers, distributors and business partners whose data could be in the allegedly stolen files.",
+    "todo": "Treat incident-themed emails with suspicion, verify payment changes by phone, and wait for Nestlé's official findings.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Free Malaysia Today (AFP)",
+        "url": "https://www.freemalaysiatoday.com/category/highlight/2026/12/08/nestle-probing-possible-cyberattack-after-hackers-demand-us-80mil"
+      },
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/nestle-investigating-potential-cyberattack-as-hackers-claim-data-theft/"
+      }
+    ]
+  },
+  {
+    "slug": "nrg-energy-customer-data-theft-sec-filing-direct-energy-lockbit",
+    "date": "2026-12-07",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "US power company NRG says hackers stole customer names, addresses and birth dates",
+    "dek": "NRG disclosed the theft in an SEC filing. Separately, LockBit listed NRG brand Direct Energy and set a December 15 leak deadline, but no link has been confirmed.",
+    "body": "NRG Energy, one of the largest US power and home services companies, has told the Securities and Exchange Commission that hackers stole company data including personal information of customers and prospective customers. The filing was made on December 4 and reported by SecurityWeek on December 7.\n## What was taken\nNRG says the stolen data may include names, addresses and dates of birth. It says it has seen no evidence that financial information or other highly sensitive data was taken. The company has not said how many people are affected; it serves about 8 million customers in North America through brands including Reliant, Direct Energy, Green Mountain Energy and Vivint.\nNRG says the incident has not affected power generation or its ability to serve customers. It has notified law enforcement and regulators and does not expect a material impact on the business.\n## A possible ransomware link\nOn November 30, the LockBit ransomware group added Direct Energy to its leak site and threatened to publish data on December 15. It posted no samples or proof. It is not clear whether that listing and NRG's filing describe the same incident, and NRG has not said whether ransomware was involved.\n## Why it matters\nNames, addresses and birth dates are enough to fuel convincing utility-billing scams and identity fraud, even without financial data. Energy customers are frequent targets of fake shut-off threats and overpayment refund scams.\n## What to do\n- NRG, Reliant, Direct Energy, Green Mountain and Vivint customers should watch for calls or texts threatening disconnection or offering refunds, and contact the company only through official channels.\n- Consider a credit freeze if you are concerned about identity fraud.\n- Look out for a formal breach notice from NRG.",
+    "who": "Current and prospective customers of NRG and its brands, including Reliant, Direct Energy, Green Mountain Energy and Vivint.",
+    "todo": "Ignore unsolicited disconnection or refund calls, contact your provider through official channels, and consider a credit freeze.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/us-power-giant-nrg-reveals-customer-data-theft/"
+      }
+    ]
+  },
+  {
+    "slug": "woolworths-suspends-online-shopping-everyday-rewards-new-unauthorized-activity",
+    "date": "2026-12-08",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Woolworths suspends online shopping and Everyday Rewards after finding new unauthorized activity",
+    "dek": "The grocer took systems offline across Woolworths, BIG W and Milkrun days after disclosing a breach of a 14-million-record database. Stores remain open.",
+    "body": "Woolworths Group temporarily shut down online shopping and its Everyday Rewards loyalty services on December 8 after finding potentially unauthorized activity across several systems, GBHackers reported. It is a sharp escalation from the breach the company disclosed four days earlier.\n## What is down\n- Online ordering for Woolworths Supermarkets in Australia and New Zealand.\n- Discount chain BIG W's online services.\n- Rapid delivery service Milkrun.\n- The Everyday Rewards app and website, which had already been restricted since December 4.\nPhysical supermarkets and BIG W stores stayed open. Woolworths says it isolated the affected systems as a precaution and has not given a timeline for restoring them.\n## How it connects to the earlier breach\nOn December 4, Woolworths said attackers had accessed a customer database holding information on about 14 million Australians. That figure describes the database, not a confirmed count of affected people. A sample of data from that breach appeared online on December 7.\nThe new notice did not say whether more customer data was accessed or taken, how the intruders got in, whether the same attackers are responsible for both incidents, or whether ransomware is involved. Woolworths is working with the Australian Signals Directorate, the National Office of Cyber Security and outside specialists.\n## What to do\n- Woolworths, BIG W and Everyday Rewards customers should expect phishing that mentions the outage, refunds or rewards points, and should not click links in such messages.\n- Change your Woolworths account password if you reused it anywhere else, and turn on any available extra verification.\n- Check Everyday Rewards balances and linked payment cards once services return.",
+    "who": "Woolworths, BIG W, Milkrun and Everyday Rewards customers in Australia and New Zealand.",
+    "todo": "Beware outage-themed phishing, change reused passwords and check rewards balances and cards when services come back.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "GBHackers",
+        "url": "https://gbhackers.com/woolworths-shuts-down-online-shopping/"
+      }
+    ]
+  },
+  {
+    "slug": "doordash-breach-274-million-email-addresses-have-i-been-pwned-the-cabal",
+    "date": "2026-12-08",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Have I Been Pwned loads 274 million email addresses allegedly taken in the DoorDash breach",
+    "dek": "A group calling itself The Cabal claims more than 300 million records. Nearly half of the leaked addresses had never appeared in a known breach before.",
+    "body": "The scale of DoorDash's recent breach has come into sharper focus after Have I Been Pwned (HIBP) received a file it says holds about 274 million email addresses allegedly taken from the delivery company, SecurityWeek reported on December 8.\n## The leaked data\nA group calling itself The Cabal listed DoorDash on its leak site, claiming more than 300 million records, and published a sample of about 6.9 million records with names, email addresses, email hashes and phone numbers. The file HIBP received runs to about 281 million rows and includes internal DoorDash customer IDs. Nearly half of the email addresses were not in any previous breach HIBP tracks.\nDoorDash has about 56 million monthly active users, so the file likely includes many past and inactive accounts.\n## What DoorDash has said\nDoorDash said last week that attackers using automated AI tools had access to its systems from October 22 to November 25. It says names, email addresses, phone numbers and delivery addresses were exposed, along with some delivery information for Dashers, and that for most affected users only an email address was involved. It says bank account numbers, government IDs, driver's license numbers, payment cards and passwords were not affected.\nThe company told SecurityWeek it would not validate the hackers' claims and has not disclosed how many people were affected. HIBP founder Troy Hunt said members of his own family were in the data but received no notice from DoorDash.\n## What to do\n- Check your email address on Have I Been Pwned.\n- Expect phishing and texts posing as DoorDash about orders, refunds or account problems; go to the app directly instead of clicking links.\n- Change your DoorDash password if you reused it elsewhere and enable two-factor authentication.",
+    "who": "DoorDash customers and Dashers, including people with old or inactive accounts.",
+    "todo": "Check Have I Been Pwned, ignore DoorDash-themed links, and enable two-factor authentication on your account.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/274-million-emails-potentially-impacted-by-doordash-data-breach/"
+      }
+    ]
+  },
+  {
+    "slug": "cisa-kev-exchange-owa-cve-2026-145693-federal-deadline-december-10",
+    "date": "2026-12-07",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "CISA gives federal agencies until Thursday to mitigate the exploited Exchange OWA zero-day",
+    "dek": "CVE-2026-145693 joins CISA's exploited-vulnerabilities list with a December 10 deadline. Microsoft still has no patch, only an emergency mitigation.",
+    "body": "CISA added the Microsoft Exchange zero-day CVE-2026-145693 to its Known Exploited Vulnerabilities catalog on December 7 and ordered federal civilian agencies to secure their servers by Thursday, December 10, BleepingComputer reported. The three-day window is unusually short and reflects how exposed on-premises Exchange servers are.\n## The flaw\nMicrosoft describes CVE-2026-145693 as a spoofing bug caused by cross-site scripting in Outlook Web Access. A crafted email can run script in a victim's webmail session. Microsoft confirmed attacks last week and has not released a security update.\n## Who is affected\n- Exchange Server Subscription Edition (SE).\n- Exchange 2016 and 2019, which are out of support and will not receive a patch.\n## Mitigation, not a fix\nMicrosoft's Exchange Emergency Mitigation Service applies a protective rule automatically on Exchange SE servers where it is enabled. Air-gapped servers or those that cannot use the service can run the Exchange On-premises Mitigation Tool. Microsoft calls this an emergency measure. It also does not protect OWA sessions opened in Internet Explorer or in Edge's IE mode.\nCISA urged all organizations, not just federal agencies, to act. It has now flagged 21 Exchange vulnerabilities as exploited over five years, 14 of which ransomware gangs have used.\n## What to do\n- Confirm the Emergency Mitigation Service is enabled and the mitigation has applied on every Exchange SE server.\n- Run Microsoft's mitigation tool on servers that cannot reach the service, following Microsoft's advisory for this CVE.\n- Stop opening OWA in Internet Explorer or IE mode.\n- Plan a move off Exchange 2016 and 2019, which will stay unpatched.\n- Install the security update as soon as Microsoft releases it.",
+    "who": "Organizations running on-premises Exchange Server SE, 2016 or 2019 with Outlook Web Access, including US federal agencies.",
+    "todo": "Make sure Microsoft's emergency mitigation is applied, avoid IE mode for OWA, and patch as soon as an update ships.",
+    "cves": [
+      "CVE-2026-145693"
+    ],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday/"
+      }
+    ]
+  },
+  {
+    "slug": "unhcr-refugee-health-system-breach-660000-people-11-countries",
+    "date": "2026-12-07",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "UN Refugee Agency says a breach of its refugee health system exposed data on 660,000 people",
+    "dek": "Attackers exploited a vulnerability in UNHCR's iRHIS platform. About 140,000 people in 11 African and Asian countries had health information exposed.",
+    "body": "The UN Refugee Agency, UNHCR, says a cyberattack exposed personal data on about 660,000 people in at least 11 countries, including health information for roughly 140,000 of them. The Record reported the disclosure on December 7.\n## What happened\nAttackers broke into UNHCR's Integrated Refugee Health Information System, known as iRHIS, by exploiting a vulnerability. The platform holds health and nutrition data that officials use to plan public health responses in refugee settings. UNHCR announced the breach on Friday but did not say when the attack took place. It does not know who was responsible, and no group has claimed it.\n## What was exposed\nA UNHCR spokesperson said the data includes names, email addresses, employment and other personal details. For some people it also includes health information and details of the care they received.\nThe affected countries are Bangladesh, Burkina Faso, Burundi, Cameroon, the Democratic Republic of the Congo, Ethiopia, Kenya, the Republic of the Congo, Rwanda, South Sudan and Tanzania.\n## Response\nUNHCR says protecting affected people is its main priority. It plans to inform and support them and has set up a website where people can check whether their data was taken, contact officials and follow the investigation.\n## Why it matters\nRefugees are among the people least able to absorb the harm from leaked identity and health data, which can expose them to discrimination, fraud or targeting. The incident follows breaches at other UN bodies, including the World Food Programme earlier this year and a UNDP ransomware attack in 2024.\n## What to do\n- People who received care in UNHCR-supported health programs in the listed countries should use UNHCR's official breach website to check their status.\n- Be cautious of anyone contacting you about the breach and asking for money or more personal information.\n- Humanitarian organizations should review internet-facing case management and health platforms for unpatched flaws.",
+    "who": "Refugees and others served by UNHCR health programs in 11 countries, and staff whose details are held in iRHIS.",
+    "todo": "Use UNHCR's official breach site to check exposure, and ignore unsolicited requests for money or personal data.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/unhcr-says-660000-impacted-data-breach-refugees"
+      }
+    ]
+  },
+  {
+    "slug": "greece-cyberattack-state-it-myaade-tax-portal-taxisnet-passwords",
+    "date": "2026-12-07",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Greece fights an ongoing cyberattack on the IT systems behind its tax portal and government services",
+    "dek": "Officials say the attack began Friday and is still under way. The myAADE tax portal went offline briefly, and citizens are told to change Taxisnet passwords.",
+    "body": "Greek authorities are investigating a cyberattack on state IT infrastructure that supports the country's online tax services and hundreds of other government applications, The Record reported on December 7.\n## What happened\nThe attack was detected on Friday, December 4. The Ministry of Digital Governance said it was working with the National Cybersecurity Authority and other agencies to determine its nature and scope. On Sunday, Demosthenes Anagnostopoulos, the secretary-general for information systems and digital governance, told public broadcaster ERT that the attack was still ongoing and that the focus was on keeping services running and protecting citizens' data.\nThe myAADE tax portal was offline for nearly three hours on Saturday. A separate statement put that down to infrastructure upgrades and did not explicitly tie it to the attack.\n## Data and attribution\nOfficials say they have found no evidence that citizens' personal data was leaked, and they have not identified who is behind the attack. As of Monday, citizens were being advised to change their Taxisnet passwords. Taxisnet credentials give individuals and businesses access to hundreds of government services.\nDays earlier, Greek officials said hackers had targeted the foreign and justice ministries, and the head of the cybersecurity agency suggested a known Chinese hacking group may have been responsible. It has not been confirmed whether those intrusions and the current attack are linked.\n## What to do\n- Change your Taxisnet password now and do not reuse it on any other site.\n- Be alert to emails or texts claiming to be from AADE or gov.gr about refunds, fines or account checks, and log in only by typing the official address.\n- Businesses that integrate with Greek government services should watch for unusual API or account activity.",
+    "who": "Greek citizens and businesses that use Taxisnet, myAADE and other gov.gr services.",
+    "todo": "Change Taxisnet passwords, avoid links in tax-themed messages, and log in only through official addresses.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/greece-tax-portal-myaade-disruption"
+      }
+    ]
+  },
+  {
+    "slug": "poland-tusk-nso-group-full-access-pegasus-surveillance-data",
+    "date": "2026-12-07",
+    "cat": "Policy & takedowns",
+    "sev": "info",
+    "title": "Poland's prime minister says NSO Group had full access to data gathered with Pegasus spyware",
+    "dek": "Donald Tusk says the spyware maker could see data the former government collected on opponents, including him. Prosecutors allege nearly 600 people were surveilled.",
+    "body": "Polish Prime Minister Donald Tusk says Israeli spyware maker NSO Group had full access to private data that the former Law and Justice (PiS) government collected with Pegasus, including data gathered by spying on Tusk himself, his family and his lawyer. The Hacker News reported the claim on December 7.\n## What Tusk said\nIn a post on X, Tusk called the affair one of the biggest scandals in Polish history since the fall of communism and accused the former leadership of running the country like an organized criminal group. He also named former national prosecutor Bogdan Święczkowski.\nNSO Group has long denied that it can access intelligence its government customers collect with Pegasus. No new statement from the company was reported.\n## The investigation so far\n- Prosecutors allege the previous government used Pegasus against nearly 600 people between November 2017 and December 2022.\n- An official inquiry began in April 2024.\n- In February 2026, former heads of the ABW and SKW security services were charged; one denied the accusations.\n- Last week nine more people were charged, including former heads of the CBA anti-corruption bureau, ABW, SKW and the police.\n- In October, prosecutors said the CBA did not fully control the system and that data passed through an anonymizing network run by the manufacturer.\n## Why it matters\nIf a commercial spyware vendor can see what its government clients collect, the privacy risk extends well beyond the targets of any single operation. The claim adds weight to calls in Europe for tighter rules on the sale and use of mercenary spyware.\n## What to do\n- People who fear they are targeted by commercial spyware should keep phones fully updated, consider Lockdown Mode on iPhone and seek help from groups such as Access Now's digital security helpline.",
+    "who": "Polish politicians, lawyers and journalists, and policymakers weighing rules on commercial spyware.",
+    "todo": "High-risk users should keep devices updated, enable iPhone Lockdown Mode and get expert help if they suspect spyware.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html"
+      }
+    ]
+  },
+  {
+    "slug": "lg-energy-solution-restarts-seven-of-15-plants-after-cyberattack",
+    "date": "2026-12-07",
+    "cat": "Breaches",
+    "sev": "info",
+    "title": "LG Energy Solution restarts seven of its 15 battery plants after the cyberattack",
+    "dek": "The plants back online are reportedly all in the US. LG says it has found no sign of data theft so far, and sister company LG CNS reports a separate incident.",
+    "body": "LG Energy Solution has restarted production at seven of its 15 manufacturing sites after a cyberattack forced it to shut down network systems in South Korea and abroad, The Record reported on December 7. Media reports say all seven of the restarted plants are in the United States.\n## Where things stand\nThe battery maker, which supplies Tesla, GM and Hyundai, detected the attack early on Sunday, December 6, and took systems offline as a precaution. It is bringing factories back in stages as each one completes security checks and has not said when the rest will reopen.\nSouth Korean media have reported a suspected ransomware attack, but the company has not confirmed that, named the attackers or explained how they got in. According to media reports, its internal investigation has so far found no evidence that technology or data was stolen or that manufacturing equipment was taken over. LG told Yonhap that follow-up checks showed the malware had not been activated.\nIn a regulatory filing, LG Energy Solution said it had secured its systems, was assessing the financial impact and was working with authorities.\n## A second LG incident\nLG CNS, the LG Group's IT services arm, reported suspicious activity over the weekend in virtual desktop infrastructure used by several LG affiliates. It restricted access, notified authorities and says it found no sign of leaked personal or customer data. It is unclear whether the two incidents are connected.\nLG Energy Solution has had other recent incidents, including a breach of a virtual account registration system disclosed on November 27 and an Akira ransomware attack on an overseas factory in November 2025.\n## What to do\n- LG customers and suppliers should verify any requests to change payment details or share credentials during the recovery.\n- Manufacturers should test their ability to isolate shared IT services, such as virtual desktops, from plant networks.",
+    "who": "LG Energy Solution, its automaker and energy-storage customers, suppliers, and LG affiliates that use LG CNS services.",
+    "todo": "Verify payment-change requests from LG contacts and rehearse isolating shared IT services from plant networks.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/lg-energy-cyberattack-factories"
+      }
+    ]
   }
 ]
