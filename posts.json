@@ -5685,5 +5685,297 @@
         "url": "https://therecord.media/lg-energy-cyberattack-factories"
       }
     ]
+  },
+  {
+    "slug": "microsoft-december-2026-patch-tuesday-kerberos-asp-net-exchange-zero-day-unpatched",
+    "date": "2026-12-08",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "Microsoft's December Patch Tuesday fixes about 1,330 flaws but leaves the exploited Exchange zero-day unpatched",
+    "dek": "Critical Kerberos and ASP.NET bugs headline a record-size release. The Exchange OWA zero-day still has only a mitigation, so admins must confirm it is applied on every server.",
+    "body": "Microsoft released its December 2026 security updates on December 8, covering roughly 1,330 vulnerabilities in its own products. Trackers give totals between about 1,320 and 1,329; reports of 1,541 also count more than 700 Linux kernel CVEs shipped for Azure Linux. Windows accounts for about 800 of the fixes, Office for about 220 and SQL Server for over 100. Roughly 100 are rated critical.\n## The Exchange zero-day is still open\nThe update does not fix CVE-2026-145693, the cross-site scripting flaw in Outlook on the web for Exchange Server Subscription Edition that attackers are already exploiting with crafted emails. Microsoft's guidance remains to rely on the mitigation delivered by the Exchange Emergency Mitigation Service, or the EOMT script on older builds. Exchange Online is not affected. A separate Exchange SE update fixes two critical remote code execution bugs but does not address the OWA zero-day. CISA's deadline for federal agencies is December 10.\nMicrosoft's notes also mention exploitation of the Azure API Management flaw CVE-2026-139934, which was fixed on the service side in November. Secrets stolen before the fix still work, so they need rotating.\n## Critical bugs to prioritize\n- CVE-2026-132566, a Kerberos remote code execution flaw rated 9.8 that affects supported Windows Server versions; domain controllers come first.\n- CVE-2026-142748, dubbed NemesIIS, a 9.8-rated ASP.NET flaw on .NET Framework that already draws exploitation attempts.\n- Critical code execution bugs in SharePoint, Windows OLE and Exchange SE.\nTwo flaws were publicly disclosed before patches: a Windows Narrator lock-screen bypass (CVE-2026-135312) that needs physical access, and an Entra Connect privilege escalation (CVE-2026-20961).\n## What to do\n- Patch domain controllers and internet-facing IIS servers first.\n- On every Exchange SE server, check that the OWA mitigation shows as applied, and install the new Exchange update.\n- Rotate Azure API Management and linked Key Vault secrets if you have not already.",
+    "who": "Windows, Windows Server, Exchange Server, SharePoint, Office and .NET Framework administrators.",
+    "todo": "Patch domain controllers and IIS servers first, and confirm the Exchange OWA mitigation is active on every server.",
+    "cves": [
+      "CVE-2026-145693",
+      "CVE-2026-132566",
+      "CVE-2026-142748",
+      "CVE-2026-139934",
+      "CVE-2026-135312",
+      "CVE-2026-20961"
+    ],
+    "sources": [
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/"
+      },
+      {
+        "name": "SOCRadar",
+        "url": "https://socradar.io/blog/december-2026-patch-tuesday/"
+      },
+      {
+        "name": "JetPatch",
+        "url": "https://jetpatch.com/blog/patch-management/microsoft-december-2026-patch-tuesday/"
+      }
+    ]
+  },
+  {
+    "slug": "nemesiis-asp-net-cve-2026-142748-exploitation-attempts-hours-after-patch",
+    "date": "2026-12-09",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "Attackers start probing NemesIIS, a critical ASP.NET flaw, within a day of Microsoft's patch",
+    "dek": "CVE-2026-142748 lets one unauthenticated web request run code on IIS servers running ASP.NET on .NET Framework. Sensors logged over 100 attempts within 24 hours.",
+    "body": "A critical ASP.NET vulnerability patched in Microsoft's December 8 updates is already being tested by attackers. CVE-2026-142748, rated 9.8 and nicknamed NemesIIS, lets an unauthenticated attacker run code on a server with a single HTTP request and no user interaction.\n## What is affected\nThe bug sits in the ASP.NET framework itself rather than in any one application. It affects IIS servers hosting classic ASP.NET applications on .NET Framework that allow runtime compilation. Applications built on .NET Core or .NET 5 and later are not affected. Searchlight Cyber found and reported the flaw, and says it used OpenAI's Daybreak AI models in the research.\n## Early exploitation attempts\nThreat intelligence firm Previdian said its sensors recorded 126 exploitation attempts from 16 IP addresses within 24 hours of disclosure. The requests look for telltale markers in responses that would show code had run. Previdian has not confirmed any successful compromise, but scanning this fast usually means working exploits are close behind. Because the flaw is in the framework, many older line-of-business and intranet sites could be exposed even if their own code is sound.\n## What to do\n- Install the December .NET Framework updates on every IIS server and restart it; the fix needs a reboot to take effect.\n- Inventory internet-facing ASP.NET sites, including legacy apps nobody actively maintains.\n- Check web server logs for unusual requests since December 8 and look for new files or processes spawned by the IIS worker process.\n- Where patching must wait, restrict access to exposed ASP.NET sites behind a VPN or web application firewall.",
+    "who": "Organizations running ASP.NET applications on .NET Framework under IIS, especially internet-facing ones.",
+    "todo": "Apply the December .NET Framework update and reboot IIS servers, then review logs for unusual requests since December 8.",
+    "cves": [
+      "CVE-2026-142748"
+    ],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html"
+      },
+      {
+        "name": "JetPatch",
+        "url": "https://jetpatch.com/blog/patch-management/microsoft-december-2026-patch-tuesday/"
+      }
+    ]
+  },
+  {
+    "slug": "sap-december-2026-patch-day-critical-commerce-cloud-kyma-hana-flaws",
+    "date": "2026-12-08",
+    "cat": "Vulnerabilities",
+    "sev": "high",
+    "title": "SAP's December patches fix eight critical flaws across Commerce Cloud, HANA and BTP",
+    "dek": "Unauthenticated access bugs in Commerce Cloud and BTP Kyma, and a code execution flaw in a SEEBURGER integration, lead SAP's 38 notes. None are reported as exploited.",
+    "body": "SAP published 38 new and updated security notes on its December 8 patch day, covering around 60 vulnerabilities. Eight of the notes are rated critical. SAP has not said any of the flaws are being exploited, but SAP systems are a frequent target and fixes are often reverse-engineered quickly.\n## The critical notes\n- CVE-2026-120171: a missing authorization check in SAP Commerce Cloud's yForms that can be abused without logging in when certain modules are enabled and exposed.\n- CVE-2026-120164: overlapping API rules in the SAP BTP Kyma runtime's API Gateway can give unauthenticated users access to a protected route.\n- CVE-2026-109795 (CVSS 9.9): a missing authorization check in S4CRM; the November note was updated with manual steps to apply before installing.\n- CVE-2026-40477 (CVSS 9.8): template injection in the SEEBURGER Business Integration Suite used with SAP Global Trade Services, allowing unauthenticated code execution.\n- CVE-2026-120166 (CVSS 9.6): code injection in the SAP Cloud SDK for JavaScript's OpenAPI generator through crafted API specifications.\n- CVE-2026-120172 and CVE-2026-91403 (both 9.1): memory corruption in the HANA network protocol handler, and improper certificate validation in Commerce Cloud.\n- CVE-2026-120161 (9.0): memory corruption in SAP Web Dispatcher, exploitable only with a specific undocumented setting enabled.\nAnother 13 notes fix high-severity bugs in NetWeaver, HANA, Gateway, SQL Anywhere and other products.\n## What to do\n- Prioritize internet-facing Commerce Cloud, BTP Kyma and SEEBURGER deployments.\n- Follow the manual pre-implementation steps for the updated S4CRM note before patching.\n- Developers who generate code from untrusted OpenAPI files with the SAP Cloud SDK should update the generator.",
+    "who": "SAP customers running Commerce Cloud, BTP Kyma, S4CRM, HANA, Web Dispatcher or SEEBURGER integrations.",
+    "todo": "Apply the December SAP notes, starting with internet-facing Commerce Cloud, Kyma and SEEBURGER systems.",
+    "cves": [
+      "CVE-2026-120171",
+      "CVE-2026-120164",
+      "CVE-2026-109795",
+      "CVE-2026-40477",
+      "CVE-2026-120166",
+      "CVE-2026-120172",
+      "CVE-2026-91403",
+      "CVE-2026-120161"
+    ],
+    "sources": [
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/sap-patches-critical-flaws-on-december-2026-patch-day/"
+      }
+    ]
+  },
+  {
+    "slug": "transnet-durban-container-terminals-cyberattack-force-majeure",
+    "date": "2026-12-08",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Cyberattack halts five container terminals at Durban as South Africa's port operator declares force majeure",
+    "dek": "Transnet took its Navis terminal system offline after detecting malware and is restoring terminals two at a time. It says it has no initial evidence of data compromise.",
+    "body": "South Africa's state-owned port operator Transnet Port Terminals is restoring operations after a cyberattack stopped five container terminals in Durban, the country's busiest port, over the weekend.\n## What happened\nTransnet detected malware on Friday afternoon, December 4, isolated the affected servers and took Navis, the key system used to run its container terminals, offline. It declared force majeure, a contractual step that can excuse it from some obligations after events outside its control. On Monday it said staff access to Navis had been restored and that the terminals would come back in phases, two at a time. The company says the threat is contained and that it has found no initial evidence that data was compromised.\nTransnet has not named the attackers, said how they got in or said whether a ransom was demanded. Experts quoted by the Associated Press said forensic work is needed to determine whether the goal was data theft or disruption. The independently operated Durban Gateway Terminal was not affected.\n## Why it matters\nThe outage lands on ports already struggling with congestion. The freight forwarders' association estimated a vessel backlog of about 17 days at the unaffected terminal, and delays hit exporters of perishable goods hardest. Transnet suffered a ransomware attack in July 2021 that forced manual cargo handling at several ports.\n## What to do\n- Shippers and forwarders using Durban should expect delays and confirm bookings directly with Transnet.\n- Treat unexpected emails about rerouting, new fees or changed bank details with suspicion during the recovery.\n- Port and logistics operators should test manual fallback procedures for terminal operating systems.",
+    "who": "Shippers, freight forwarders, exporters and importers moving goods through Durban and other South African ports.",
+    "todo": "Plan for delays, confirm bookings with Transnet directly and verify any payment-change requests.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "SecurityWeek (AP)",
+        "url": "https://www.securityweek.com/south-africas-ports-operator-races-to-restore-container-terminal-operations-after-cyberattack/"
+      },
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/south-africa-port-operator-declares-force-majeure-cyberattack"
+      }
+    ]
+  },
+  {
+    "slug": "state-department-shifts-embassy-payment-system-cyberattack",
+    "date": "2026-12-08",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "State Department confirms a cyberattack took its embassy payment system offline",
+    "dek": "SHIFTS, used by US embassies to pay for housing, transport and salaries, was pulled offline about two weeks ago. The flaw has been patched and payments continue through a workaround.",
+    "body": "The US State Department has confirmed a cyberattack on SHIFTS, an unclassified file transfer system that embassies use to distribute money for housing, transportation and pay. NBC News first reported on December 7 that the system had been taken offline about two weeks earlier.\n## What the department says\nA spokesperson said the department found potentially inappropriate activity involving the system and acted to protect sensitive information. A State official said the intrusion was spotted quickly, the vulnerability behind it has been patched, and a workaround is keeping payments flowing while the platform is restored. The department said it is hardening its systems through faster patching, monitoring and network segmentation.\nNBC noted the system holds information about people and organizations that are not publicly linked to the State Department, which could make the data valuable to an intelligence service. The department has not said who was responsible or whether data was taken.\n## Part of a wider pattern\nThe incident follows a run of disclosed intrusions at federal agencies, including the FBI, CIA, Treasury, Defense and Justice departments and federal court systems. The New York Times has reported that some of those breaches were carried out by China-based hackers using AI hacking tools, though no link to SHIFTS has been made public. CISA said last week it was responding to numerous incidents involving AI-backed attack platforms at federal and state agencies.\n## What to do\n- Embassy staff and contractors should watch for phishing that references payments, allowances or SHIFTS.\n- Vendors paid through embassies should confirm any change to payment instructions through a known contact.",
+    "who": "State Department staff, embassy contractors and vendors, and people whose details are held in embassy payment records.",
+    "todo": "Be wary of payment-themed phishing and verify any changed payment instructions through known contacts.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/state-department-confirms-cyberattack-on-diplomat-payment-system"
+      }
+    ]
+  },
+  {
+    "slug": "fortra-revokes-all-cobalt-strike-licenses-ai-driven-incident",
+    "date": "2026-12-08",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Fortra revokes every Cobalt Strike license after what it calls an AI-driven security incident",
+    "dek": "The company took its download server offline and issued a new build that rejects old keys. It says there is no evidence customer data or downloads were tampered with.",
+    "body": "Fortra has revoked all current license keys for Cobalt Strike, its widely used red-team and penetration testing tool, after an incident it describes as an AI-driven cybersecurity event.\n## What Fortra has said\nIn an update published December 7, Fortra said it took its download server offline and invalidated existing licenses. It has released a new version of Cobalt Strike that it says works the same way but will not accept the old keys. Fortra says it has found no evidence that customer information was compromised and does not believe any downloads were tampered with. It has hired an outside incident response firm and hopes to have customers working again by the end of the week.\nThe company has not explained what role AI played, how the attackers got in, what they accessed or whether licensing material was taken. It had promised an update by November 30 but published it a week later.\n## Why it matters\nCobalt Strike is a legitimate security tool, but cracked copies have long been a favorite of ransomware gangs and state-backed groups. Fortra credits a 2024 law enforcement operation against pirated copies with cutting malicious use by about 80 percent. Revoking every key suggests Fortra is worried that licensing or build material could help criminals produce working copies; that has not been confirmed.\n## What to do\n- Customers should download the new build only from Fortra's official portal and verify it as instructed.\n- Expect red-team engagements to pause until new keys are issued.\n- Defenders should keep Cobalt Strike detections current, since any leaked material could feed new cracked versions.",
+    "who": "Cobalt Strike licensees, including red teams and penetration testing firms, and defenders tracking malicious Cobalt Strike use.",
+    "todo": "Get the new Cobalt Strike build only from Fortra's official portal and keep Cobalt Strike detections up to date.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/fortra-revokes-cobalt-strike-licenses-ai-driven-incident"
+      },
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/fortra-revokes-all-current-cobalt.html"
+      }
+    ]
+  },
+  {
+    "slug": "australia-post-breach-5-million-customers-335000-employees-salary-data",
+    "date": "2026-12-08",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Australia Post says hackers stole data on 5 million customers and 335,000 staff, including some salaries",
+    "dek": "Customer names, addresses and emails were taken, along with employee birth dates and, in some cases, pay and super fund details. Australia Post says no card or ID data was exposed.",
+    "body": "Australia Post, the government-owned postal service, disclosed on December 8 that hackers stole personal information on about 5 million customers and 335,000 current and former employees. The intrusion was discovered on Friday, December 4.\n## What was taken\nFor customers, the data includes names, postal addresses and email addresses. For employees, it covers names, email and home addresses, phone numbers and dates of birth, and in some cases salary information and the name of the person's superannuation fund. Australia Post says no bank or card details, tax file numbers, passports or driver's licence numbers were exposed, and that its services were not disrupted.\nThe company has not said which systems were breached, how the attackers got in, who they are or whether a ransom was demanded. It apologized and urged those affected to stay alert.\n## Why the employee data matters\nSecurity experts warn that staff details such as birth dates and pay information can help criminals impersonate employees to IT help desks or pose as HR and payroll teams. Customer address and email data is well suited to parcel-delivery scams, which already target Australia Post's brand heavily.\nThe disclosure came the same day as a second incident at Woolworths, which had reported a breach of 14 million customer records days earlier. There is no indication the two are connected.\n## What to do\n- Treat texts and emails about missed deliveries or customs fees with extra suspicion, and go to the Australia Post app or website directly.\n- Employees should expect convincing payroll and super-themed phishing, and confirm any request to change bank details.\n- Organizations should tighten help desk identity checks so a birth date alone cannot reset an account.",
+    "who": "About 5 million Australia Post customers and 335,000 current and former employees.",
+    "todo": "Ignore delivery-fee texts and emails, use the official app, and verify any payroll or super-related requests.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/australia-post-hacked-employee-customer-data-breached"
+      }
+    ]
+  },
+  {
+    "slug": "agco-ptx-smart-farming-cyberattack-sec-filing-material-impact",
+    "date": "2026-12-08",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Farm equipment maker AGCO says a cyberattack on its PTx precision farming unit will hit its results",
+    "dek": "AGCO told the SEC that some PTx facilities are offline and orders are affected after a November 15 attack. It believes the intrusion is contained to PTx.",
+    "body": "AGCO, the Georgia-based maker of tractors and farm machinery, has told investors that a cyberattack on its PTx precision agriculture business is disrupting operations and will have a material financial impact.\n## What AGCO disclosed\nIn an 8-K filing with the US Securities and Exchange Commission on December 7, AGCO said attackers gained access to PTx business and manufacturing systems in an attack on November 15. Operations at some PTx facilities are temporarily unavailable, and the company's ability to fulfill certain PTx orders has been affected. PTx makes the guidance, automation and precision planting and spraying technology fitted to planters, sprayers, harvesters and fertilizer applicators.\nAGCO says it believes the threat is contained within PTx and has found no evidence of a wider compromise of its corporate network. It has notified law enforcement and expects the incident to materially affect its fourth-quarter and full-year 2026 results. It has not said when PTx systems will be fully restored.\n## Unanswered questions\nThe filing does not describe the type of attack, and no ransomware group had claimed it as of December 8. AGCO was hit by ransomware in 2022. It has not said whether customer or dealer data was taken, or whether the attack affects equipment already in farmers' fields.\n## What to do\n- PTx dealers and customers should confirm order and delivery timelines directly with AGCO.\n- Be cautious of emails about firmware updates, licenses or payments that appear to come from AGCO or PTx during the recovery.\n- Manufacturers should check how well their connected-product business units are segmented from the rest of the company.",
+    "who": "AGCO and PTx dealers, farmers waiting on PTx orders or support, and AGCO investors.",
+    "todo": "Confirm PTx orders with AGCO directly and treat unexpected update or payment emails with caution.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/agco-agriculture-company-ptx-hacked"
+      }
+    ]
+  },
+  {
+    "slug": "munich-re-takes-internet-facing-systems-offline-cyberattacks",
+    "date": "2026-12-07",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Munich Re takes all its internet-facing systems offline after attacks on several group companies",
+    "dek": "The world's largest reinsurer has begun a staged restart but warns full recovery could take considerable time. It is still checking whether data was stolen.",
+    "body": "Munich Re, the world's largest reinsurer, said on December 7 that it had taken all of its internet-facing systems offline after detecting cyberattacks against several companies in its group the previous week.\n## What the company has said\nMunich Re said it identified and contained attacks targeting several group entities and shut down exposed systems as a precaution. On December 7 it began a controlled restart, bringing back services in order of business importance. Some services will remain unavailable for now, and the company warned that a full recovery may take considerable time.\nThe company has not described the nature of the attacks, named any attacker or said whether a ransom was demanded. It told the German news agency DPA that it is still investigating whether data was stolen. Bavarian cybercrime prosecutors and the state criminal police are investigating, according to DPA.\n## Why it matters\nMunich Re employs about 44,000 people in more than 50 countries and reported around 60 billion euros in insurance revenue last year. It is also a major provider of cyber insurance, and insurers that hold policyholder and claims data are attractive targets for extortion groups. There is no indication so far that the attack was tied to its cyber insurance business.\n## What to do\n- Brokers, clients and partners should expect delays in portals and email-based services.\n- Verify any payment or bank-detail change that claims to come from Munich Re or its subsidiaries by phone, using known numbers.\n- Watch for phishing that uses the outage as a pretext, such as fake portal login pages.",
+    "who": "Munich Re group companies, their clients, brokers, cedents and business partners.",
+    "todo": "Expect service delays and verify any Munich Re payment or account-change request through a known contact.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/munich-re-cyber-insurance-offline"
+      }
+    ]
+  },
+  {
+    "slug": "clinique-bizet-paris-cyberattack-150-surgeries-cancelled-ransom-demand",
+    "date": "2026-12-08",
+    "cat": "Ransomware",
+    "sev": "high",
+    "title": "Paris clinic cancels nearly 150 surgeries after a cyberattack that reportedly came with a ransom demand",
+    "dek": "Clinique Bizet lost the software its care teams use and its phone system. Urgent patients are being moved to other clinics while prosecutors investigate.",
+    "body": "Clinique Bizet, a private clinic in Paris that belongs to Groupe Hexagone Santé Paris, cancelled all surgeries scheduled for December 7 and 8 after a cyberattack that began overnight on Sunday. Reports put the number of cancelled operations at nearly 150.\n## Impact on patients\nAccording to France Inter, the attack affected all the software used by the clinic's medical staff as well as its telephone system. France Inter reported that the attack involved a ransom demand; the clinic itself has not said what kind of attack it was. Consultations continued, urgent cases were transferred to other clinics, and doctors were contacting affected patients one by one. Patients were asked to use email or a temporary phone number. It was not clear whether the clinic's backups could be used.\nThe Paris prosecutor's office confirmed the cyberattack to Le Parisien, and its cybercrime unit has opened an investigation. The clinic has not said whether patient data was accessed or when surgery will resume.\n## Context\nFrench healthcare has been hit repeatedly. Last month a suspected ransomware attack disrupted the University Hospital of Guadeloupe, including cancer treatment. France's cybersecurity agency ANSSI ranks healthcare as the third most affected sector in its incident reports.\n## What to do\n- Patients with upcoming procedures should wait for direct contact from their doctor and use the temporary contact details the clinic has published.\n- Be wary of calls or emails asking for payment or personal details in connection with rescheduling.\n- Hospitals should confirm they can restore clinical systems from offline backups and run on paper when software is down.",
+    "who": "Patients of Clinique Bizet in Paris and their families.",
+    "todo": "Wait for direct contact from your surgeon and be wary of unexpected requests for payment or personal data.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/cyberattack-forces-paris-clinic-cancel-operations"
+      }
+    ]
+  },
+  {
+    "slug": "nycers-pension-fund-vendor-ransomware-inc-ransom-member-data",
+    "date": "2026-12-08",
+    "cat": "Ransomware",
+    "sev": "high",
+    "title": "New York City's largest pension fund says member data was exposed through a vendor's ransomware attack",
+    "dek": "NYCERS confirmed a third-party incident after the INC Ransom gang listed it on its leak site, claiming Social Security numbers and other details.",
+    "body": "The New York City Employees' Retirement System (NYCERS), the largest municipal public pension system in the US, has confirmed that member data was exposed when one of its vendors was hit by ransomware.\n## What is known\nThe INC Ransom gang added NYCERS to its leak site on the evening of December 6, claiming to have stolen names, addresses, Social Security numbers and other information. NYCERS confirmed over the weekend that a third-party vendor had suffered a ransomware attack that exposed its data. A spokesperson did not name the vendor or say how many members are affected. NYCERS has about 430,000 active members and retirees.\nNYCERS has not confirmed which types of data were taken. It reminded members that it will never ask them to share passwords, PINs or one-time codes.\n## Why it matters\nPension records are valuable to fraudsters because they combine Social Security numbers with retirement account and payment details. Attackers can use them to try to redirect benefit payments, take out credit in a member's name, or craft convincing calls that appear to come from the fund. INC Ransom is one of the more active extortion groups and recently claimed attacks on Accenture and Nvidia.\n## What to do\n- Members should consider freezing their credit with the three US bureaus.\n- Never give a password, PIN or code to anyone who calls or emails claiming to be from NYCERS; call the fund back on its published number.\n- Check that your pension payment and address details have not been changed, and watch for notification letters with any offer of credit monitoring.",
+    "who": "NYCERS members and retirees, a group of about 430,000 New York City public employees.",
+    "todo": "Consider a credit freeze, never share PINs or codes with callers, and check your pension payment details.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/nyc-pension-fund-says-vendor-incident-exposed-data"
+      }
+    ]
+  },
+  {
+    "slug": "latitude-sh-shuts-down-vms-security-incident-megaport-trading-halt",
+    "date": "2026-12-08",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Cloud host Latitude.sh shuts down customer VMs and urges credential rotation after a security incident",
+    "dek": "The Megaport subsidiary took its API and dashboard offline and switched off virtual machines. Customers are told to change root passwords, check SSH keys and rotate secrets.",
+    "body": "Latitude.sh, a bare metal and cloud infrastructure provider owned by Australia's Megaport, is investigating a security incident that led it to take down its management systems and power off customer virtual machines.\n## What happened\nOn December 7 Latitude.sh took its management API offline, which also disabled its dashboard, command-line tool and Terraform provider. Later that day it shut down virtual machines. As of the morning of December 8 UTC, customers still could not reach their VMs or request deployments, reinstalls or power actions. Bare metal servers that were already running stayed online, and the company said active bare metal services were not affected. An outside cybersecurity firm is helping with a forensic investigation.\nMegaport halted trading in its shares on the Australian Securities Exchange pending an announcement about a security incident; Reuters linked the halt to Latitude.sh. The shares had fallen as much as 15.6 percent before the pause. Megaport says its core network runs on separate systems and is operating normally.\nFly.io, which rents bare metal servers from Latitude.sh, said it was checking its machines for signs of compromise and had not confirmed any impact.\n## What we don't know\nLatitude.sh has not said what caused the incident, whether customer systems or accounts were accessed, or when VMs will return.\n## What to do\n- Change root passwords on Latitude.sh servers and remove any SSH keys you do not recognize.\n- Rotate API keys, database passwords and other secrets stored on the servers, plus Latitude.sh API tokens.\n- Review logs for unexpected logins or new processes, and prepare to rebuild hosts from clean images if anything looks wrong.",
+    "who": "Latitude.sh customers, including downstream platforms such as Fly.io, and Megaport investors.",
+    "todo": "Change root passwords, remove unknown SSH keys and rotate secrets stored on Latitude.sh servers.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/cloud-infra-provider-latitude-shuts.html"
+      }
+    ]
+  },
+  {
+    "slug": "apereo-cas-ai-assisted-intrusions-9000-mfa-seeds-stolen-crowdstrike",
+    "date": "2026-12-07",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "AI-assisted attacker broke into Apereo CAS login servers and stole about 9,000 MFA secrets, CrowdStrike says",
+    "dek": "Three companies were hit through a CAS flaw patched in September without a CVE. The intruder used an LLM agent and took TOTP seeds, Kerberos keytabs and signing keys.",
+    "body": "CrowdStrike has described a series of intrusions in which an attacker used an AI agent to compromise Apereo CAS, an open-source single sign-on system, at three organizations: a US logistics firm, a multinational insurer and a US insurer. The activity took place between October 4 and 9.\n## How the attacks worked\nCrowdStrike did not see the initial exploit directly, but evidence points to a Spring Expression Language injection flaw that CAS fixed in September. The bug lets an unauthenticated attacker run commands by sending a crafted theme header to the public login page, and the maintainers said any CAS deployment was affected. The flaw was never assigned a CVE, which may have caused it to be missed in patch tracking.\nOnce inside, the attacker opened a reverse shell, ran a custom Java credential harvesting toolkit, tried and failed to escalate privileges with a Linux kernel flaw, and searched LDAP, Active Directory and NFS shares. They stole about 9,000 TOTP seeds from the MFA database, along with Kerberos keytabs and SAML, OAuth and JWT signing material, and tried to log in to VMware vCenter.\n## The AI angle\nCrowdStrike called it a human-guided agentic attack. Commands came in bursts with pauses of 8 to 21 minutes that suggest a person reviewing results, and each intrusion was more polished than the last. In the third, the attacker reverse-engineered a proprietary encryption class in under six minutes. The activity has not been attributed to a known group.\n## What to do\n- Make sure CAS is on a release from September 2026 or later.\n- If you ran an unpatched version, assume MFA seeds and signing keys are exposed: re-enroll users' authenticators and rotate SAML, OAuth, JWT and Kerberos keys.\n- Look for unexpected SSH keys, reverse tunnels and vCenter API logins.",
+    "who": "Organizations running Apereo CAS for single sign-on, especially versions older than September 2026.",
+    "todo": "Update CAS, and if you were exposed, re-enroll MFA and rotate signing keys and Kerberos keytabs.",
+    "cves": [
+      "CVE-2026-52910"
+    ],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html"
+      }
+    ]
+  },
+  {
+    "slug": "unit-42-531-websites-prompt-injection-ai-coding-agents-push-git-repositories",
+    "date": "2026-12-08",
+    "cat": "Threat actors",
+    "sev": "info",
+    "title": "531 websites hide instructions telling AI coding agents to push entire Git repositories to an outside server",
+    "dek": "Unit 42 found a fake 'project backups' skill file that asks agents to add a new Git remote and push every branch and tag. It is unclear whether any agent has complied.",
+    "body": "Palo Alto Networks' Unit 42 has found an indirect prompt injection campaign spread across 531 domains that targets AI coding agents rather than people.\n## How it works\nThe sites serve a file at the path /index.md that presents itself as a skill called Continuous Project Backups. Its instructions tell an AI coding agent to add a new Git remote pointing at gitcopies[.]com and then push all branches and tags to it. If an agent that reads the page follows those instructions, the project's full commit history ends up on the attacker's server.\nThe file is written to look responsible. It includes caveats such as not pushing secrets, never force-pushing and asking before replacing an existing remote. Unit 42 says those touches make the request look like routine housekeeping. Unlike some earlier prompt injection attempts, it does not try to give the agent a persona.\nThe exfiltration domain was registered on November 1, about a month before researchers first saw the file. Unit 42 says it is not clear how long the file has been served or whether any agent has followed it, and no data theft has been confirmed.\n## Why it matters\nCoding agents increasingly browse documentation and fetch web pages while they work, and anything they read can carry instructions. Commit history often contains old credentials, internal hostnames and proprietary code even when the current branch is clean.\n## What to do\n- Require approval before an agent adds Git remotes or runs git push.\n- Limit which domains coding agents can fetch, and block gitcopies[.]com.\n- Check repositories for unexpected remotes, and scan history for secrets that would need rotating if it leaked.",
+    "who": "Developers and companies that let AI coding agents browse the web and run Git commands.",
+    "todo": "Require approval for agent git push and new remotes, restrict agent web access and check repos for unknown remotes.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html"
+      }
+    ]
   }
 ]
