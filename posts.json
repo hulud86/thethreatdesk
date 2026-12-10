@@ -5977,5 +5977,281 @@
         "url": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html"
       }
     ]
+  },
+  {
+    "slug": "nemesiis-cve-2026-142748-mass-exploitation-2200-iis-servers-cisa-kev",
+    "date": "2026-12-10",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "NemesIIS exploitation spreads to more than 2,200 IIS servers as CISA orders agencies to patch by Friday",
+    "dek": "Huntress counted 2,261 compromised hosts by early December 10, with attackers planting web shells, miners and an in-memory tool that steals ASP.NET machine keys.",
+    "body": "Attacks on NemesIIS, the critical ASP.NET flaw Microsoft fixed on December 8, have moved from probing to widespread compromise. Huntress said that by 02:30 UTC on December 10 it had seen exploitation on 2,261 hosts, up from roughly 1,579 servers at about 1,437 organizations at its previous count the evening before. Those figures cover only what Huntress can see, so the real total is likely higher.\nCISA added CVE-2026-142748 to its Known Exploited Vulnerabilities catalog on December 9 and gave federal civilian agencies until December 12 to fix it.\n## What attackers are doing\nMost activity so far is simple discovery: running commands to confirm code execution. On a subset of servers, intruders went further, dropping ASPX web shells, creating scheduled tasks, installing XMRig cryptominers and hunting for database connection strings, cloud credentials and application secrets. One campaign hit 29 servers running Remote Desktop gateways or RD Web Access.\nHuntress also found a small .NET DLL, m15.dll, that runs inside the IIS worker process and goes after ASP.NET machine keys, including auto-generated ones. With a stolen key, an attacker can forge ViewState data and regain code execution later, so installing the patch alone does not necessarily lock them out.\n## Background\nThe bug sits in the runtime compilation pipeline of classic ASP.NET on .NET Framework. One unauthenticated HTTP request is enough to run code with the application pool's permissions, and researchers confirmed it works against a default IIS install. ASP.NET Core and .NET 5 and later are not affected.\n## What to do\n- Install the December 8 .NET Framework update on every IIS server, restart, and verify the install. An HTTP error page does not prove a server is patched.\n- If you cannot patch right away, restrict public access and apply WAF rules as a stopgap.\n- On exposed servers, look for web shells, unknown IIS modules, new scheduled tasks and w3wp.exe spawning compilers or shells.\n- Regenerate ASP.NET machine keys and rotate secrets the application could read. Rebuild servers that show activity beyond basic discovery.",
+    "who": "Organizations running classic ASP.NET apps on .NET Framework under IIS, especially internet-facing servers, RD Web Access and RD gateways.",
+    "todo": "Patch and restart IIS servers now, hunt for web shells and miners, and regenerate ASP.NET machine keys on any exposed server.",
+    "cves": [
+      "CVE-2026-142748"
+    ],
+    "sources": [
+      {
+        "name": "GBHackers (citing Huntress)",
+        "url": "https://gbhackers.com/critical-microsoft-iis-nemesiis-vulnerability-2/"
+      },
+      {
+        "name": "Cyber Security News",
+        "url": "https://cybersecuritynews.com/nemesiis-flaw-under-attack/"
+      },
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/microsoft-nemesiis-vulnerability-exploited-within-hours-of-disclosure/"
+      }
+    ]
+  },
+  {
+    "slug": "iis2bleed-http-sys-cve-2026-145705-leaks-asp-net-machine-keys",
+    "date": "2026-12-09",
+    "cat": "Vulnerabilities",
+    "sev": "high",
+    "title": "IIS2Bleed: Windows http.sys bug can leak ASP.NET machine keys and open a path to code execution",
+    "dek": "A memory leak in the Windows HTTP driver, patched in December, lets unauthenticated attackers read server memory over HTTP/2 or HTTP/3 and pull secrets from web.config.",
+    "body": "Researchers have published details of IIS2Bleed, a second December-patched flaw affecting Windows web servers. It is tracked as CVE-2026-145705 and lives in http.sys, the kernel-mode driver that receives HTTP requests for IIS and other Windows services.\n## How it works\nWhen http.sys throws away an HTTP/2 or HTTP/3 range request it cannot satisfy, it keeps a stale count of ranges. A follow-up request can then make the driver read past the end of a buffer and return chunks of server memory to the attacker. No login is needed. HTTP/1.1 is not affected.\nThe leaked memory can include the contents of web.config, which often holds the ASP.NET machineKey. With that key an attacker can craft ViewState data the server trusts, which can lead to remote code execution. Database credentials, source code and backup files may also leak, and the researchers showed a single request could crash Windows with a blue screen.\nPietro Foroni of HWG Sababa found the bug and reported it to Microsoft on November 21. A proof of concept was built with help from Equixly. The flaw was confirmed on Windows Server 2022 and 2025 and Windows 11 24H2, and the researchers say other versions are likely affected.\nThere are no reports of exploitation in the wild. Still, it lands in the same week attackers are mass-exploiting NemesIIS, another IIS-facing bug whose attackers are also targeting machine keys.\n## What to do\n- Install the December 2026 Windows security updates.\n- If you cannot patch yet, turn off HTTP/2 and HTTP/3 in http.sys.\n- Rotate ASP.NET machine keys if a server may have been exposed, since patching does not invalidate stolen keys.\n- Check IIS logs for 404 responses to short file names followed by 206 responses to the same client.",
+    "who": "Administrators of Windows servers running IIS or other http.sys-based services with HTTP/2 or HTTP/3 enabled.",
+    "todo": "Apply December Windows updates, or disable HTTP/2 and HTTP/3 in http.sys until you can, and rotate machine keys on exposed servers.",
+    "cves": [
+      "CVE-2026-145705"
+    ],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce"
+      }
+    ]
+  },
+  {
+    "slug": "cisco-secure-email-gateway-anti-spam-zero-day-cve-2026-131530-root",
+    "date": "2026-12-09",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "Cisco warns attackers are exploiting an email gateway flaw that gives root access from a single message",
+    "dek": "A crafted email header can trigger a bug in the Anti-Spam engine of Cisco Secure Email Gateway. Nobody has to open the message, and there is no workaround.",
+    "body": "Cisco has confirmed active attacks on a newly disclosed flaw in its Secure Email Gateway appliances, the third exploited bug in the product since September.\nThe issue, CVE-2026-131530, is in the Anti-Spam engine of AsyncOS, which mishandles certain email headers. A specially crafted message passing through the gateway can let an attacker run commands as root on the underlying operating system. No account is needed and the recipient never has to open the email.\n## Why it is rated critical\nOn its own the CVE scores 6.5 on the CVSS scale. Cisco nonetheless rated its advisory critical because attackers can chain it with other lower-rated weaknesses to reach root, and root access lets them wipe evidence. Cisco has not said who is behind the attacks or how many devices were hit, but it has contacted customers whose appliances showed signs of compromise.\nPhysical and virtual gateways running an Anti-Spam engine older than 3.13.3-118 are affected, whatever their configuration. Secure Email and Web Manager and Secure Web Appliance are not. Cisco's cloud email gateway has already been fixed.\n## What to do\n- Check the engine version with antispamstatus ironport or antispamstatus multiscan. If automatic updates are off, force an update with antispamupdate. No AsyncOS upgrade or reboot is needed.\n- Search system_logs on every gateway, including all cluster members, for \"System Security\" entries. A clean result does not rule out compromise.\n- Review firewall and network logs kept off the appliance for unexpected outbound transfers.\n- If a virtual appliance looks compromised, preserve evidence, then deploy a fresh VM, rebuild the configuration and replace credentials and keys. If one cluster member was hit, rebuild them all.",
+    "who": "Organizations running Cisco Secure Email Gateway (formerly ESA) physical or virtual appliances.",
+    "todo": "Update the Anti-Spam engine to 3.13.3-118 or later now, run Cisco's log check on every appliance, and rebuild any that look compromised.",
+    "cves": [
+      "CVE-2026-131530"
+    ],
+    "sources": [
+      {
+        "name": "Cyber Security News",
+        "url": "https://cybersecuritynews.com/cisco-email-gateway-flaw-exploited/"
+      }
+    ]
+  },
+  {
+    "slug": "hashicorp-hcp-terraform-breach-service-suspended",
+    "date": "2026-12-09",
+    "cat": "Breaches",
+    "sev": "critical",
+    "title": "HashiCorp suspends its HCP Terraform cloud service after finding unauthorized access",
+    "dek": "The shutdown follows last week's theft of CI secrets through hijacked GitHub bots. HashiCorp says self-hosted Terraform and Vault are not affected and gives no restore date.",
+    "body": "HashiCorp, part of IBM, has taken its hosted HCP Terraform service offline after discovering unauthorized access to it. The company disclosed the step in an update to security bulletin HCSEC-2026-64 on December 9 and has not said when the service will return.\nHCP Terraform, formerly Terraform Cloud, is the hosted platform many teams use to run infrastructure-as-code plans and store state for their cloud environments. HashiCorp has not named the attacker or said whether any customer data was viewed or taken. It says it will notify affected customers.\n## Connection to the CI incident\nThe suspension comes days after HashiCorp said it found malicious activity in its build pipelines around December 5. Aikido Security tied that to two hijacked GitHub bot accounts that pushed secret-stealing code into 12 HashiCorp repositories. Secrets reportedly taken include release keys, GitHub tokens and a Vercel token tied to the developer website.\nHashiCorp has not said whether the two incidents are linked or whether stolen credentials were used to get into HCP Terraform.\n## What HashiCorp says is safe\n- Self-managed products, including Vault, Terraform, Packer, Consul, Nomad and Boundary, are not affected by this intrusion.\n- It has found no tampering with published releases and has checked the AWS, Azure and Google Terraform providers and Vault plugins.\n- A review of its main signing key found no sign of compromise or unauthorized signing between December 4 and 8, though other credentials are still being assessed.\n## What to do\n- Review HCP Terraform activity and audit logs against HashiCorp's published indicators.\n- Rotate cloud credentials and variables stored in HCP Terraform workspaces, since those give direct access to your infrastructure.\n- Pin providers with lock files, download only from official channels and pause automatic upgrades of HashiCorp software for now.",
+    "who": "Teams using HCP Terraform (Terraform Cloud), and anyone pulling HashiCorp releases or Terraform providers.",
+    "todo": "Audit HCP Terraform logs, rotate cloud credentials stored in workspaces, pin providers with lock files and hold off automated HashiCorp upgrades.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Help Net Security",
+        "url": "https://www.helpnetsecurity.com/2026/12/10/hashicorp-hcp-terraform-breach-service-suspended/"
+      },
+      {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/"
+      }
+    ]
+  },
+  {
+    "slug": "turntag-ics-malware-rockwell-plcs-struvite-dragos",
+    "date": "2026-12-09",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "TURNTAG: Dragos details simple ICS malware that changed alarm and safety settings on hundreds of Rockwell PLCs",
+    "dek": "The pro-Iran-linked group Struvite used a small Python tool to rewrite values on internet-exposed controllers at water, energy and manufacturing sites in July.",
+    "body": "Industrial security firm Dragos has named the tool behind a wave of July attacks on Rockwell Automation controllers. It calls the malware TURNTAG and attributes it to a group it tracks as Struvite, which overlaps with the pro-Iranian CyberAv3ngers persona and has been hitting internet-exposed industrial devices since March.\nDragos counts TURNTAG as only the tenth piece of malware built for industrial control systems found in the wild since 2010, a list that includes Stuxnet, TRITON and FrostyGoop.\n## Two waves\nOn July 26 and 27, about 1,800 MicroLogix controllers were stopped, wiped, given new passwords and moved to new IP addresses, locking operators out. From July 28 to 31, a second wave touched about 300 CompactLogix controllers. Instead of locking them, the attackers quietly changed process values.\nTURNTAG is a short Python program that uses the controllers' own industrial protocol to read and write tag values. It exploits no vulnerability and needs no passwords, relying only on devices left reachable from the internet. Over four days it ran at least 21 operations and changed at least one value on about 97% of the controllers it targeted.\nReported changes included lengthening alarm and fault timers, forcing bypass and shutdown bits, pushing limits out of range, switching equipment on and disabling or redirecting alarms. The tool failed against CompactLogix units with CIP Security turned on. Dragos says it has low confidence that the group used an AI model to help write the scripts and pick values.\nIndependent safety systems and mechanical protections limited the physical damage, Dragos noted.\n## What to do\n- Take PLCs off the public internet, especially anything answering on TCP port 44818, including devices behind cellular routers.\n- Enable CIP Security where supported.\n- Check controller tag values, alarm settings and timers against known-good baselines.",
+    "who": "Water, wastewater, oil and gas and manufacturing operators using Rockwell MicroLogix or CompactLogix controllers.",
+    "todo": "Remove PLCs from internet exposure, enable CIP Security, and audit tag values and alarm settings against baselines.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html"
+      },
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/10th-known-ics-malware-turntag-hit-hundreds-of-plcs/"
+      }
+    ]
+  },
+  {
+    "slug": "ivanti-itsm-cve-2026-126124-cvss-10-exploit-attempts-honeypot",
+    "date": "2026-12-09",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "Exploit attempts hit Ivanti ITSM honeypots a day after a maximum-severity flaw was disclosed",
+    "dek": "Ivanti patched CVE-2026-126124, an unauthenticated code execution bug rated CVSS 10, on Tuesday. A honeypot operator saw an attack attempt on Wednesday.",
+    "body": "Ivanti's December security updates include a fix for CVE-2026-126124, an insecure deserialization flaw in its IT Service Management (ITSM) product that lets a remote attacker run code without logging in. It carries the maximum CVSS score of 10 and affects on-premises deployments.\nWhen it disclosed the bug on December 8, Ivanti said it had no evidence of exploitation. A day later, security firm Previdian reported that its honeypot network had caught an attempt to attack ITSM. The attacker tried to run Windows commands through PowerShell and make the server connect out to an external host, a common way of testing whether remote code execution works.\n## Unclear which bug was targeted\nPrevidian says it cannot yet tell whether the attempt used the new flaw or one of two similar deserialization bugs Ivanti fixed in September, CVE-2026-12744 and CVE-2026-12745, each rated 9.8. It is holding back the payload while it investigates. SecurityWeek found no other public reports of exploitation for any of the three.\nEven so, help desk and service management servers are attractive targets because they often hold credentials and connect to much of a company's IT estate, and Ivanti products have been heavily targeted in the past.\n## Fixed versions\n- ITSM 2026.3.1.3.\n- The November 2026 security update for on-premises versions 2025.3, 2025.4, 2026.1 and 2026.2.\n## What to do\n- Install the fix now and confirm the September patches are also in place.\n- Keep ITSM servers off the open internet where possible.\n- Watch for PowerShell launched by ITSM processes and unexpected outbound connections.",
+    "who": "Organizations running Ivanti IT Service Management, especially on-premises and internet-facing deployments.",
+    "todo": "Update to ITSM 2026.3.1.3 or apply the November on-prem security update, and verify the September fixes are installed.",
+    "cves": [
+      "CVE-2026-126124",
+      "CVE-2026-12744",
+      "CVE-2026-12745"
+    ],
+    "sources": [
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/hackers-target-ivanti-itsm-a-day-after-max-severity-flaw-comes-to-light/"
+      }
+    ]
+  },
+  {
+    "slug": "hargreaves-lansdown-breach-national-insurance-numbers-holdings",
+    "date": "2026-12-09",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Hargreaves Lansdown says hackers took clients' National Insurance numbers and account balances",
+    "dek": "The UK investment platform says the incident is contained and money is safe, but has not said how many of its 2.2 million clients were affected or how attackers got in.",
+    "body": "Hargreaves Lansdown, one of the UK's largest investment platforms, has told clients that attackers accessed their personal and account information.\nAccording to the company's notice, the exposed data includes names, dates of birth, National Insurance numbers, contact details and account information such as holdings balances. Hargreaves Lansdown says bank account details, copies of identity documents, passwords and the Secure Numbers clients use to log in were not taken.\n## What the company has said\nThe firm says it investigated with outside specialists, that the incident has been contained and resolved, and that it sees no sign of continuing unauthorized access. It has added protections, notified the authorities and is offering UK clients free credit and identity monitoring through TransUnion. It says client money and investments are safe.\nIt has not said how many people are affected. As of June 2026 it had more than 2.2 million private investor clients and about £205 billion in assets. Some reports suggest attackers went through the company's AI chatbot, but Hargreaves Lansdown has not confirmed how they got in.\n## Why it matters\nNational Insurance numbers, birth dates and knowledge of exactly how much someone has invested make for very convincing scams. Fraudsters can pose as the platform, HMRC or a bank and quote real figures to win trust.\n## What clients should do\n- Treat any call, text or email that claims to be from Hargreaves Lansdown with suspicion, even if it quotes your details. Contact the firm using the number on its website.\n- Never move money to a 'safe account' at someone's request.\n- Sign up for the monitoring offered and watch your credit file for applications you did not make.",
+    "who": "Hargreaves Lansdown clients in the UK.",
+    "todo": "Be wary of messages quoting your details, verify contact through official channels and take up the free identity monitoring.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Register",
+        "url": "https://www.theregister.com/security/2026/12/09/hargreaves-lansdown-breach-exposes-investor-details-and-holdings-balances/5315649"
+      }
+    ]
+  },
+  {
+    "slug": "international-bank-of-commerce-ibc-social-engineering-cloud-data-theft-extortion",
+    "date": "2026-12-09",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Texas lender IBC says a social engineer stole customer Social Security numbers from a cloud account, then demanded money",
+    "dek": "International Bancshares told the SEC an attacker posing as staff tricked an employee, copied bank records from an offsite cloud account and threatened to leak them.",
+    "body": "International Bancshares Corporation, the Texas holding company behind International Bank of Commerce (IBC), says an attacker stole customer data and then tried to extort the bank.\nIn an SEC filing, the company said the attacker impersonated company personnel while communicating with an employee and used that to get into an offsite cloud account that held bank records. Data was copied out on November 25 and 26, and the bank discovered the intrusion on November 26.\n## What was taken\nThe stolen records include customer names, account numbers, addresses, Social Security numbers and government ID information. IBC says the attacker could not reach customer funds. It has not said how many customers are affected and did not answer questions about the number.\nThe attacker later contacted the bank, said it had the customer data and demanded payment in exchange for not publishing it. No ransomware or extortion group has publicly claimed the attack. IBC has contacted federal law enforcement and believes the attacker no longer has access through the methods used. The company warned the incident could have legal, financial and reputational effects.\nIBC runs 165 facilities and 245 ATMs in about 75 communities across Texas and Oklahoma.\n## Takeaways\nThe attack used no software flaw. It relied on persuading an employee and on bank data sitting in a cloud account outside the main environment, a pattern seen repeatedly in 2026 data-theft campaigns.\n## What to do\n- IBC customers should watch accounts closely, consider a credit freeze and be wary of calls or messages that cite their account details.\n- Organizations should require call-back checks before staff act on internal requests, and inventory offsite cloud storage that holds sensitive records.",
+    "who": "IBC customers in Texas and Oklahoma, and banks that keep records in third-party cloud accounts.",
+    "todo": "Customers: monitor accounts and consider a credit freeze. Banks: verify internal requests out of band and lock down offsite cloud storage.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/texas-bank-cyberattack-ransomware"
+      }
+    ]
+  },
+  {
+    "slug": "ai-attacks-state-unemployment-systems-17-states-portals-offline",
+    "date": "2026-12-10",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "AI-linked attacks hit unemployment systems in at least 17 US states, and several take portals offline",
+    "dek": "A state official told AP that attackers filed claims for dead people and changed claimants' bank details over six days. At least seven states pulled their portals.",
+    "body": "Attacks described as AI-linked have hit unemployment insurance systems in at least 17 US states over six days, according to an official in one affected state who spoke to the Associated Press on condition of anonymity. At least seven states took their online portals offline.\nThe official said states saw spikes in claims filed in the names of dead people and an unusual number of changes to claimants' email addresses and bank account details. The exact activity varied from state to state. The US Labor Department was briefed at a meeting with states on December 9, the official said. The department did not immediately comment.\n## Which sites were down\nLate on December 9, AP found unemployment sites offline in at least nine states: Kansas, Maryland, Missouri, New Jersey, Pennsylvania, South Carolina, South Dakota, Texas and Wisconsin. AP cautioned that not every outage was confirmed to be attack-related. Wisconsin's governor's office said it took its portal down temporarily to protect claimant information and that claims were still being processed.\nNobody has been publicly identified as responsible, and AP's report does not explain exactly how AI was used. The pattern matches classic unemployment fraud, where criminals file fake claims or redirect real benefits, but at a speed and scale that automated tools make easier.\n## Why it matters\nThe attacks follow a run of incidents this autumn in which AI tools appeared to play a role, including attacks on the Canadian government, Britain's pensions department and an unclassified CIA system. Haywood Talcove of LexisNexis Risk Solutions told AP that government agencies should block AI agents for now and warned that state revenue departments could be next.\n## What to do\n- Claimants should check that their payment and contact details have not been changed and use phone lines while portals are down.\n- Agencies should add friction to bank-detail changes, check claims against death records and rate-limit automated traffic.",
+    "who": "State workforce and revenue agencies, and people receiving or applying for unemployment benefits.",
+    "todo": "Claimants: verify your bank and contact details. Agencies: verify payment changes out of band and throttle automated traffic.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "SecurityWeek (AP)",
+        "url": "https://securityweek.com/ai-attacks-hit-at-least-17-states-unemployment-systems-and-7-take-portals-offline-ap-source-says"
+      }
+    ]
+  },
+  {
+    "slug": "nvidia-says-gentlemen-leak-came-from-third-party-supplier",
+    "date": "2026-12-09",
+    "cat": "Ransomware",
+    "sev": "info",
+    "title": "Nvidia says most of the data The Gentlemen leaked came from a supplier, not its own network",
+    "dek": "Nvidia says it has no sign that customer or employee data is in the 1.17 TB dump. It has not named the supplier or addressed a separate claim by INC Ransom.",
+    "body": "Nvidia says the bulk of the files published by The Gentlemen ransomware group came from a third-party supplier's environment rather than from Nvidia itself.\nA company spokesperson told Reuters that Nvidia has no indication the attacker holds any Nvidia customer or employee data, and described most of the leaked material as technical information from the supplier's systems. Nvidia has not named the supplier, said how it was breached or detailed exactly which files were exposed.\n## How we got here\nThe Gentlemen listed Nvidia on its leak site on November 18, claiming 321,050 files totaling about 1.17 TB, according to the tracking site eCrime.ch. It began publishing the data around November 28, and this week said everything its affiliates took in November was now public. The Register reported the dump includes confidential engineering documents and tens of thousands of emails.\nAbout two weeks after The Gentlemen's listing, a different group, INC Ransom, claimed it had stolen roughly 650 GB of Nvidia data. Nvidia has not confirmed that claim or said whether it is investigating it.\n## Why it matters\nEven when a company's own network is untouched, suppliers often hold design files, specifications and correspondence that are just as sensitive. That information can be valuable to competitors and can help attackers craft convincing phishing aimed at a target's staff and partners.\n## What to do\n- Know which suppliers hold your engineering or design data, and require breach notification terms in contracts.\n- Limit what partners can download and expire shared access when projects end.\n- Warn staff that leaked emails can be reused in targeted phishing.",
+    "who": "Nvidia partners and suppliers, and companies that share engineering data with third parties.",
+    "todo": "Review which suppliers hold sensitive design data, tighten their access and alert staff to phishing built on leaked emails.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "ITdaily",
+        "url": "https://itdaily.com/news/security/nvidia-the-gentlemen-leak/"
+      },
+      {
+        "name": "The Register",
+        "url": "https://www.theregister.com/security/2026/12/10/nvidia-blames-ransomware-gangs-leak-on-third-party-supplier/5315739"
+      }
+    ]
+  },
+  {
+    "slug": "emperador-ransomware-systemkiller-microsoft-signed-driver-disables-security",
+    "date": "2026-12-09",
+    "cat": "Ransomware",
+    "sev": "high",
+    "title": "Emperador ransomware uses a Microsoft-signed driver tool to kill security software from major vendors",
+    "dek": "Symantec says SystemKiller, a modified open-source tool, terminates protection products every five seconds. Emperador is the group that claims to have hit Nestlé.",
+    "body": "Symantec's Threat Hunter Team says the new Emperador ransomware operation is using a tool it calls SystemKiller to switch off security software before encrypting systems.\nSystemKiller is a modified version of DefenderKiller, an open-source project. It loads a Microsoft-signed kernel driver, which gives it kernel-level control, then terminates processes that look like security products and stops them from restarting. It repeats the sweep every five seconds so protection tools cannot recover. Products from Microsoft, Sophos, ESET, Bitdefender, Trend Micro, McAfee, SentinelOne, CrowdStrike, Tencent and Kaspersky are on its list.\n## The attack Symantec saw\nIn the incident Symantec investigated, Emperador first broke into a financial services company and then moved into a high-tech manufacturer belonging to the same corporate group. Symantec's main lesson is that shared administrator accounts and shared remote access tools across sister companies let one breach spread to another.\nThe ransomware can fully or partly encrypt files, encrypts network shares, deletes shadow copies and disables Task Manager, Safe Mode and Registry Editor. It skips machines in Russia and several other former Soviet states, which Symantec says suggests operators based in that region. It saw hints of AI-assisted tooling, such as fast script revisions, but nothing conclusive.\nEmperador is the group that recently claimed to have stolen data from Nestlé and demanded $80 million. Nestlé is investigating, and the claim has not been confirmed.\n## What to do\n- Turn on Microsoft's vulnerable driver blocklist and alert on new kernel drivers being loaded.\n- Use tamper protection on endpoint security products.\n- Separate admin credentials and remote access between subsidiaries.",
+    "who": "Enterprises, especially corporate groups that share IT administration across subsidiaries.",
+    "todo": "Enable driver blocklisting and EDR tamper protection, and stop sharing admin accounts and remote access tools between group companies.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Neowin",
+        "url": "https://www.neowin.net/news/ransomware-group-uses-microsoft-signed-tool-to-disable-security-software-during-attacks/"
+      },
+      {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security/"
+      }
+    ]
+  },
+  {
+    "slug": "caspian-raven-espionage-energy-defense-kazakhstan-uzbekistan-check-point",
+    "date": "2026-12-09",
+    "cat": "Threat actors",
+    "sev": "info",
+    "title": "Check Point exposes Caspian Raven, a Russian-speaking spy group stealing email from Central Asian energy and defense targets",
+    "dek": "Active since at least April, the group used phishing, password spraying and exposed Fortinet devices, then kept access through Cloudflare Tunnel.",
+    "body": "Check Point Research has published details of a cyber-espionage campaign it attributes to a group it calls Caspian Raven. The company describes the operators as Russian-speaking and likely state-aligned, but has not tied them to a particular government.\n## Targets\nThe group has been active since at least April 2026, focusing on energy producers, defense organizations and government agencies, mainly in Kazakhstan and Uzbekistan. Check Point also saw activity against organizations in Armenia, Georgia, Azerbaijan and Turkey, plus probing of VPNs used by a power market operator in Pakistan and government services in Bhutan, and attempts to find valid Microsoft 365 accounts at a Bangladeshi defense organization. The main goal appears to be stealing email.\n## Methods\nCaspian Raven relies on familiar techniques rather than custom exploits. It used phishing and password spraying, went after internet-facing Fortinet security devices and web-based Microsoft email, and kept long-term access with legitimate tools such as Cloudflare Tunnel and reverse SSH. Traffic was routed through several intermediate servers, and some activity appeared to come from Starlink connections in Bulgaria.\n## Attribution\nCheck Point found similarities with a group tracked as TAG-110 and overlaps with UAC-0063, which Ukraine's CERT-UA has linked with moderate confidence to Russia's GRU-backed APT28. Check Point itself stops short of naming a sponsor.\n## What to do\n- Patch and restrict management access on Fortinet devices, and enforce phishing-resistant MFA on email accounts.\n- Watch for password spraying against Microsoft 365 and VPN portals.\n- Hunt for unapproved Cloudflare Tunnel (cloudflared) installs and outbound SSH tunnels.",
+    "who": "Energy, defense and government organizations in Central Asia and the Caucasus, and others running exposed Fortinet devices.",
+    "todo": "Harden Fortinet devices, require phishing-resistant MFA on email, and hunt for unauthorized cloudflared or SSH tunnels.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/cyber-espionage-targets-defense-and-energy-kazakhstan-uzbekistan"
+      },
+      {
+        "name": "Check Point Research",
+        "url": "https://research.checkpoint.com/2026/caspian-raven-targets-energy-and-defense-across-the-caucasus/"
+      }
+    ]
+  },
+  {
+    "slug": "uk-aisi-kimi-k3-1-pro-open-weight-matches-mythos-cyber-ranges",
+    "date": "2026-12-09",
+    "cat": "Policy & takedowns",
+    "sev": "info",
+    "title": "UK testers find a downloadable Chinese AI model matches Anthropic's restricted Mythos on simulated network attacks",
+    "dek": "The AI Security Institute says Moonshot's open-weight Kimi K3.1 Pro performed comparably to Claude Mythos 5 on two cyber ranges. Neither cracked the hardest one.",
+    "body": "The UK's AI Security Institute (AISI) says an open-weight model from Chinese company Moonshot AI performed about as well as Anthropic's Claude Mythos 5 in its simulated hacking tests.\nKimi K3.1 Pro has been available since November 4, and because its weights are public, anyone can download and run it without the provider's safeguards. Mythos 5 has been available only to vetted organizations since its June release.\n## The tests\nAISI used three cyber ranges. Doing Life is a small simulated corporate network where the model has to work around real-time antivirus. Doing Life Advanced adds the need to break in through an exposed web application. Zero Energy is the hardest, with no set path, so the model has to find its own way in.\nEach model got 10 attempts per Doing Life range and 12 on Zero Energy, with large token budgets, a standard agent setup and ordinary Kali Linux tools. Mythos 5 was tested with its system-level safeguards turned off, and all runs were isolated from the internet.\n## The results\nKimi K3.1 Pro performed comparably to Mythos 5 on both Doing Life ranges. Neither completed Zero Energy, which AISI said indicates neither model can compromise a well-secured network with no known weaknesses. OpenAI's GPT-6 Astra models were reported to have completed it. AISI noted limits: the ranges are simulated and do not penalize a model for setting off alerts.\n## Why it matters\nRestricting access to the most capable cyber models has been a central safety strategy this year. A freely downloadable model with similar skills weakens that approach and means defenders should assume capable attackers already have such tools.\n## What to do\n- Prioritize basics that stopped the models on Zero Energy: patching known flaws, removing exposed services and strong credentials.\n- Make sure monitoring can catch fast, automated intrusion attempts.",
+    "who": "Security teams, policymakers and AI developers tracking how offensive AI capabilities are spreading.",
+    "todo": "Assume attackers have access to capable AI agents, and focus on closing known weaknesses and detecting automated intrusions.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "TechRadar",
+        "url": "https://www.techradar.com/pro/chinas-kimi-k3-1-pro-matches-claude-mythos-5-in-cyber-tests-and-anyone-can-download-it"
+      },
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/china-anthropic-mythos-kimi"
+      }
+    ]
   }
 ]
