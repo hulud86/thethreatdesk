@@ -6916,5 +6916,225 @@
     "url": "https://labs.cloudsecurityalliance.org/research/ciso-daily-briefing-20261212/"
    }
   ]
+ },
+ {
+  "slug": "nemesiis-81-us-government-servers-backdoored-artex-infrawatch",
+  "date": "2026-12-14",
+  "cat": "Threat actors",
+  "sev": "critical",
+  "title": "NemesIIS attackers backdoored 81 US government servers in 13 hours, likely using an AI attack framework",
+  "dek": "Infrawatch says a Chinese-speaking actor planted web shells on 81 servers at about 65 federal, state, court and city bodies on December 9–10, probably driven by the Artex framework.",
+  "body": "Threat intelligence firm Infrawatch says an attacker exploited the NemesIIS flaw in ASP.NET on IIS (CVE-2026-142748) to plant web shells on 81 US government servers in a window of under 13 hours on December 9 and 10. The attacker gained full system-level control of 31 of them.\n## Who was hit\nThe servers belonged to roughly 65 public bodies: seven federal agencies, three US courts, ten state agencies and 45 municipal organizations. Infrawatch has not named them.\n## How it was done\nInfrawatch attributes the activity to a Chinese-speaking actor and believes it was orchestrated by Artex, an agentic AI penetration testing framework that Microsoft and CISA have already warned is being abused. By its count, the tooling ran at least 928 separate tasks in parallel over the 13 hours. The operator started from public proof-of-concept code and cycled through 23 variants of the exploit to get past firewalls and load balancers.\nMicrosoft fixed NemesIIS in its December 8 .NET updates, and CISA added it to the Known Exploited Vulnerabilities catalog the next day. On December 12 CISA marked it as used in ransomware attacks.\n## Why it matters\nThe campaign shows how little time defenders now get. Servers were taken over within a day or two of the patch, at a scale a human team would struggle to match. Patching after the fact closes the hole but does nothing about a web shell that is already in place.",
+  "who": "Government bodies and any organization running internet-facing IIS servers with ASP.NET on .NET Framework.",
+  "todo": "Install the December .NET updates and reboot, block NemesIIS exploit traffic at the edge until every server is patched, then hunt for web shells and rotate machine keys and credentials on any server that was exposed.",
+  "cves": [
+   "CVE-2026-142748"
+  ],
+  "sources": [
+   {
+    "name": "SecurityWeek",
+    "url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
+   }
+  ]
+ },
+ {
+  "slug": "aj-bell-security-incident-small-number-customers-data",
+  "date": "2026-12-14",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "UK investment platform AJ Bell says a security incident exposed data on some customers",
+  "dek": "AJ Bell is contacting a small number of customers after a suspected cyberattack, days after rival Hargreaves Lansdown disclosed that client National Insurance numbers were stolen.",
+  "body": "AJ Bell, one of the UK's largest investment platforms, said on December 14 that it had identified a security incident in a suspected cyberattack and that information belonging to a small number of customers had been compromised. The firm said it was contacting those customers to explain what happened and offer support.\n## What we know\nAJ Bell has not said what kind of customer information was accessed, how the attacker got in or how many people are affected. It said customer assets and investments remain secure.\n## A second platform in a week\nThe disclosure comes days after Hargreaves Lansdown said an unauthorized third party took client data including National Insurance numbers. It is not known whether the two incidents are connected. UK consumer brands have had a difficult month: passenger data from several airlines was also exposed through the APEXX payment provider breach.\n## What customers should watch for\nInvestment platform data is valuable to fraudsters because it helps them pose convincingly as the firm. Expect phishing emails, texts and phone calls that reference your account and ask you to move money or confirm details. AJ Bell will not ask you to transfer funds to a new account by phone.",
+  "who": "AJ Bell customers, particularly those who receive a notification from the firm.",
+  "todo": "Treat unexpected calls or messages about your AJ Bell account with suspicion, contact the firm through its official website or app, enable two-step login and change any reused passwords.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "Yahoo Finance",
+    "url": "https://finance.yahoo.com/technology/ai/articles/aj-bell-latest-firm-hit-130527336.html"
+   }
+  ]
+ },
+ {
+  "slug": "medcom-solutions-breach-503000-patients-expedient-hosted-servers",
+  "date": "2026-12-14",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "Hospital billing vendor MedCom Solutions says a 2025 breach exposed health data on 503,000 people",
+  "dek": "Attackers took files from MedCom servers hosted at a managed provider in September 2025. Names, Social Security numbers, insurance and medical details were in the stolen data.",
+  "body": "MedCom Solutions, a Pennsylvania company that provides charge capture, surgical billing and revenue analytics services to hospitals and surgery centers, has reported a data breach affecting 503,779 people to the US Department of Health and Human Services.\n## What happened\nAccording to MedCom, attackers stole files from its servers hosted at Expedient, a managed data center provider, between September 18 and 22, 2025. The company says its own network was not breached. It spent nearly a year reviewing the files, finishing in August 2026, began notifying its hospital customers in mid-September and disclosed the incident publicly in November.\n## What was taken\nThe files contained protected health information, including:\n- names, dates of birth and Social Security numbers\n- health insurance details\n- patient account and medical record numbers\n- medical information and provider names and locations\nNo ransomware or extortion group has claimed the attack.\n## Why it matters\nPatients usually have no idea which billing and analytics vendors their hospital uses, so many of those affected will be hearing the MedCom name for the first time. The long gap between theft and notification is common in healthcare vendor breaches and gives fraudsters a head start.",
+  "who": "Patients of hospitals, health systems and surgery centers that used MedCom's services.",
+  "todo": "If you receive a MedCom letter, take up any credit monitoring offered, consider a credit freeze and check insurance statements for treatment you did not receive.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "SecurityWeek",
+    "url": "https://www.securityweek.com/medcom-solutions-data-breach-affects-500000-people/"
+   }
+  ]
+ },
+ {
+  "slug": "jpcert-warns-agentic-offensive-ai-frameworks-outpacing-defenses",
+  "date": "2026-12-14",
+  "cat": "Threat actors",
+  "sev": "info",
+  "title": "JPCERT/CC warns AI attack frameworks are moving faster than defenders can report them",
+  "dek": "Japan's CERT says agentic offensive frameworks have been hitting targets worldwide since May, letting low-skill operators exploit known flaws and swap infrastructure every few days.",
+  "body": "Japan's computer emergency response team, JPCERT/CC, has published an analysis of attacks driven by what it calls agentic offensive frameworks: AI tooling that probes each target, picks an entry point and adapts as it goes. The agency says this activity has been seen around the world since May 2026 and is outpacing the usual cycle of incident reporting and sharing.\n## What JPCERT/CC has seen\n- Operators use the frameworks to plant web shells, run Mimikatz and move laterally inside networks.\n- They mainly exploit known, already patched flaws, such as a Metabase SQL injection bug (CVE-2026-72898), and JPCERT/CC expects the list to grow.\n- Attack servers often go quiet within two to three days, and since November operators have chained VPNs and proxies after defenders began blocking their IP addresses.\n- The agency believes operators likely pay for the AI behind the attacks with hijacked or traded LLM API keys.\nBecause the frameworks do most of the work, JPCERT/CC says even low-skill actors can run these campaigns.\n## Advice\nJPCERT/CC argues that defenders cannot realistically be fully protected at all times and should instead work on the cost gap between attackers and defenders: cut off AI abuse at its source, block traffic between attack infrastructure and targets, and share source IPs and techniques. It also suggests hunting for connections to Interactsh and wildcard DNS services such as sslip.io, which the attack servers commonly use. It published only three indicators, saying the infrastructure changes daily.",
+  "who": "Security teams everywhere, especially those with internet-facing applications that lag on patches.",
+  "todo": "Close known-exploited flaws quickly, alert on outbound traffic to Interactsh and wildcard DNS services, protect your own LLM API keys and report attack IPs to your national CERT.",
+  "cves": [
+   "CVE-2026-72898"
+  ],
+  "sources": [
+   {
+    "name": "GBHackers",
+    "url": "https://gbhackers.com/ai-powered-cyberattacks-2/"
+   }
+  ]
+ },
+ {
+  "slug": "sophos-nemesiis-iis-exploitation-leads-to-weaxor-sorry-ransomware",
+  "date": "2026-12-13",
+  "cat": "Ransomware",
+  "sev": "critical",
+  "title": "Sophos sees NemesIIS break-ins turn into Weaxor and \"sorry\" ransomware attacks",
+  "dek": "Sophos investigated NemesIIS activity on more than 1,600 IIS servers. Two cases ended in ransomware, one within about 22 hours of the first exploit.",
+  "body": "Sophos says exploitation of NemesIIS (CVE-2026-142748), the ASP.NET remote code execution flaw Microsoft patched on December 8, has moved beyond cryptomining and secret theft to ransomware. Its managed detection team has investigated activity on more than 1,600 IIS servers at over 1,200 customers, with daily cases jumping from under ten to more than 600 on December 10.\n## Two ransomware cases\nAt a software company, attackers exploited six of twelve IIS servers. About 22 hours after the first exploit, the Weaxor encryptor ran with SYSTEM rights, renamed files with a .rox extension and disabled backup agents. Sophos notes Weaxor may be a reworked version of Mallox. Sophos has seen Weaxor samples on 22 servers at 21 organizations.\nAt a retailer, a previously unknown strain that appends .sorry ran in memory through a signed MSBuild task. It stopped SQL Server and MySQL and encrypted databases and backups first. Sophos has recorded it on 27 servers at 25 organizations since December 10.\n## Lessons from the victims\nAt the software company, nine of twelve servers were reachable from the internet, three ran Windows Server 2012 R2, which gets no fix, and seven had installed the update but not restarted, leaving them vulnerable.\nSophos assesses with moderate confidence that NemesIIS-linked ransomware will increase in the coming weeks, and says a server that only shows a cryptominer should be treated as a possible ransomware precursor.",
+  "who": "Organizations running IIS with ASP.NET on .NET Framework, especially on Windows Server 2012 R2 or servers patched but not rebooted.",
+  "todo": "Install every December .NET update and reboot, retire Server 2012 R2, fully investigate any exploited server, rotate machine keys and service credentials, and keep backups offline or immutable.",
+  "cves": [
+   "CVE-2026-142748"
+  ],
+  "sources": [
+   {
+    "name": "Sophos",
+    "url": "https://www.sophos.com/en-us/blog/nemesiis-leads-to-multiple-strains-of-ransomware"
+   }
+  ]
+ },
+ {
+  "slug": "lot-polish-airlines-claims-provider-cyberattack-data-downloaded",
+  "date": "2026-12-12",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "LOT Polish Airlines says attackers took data through its claims-handling provider",
+  "dek": "LOT's parent PGL says intruders used credentials taken from an outside claims firm to download some LOT data before access was blocked, adding to a run of European airline breaches.",
+  "body": "Polish Aviation Group (PGL), the parent company of LOT Polish Airlines, said on December 12 that an outside company that handles LOT passenger claims had been hit by a cyberattack that led to a data breach.\n## What happened\nAccording to PGL, the attackers used login credentials obtained from the provider to reach some LOT data. Security systems detected the activity and access was blocked, but some data had already been downloaded. PGL said the quick response significantly limited the incident. It has not named the provider, said what kind of data was taken or how many passengers are affected, and said analysis is under way.\n## Not linked to APEXX\nPGL says the incident is unrelated to the recent breaches at other airlines. Ryanair, Jet2 and Virgin Atlantic customers were exposed through payment provider APEXX, and Wizz Air separately reported that email addresses and password hashes were taken from its website accounts.\n## Why it matters\nClaims files for delays, lost baggage and compensation can contain more than a booking: bank details for refunds, identity documents and correspondence. Third-party providers with direct logins into an airline's systems are a recurring weak point, and stolen credentials remain one of the simplest ways in.",
+  "who": "LOT passengers who have filed a claim, complaint or compensation request.",
+  "todo": "Watch for messages about LOT claims or refunds that ask for bank or card details, and verify anything through lot.com directly. Organizations should require MFA for vendors with access to their data.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "Reuters via The Star",
+    "url": "https://www.thestar.com.my/tech/tech-news/2026/12/12/lot-polish-airlines-external-service-provider-hit-by-cyberattack-pgl-says"
+   },
+   {
+    "name": "SecurityWeek",
+    "url": "https://www.securityweek.com/five-european-airlines-disclose-customer-data-breaches/amp/"
+   }
+  ]
+ },
+ {
+  "slug": "woolworths-cyberattack-grocery-shortages-online-services-still-down",
+  "date": "2026-12-12",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "Woolworths warns of grocery gaps across Australia as cyberattack keeps its online services down",
+  "dek": "Follow-up: Stores in Queensland, Victoria, South Australia and the Northern Territory are worst hit by supply gaps, while websites, apps and delivery stay offline.",
+  "body": "Woolworths said on December 12 that the criminal cyberattack that forced it to shut down several systems is now causing temporary gaps in grocery supply at stores across Australia. Queensland, Victoria, South Australia and the Northern Territory are the hardest hit.\n## What is still down\n- the Woolworths and BIG W websites and apps\n- online grocery shopping, home delivery and Direct to Boot\n- the MILKRUN rapid delivery service\n- the Everyday Rewards app and website\nAll stores and distribution centres remain open. In-store card and cash payments work, Everyday Rewards cards can still be scanned, and customers can again redeem Everyday Rewards and Bank for Christmas dollars in store. Woolworths groceries are still available through DoorDash.\n## The response\nWoolworths says every store received a delivery in the previous 24 hours, that stock is moving seven days a week, and that it has rostered thousands of extra staff. It has apologised and asked customers to keep its support line free for urgent matters. It has not given a date for restoring online services.\n## Background\nThis is the second incident at the retailer in weeks: earlier, a database holding about 14 million customer records was breached, and the company then suspended online shopping after detecting new unauthorized activity. The outage is landing in the busiest trading weeks of the year.",
+  "who": "Woolworths, BIG W and Everyday Rewards customers in Australia.",
+  "todo": "Shop in store or through DoorDash for now, get updates only from the Woolworths Group website, and ignore emails or texts offering refunds or rewards top-ups that ask you to log in.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "SBS News",
+    "url": "https://www.sbs.com.au/news/article/woolworths-warns-grocery-shortages-cyber-attack-disrupts-services/3hmma05a1"
+   }
+  ]
+ },
+ {
+  "slug": "god-mode-at-the-border-passport-visa-flaws-six-countries-zveare",
+  "date": "2026-12-11",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "Researcher says flaws in six countries' border systems exposed millions of passport and visa records",
+  "dek": "Eaton Zveare told Black Hat Europe that immigration portals in Nigeria, Ethiopia, Fiji, Sri Lanka, Zambia and Ghana exposed travel documents, including those of world leaders and executives.",
+  "body": "US security researcher Eaton Zveare presented research at Black Hat Europe in London on December 10 showing that immigration and visa systems in six countries exposed passport, visa and border records to anyone who found the flaws. He says he started by finding a Nigerian passport system through an ordinary web search, and that all of the flaws have since been fixed.\n## What was exposed\nBy Zveare's account, which has not been independently verified:\n- Nigeria: hundreds of thousands of passport applications made through embassies, about 2.47 million domestic passport applications and many visa applications\n- Ethiopia: more than 1.3 million e-visa applications with passport copies\n- Fiji: roughly 25,000 visa and permit applications, including children's documents\n- Sri Lanka: about 40,000 deportation and readmission files, some with fingerprints\n- Zambia: an immigration database that may hold over a million records\n- Ghana: about 1.5 million applications in a visa system that has since been replaced\nHe says the records included passports of prominent people, among them Prince Harry, Meghan Markle, Narendra Modi and Sam Altman. He also found signs that someone else had already broken into at least one system, which had been defaced.\n## Responses\nNigeria confirmed a large breach of its migration database, saying it happened in 2025 while contractors managed the systems. Sri Lanka opened an investigation, Ghana said the flaws affected its former visa system, and the UK said it was urgently looking into the exposure of British passports. OpenAI said Altman's passport had been replaced.\n## Why it matters\nGovernment portals that process travel documents for foreigners collect high-value identity data, yet are often built and run by contractors with little oversight.",
+  "who": "Travellers who applied for passports or visas through the affected countries' online systems.",
+  "todo": "If you applied through one of these systems, watch for identity fraud and consider replacing your passport if it was in a breached application. Governments should audit contractor-run portals for access control flaws.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "Al Jazeera",
+    "url": "https://www.aljazeera.com/amp/news/2026/12/12/harry-meghan-altman-what-we-know-about-the-global-passport-data-exposure"
+   },
+   {
+    "name": "Foreign Policy",
+    "url": "https://foreignpolicy.com/2026/12/11/cyberattacks-hacker-zveare-security-immigration-data-breach-nigeria-uk/"
+   }
+  ]
+ },
+ {
+  "slug": "cloudflare-withdraws-1-1-1-1-dns-belgium-blocking-order",
+  "date": "2026-12-10",
+  "cat": "Policy & takedowns",
+  "sev": "info",
+  "title": "Cloudflare will switch off 1.1.1.1 in Belgium on January 2 rather than block sites through DNS",
+  "dek": "A Brussels court ordered Cloudflare, Google and Cisco to block allegedly pirated sports streams through their public resolvers. Belgian users of 1.1.1.1 need a new resolver before January 2.",
+  "body": "Cloudflare says it will stop answering queries to its free public DNS resolver, 1.1.1.1, from Belgian IP addresses on January 2, 2027. From that date, devices in Belgium that use it will get DNS errors and websites and apps will fail to load.\n## The court order\nThe French-speaking Commercial Court of Brussels ordered Cloudflare, Google and Cisco to block allegedly infringing websites through their public resolvers, with penalties of €100,000 per day for failing to comply. The case was brought by sports broadcaster DAZN and The 12th Player. The order was issued in March 2025 without the providers being heard, and penalties are due to start accruing in January. Cloudflare has appealed but expects at least a temporary withdrawal while the appeal runs.\nCloudflare argues that a global resolver should not filter content country by country. Its Zero Trust and WARP products are not affected. Cloudflare's post does not say what Google or Cisco will do.\n## Who needs to act\n- anyone in Belgium whose router, device or app is set to 1.1.1.1\n- users near the border, for example in northern France or the southern Netherlands, whose IP address may be wrongly located in Belgium\n- owners of devices with a hard-coded resolver, which may stop working\n## Why it matters\nDNS blocking orders are spreading in Europe. Quad9 withdrew from France in November over a similar dispute. Each withdrawal pushes users back to their ISP's resolver, which may offer weaker privacy protections.",
+  "who": "Belgian internet users and organizations that rely on Cloudflare's 1.1.1.1 resolver, plus users near the border.",
+  "todo": "Check your settings at one.one.one.one/help and switch to another resolver before January 2. IT teams should audit routers, firewalls and devices for hard-coded 1.1.1.1 entries.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "Cloudflare",
+    "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/"
+   },
+   {
+    "name": "TorrentFreak",
+    "url": "https://torrentfreak.com/cloudflare-will-pull-1-1-1-1-from-belgium-rather-than-block-pirate-sites/"
+   }
+  ]
+ },
+ {
+  "slug": "mops-stealer-3500-github-repos-steal-claude-codex-gemini-folders",
+  "date": "2026-12-09",
+  "cat": "Threat actors",
+  "sev": "high",
+  "title": "Mops Stealer spreads through 3,500 fake GitHub repos and grabs AI coding agent folders",
+  "dek": "Socket found more than 3,500 malicious repositories across 350 accounts that were prepared for months. The stealer takes browser data, wallets and entire Claude, Codex and Gemini folders.",
+  "body": "Researchers at software supply chain security firm Socket have uncovered a large GitHub campaign distributing an infostealer called Mops Stealer. They counted more than 3,500 malicious repositories across more than 350 accounts, grouped into about 220 lure families, and say those figures are a minimum.\n## A patient setup\nMost of the accounts were created in batches between June and September 2026 and then left dormant for about two months. Then, in a 22-hour window on November 24 and 25, about 95% of the repositories appeared at once, with scripts forking projects at up to 162 forks a minute. The accounts starred and forked each other's work more than 3,400 times so lures looked popular.\n## Lures and payload\nThe repositories offer game cheats, Roblox executors, cracked software, local AI tools, emulators and crypto trading bots. Each links through a GitHub Pages site to a password-protected ZIP holding a Rust-based Windows installer, which weakens Windows protections, raises its privileges and fetches more components from its server.\n## What it steals\n- browser data, password managers, crypto wallets and two-factor authenticator extensions\n- Discord, Telegram, VPN and remote access credentials\n- Steam and other gaming platform logins\n- the entire .claude, .codex and .gemini folders in the user profile, which can hold API keys, session tokens and MCP server configurations\nGitHub counters showed at least 2,446 downloads of the archives Socket could see. GitHub has removed some repositories and accounts, but thousands of copies remained during the research.",
+  "who": "Developers and gamers who download tools from GitHub, and organizations whose staff use AI coding agents on personal or work machines.",
+  "todo": "Don't trust stars or forks as proof of legitimacy, avoid cracked tools and cheats, check systems against Socket's indicators, and if the installer ran, rotate AI provider keys, MCP credentials, browser passwords and wallet seeds from a clean device.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "Help Net Security",
+    "url": "https://helpnetsecurity.com/2026/12/09/github-infostealer-campaign-mops-stealer"
+   },
+   {
+    "name": "Socket",
+    "url": "https://socket.dev/blog/github-mops-stealer"
+   }
+  ]
+ },
+ {
+  "slug": "latitude-sh-breach-customer-servers-compromised-rotate-ssh-keys",
+  "date": "2026-12-09",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "Latitude.sh breach reached customer servers, with five confirmed compromised so far",
+  "dek": "Follow-up: The bare-metal host says an attacker reached a back-office database and got into 20 customer servers. Thousands more are still being checked.",
+  "body": "Bare-metal and GPU cloud provider Latitude.sh, owned by Australia's Megaport, says the cyberattack that took down its management platform and virtual machines went further than first disclosed. Its investigation found the attacker accessed a back-office database containing customer data and reached customer machines.\n## What the investigation found\nOf about 13,000 customer servers examined, Latitude found unauthorized access on 20 physical servers, five of which were confirmed compromised. Roughly 3,000 more servers were still being analyzed, which could reveal more affected customers. The company has reset all user authentication keys and credentials as a precaution and contacted customers it considers affected. No group has claimed the attack.\n## Business impact\nMegaport told the Australian Securities Exchange that the Australian Cyber Security Centre has been notified, that its core network is separate and unaffected, and that the virtual machine business makes up about 0.3% of its compute revenue. It does not expect a material financial impact. The customer portal and API were back with limited functions, but virtual machines had not yet been restored.\n## Why it matters\nLatitude's servers are popular with crypto infrastructure operators, including blockchain validators, so stolen server access or keys can translate directly into stolen funds. A compromise of a hosting provider's back office can give an attacker a path into every customer that trusts it.",
+  "who": "Latitude.sh customers, especially those running crypto validators or storing secrets on their servers.",
+  "todo": "Change root passwords, check authorized_keys for SSH keys you did not add, rotate any secrets or wallet keys stored on Latitude servers, and monitor for unusual logins and outbound traffic.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "BleepingComputer",
+    "url": "https://bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks"
+   }
+  ]
  }
 ]
