@@ -7136,5 +7136,251 @@
     "url": "https://bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks"
    }
   ]
+ },
+ {
+  "slug": "akira-ransomware-operation-dystopia-takedown-romania-bulletproof-hosting-arrest",
+  "date": "2026-12-14",
+  "cat": "Policy & takedowns",
+  "sev": "high",
+  "title": "Police disrupt Akira ransomware, seizing 300 servers and arresting its alleged bulletproof host in Romania",
+  "dek": "Police from 13 countries took down more than 300 servers and domains and seized €3 million. Akira's leak site was still online afterwards.",
+  "body": "Law enforcement agencies from 13 countries, coordinated by Europol and Eurojust, have disrupted the infrastructure of the Akira ransomware operation, one of the most active extortion groups of the past three years. SecurityWeek reports the effort was called Operation Dystopia.\n## What was seized\nOn December 9, authorities seized or disrupted more than 300 servers and domains, imaged more than 750 servers and sent over 600 notices to internet providers about other servers that may be linked. They also seized more than €3 million in cryptocurrency and cash, plus laptops, storage devices and hardware wallets. Bitdefender, Intel 471, Group-IB and Qintel supported the investigation.\n## The arrest\nA 25-year-old Ukrainian national was detained in Romania on a Swiss warrant. Romanian authorities say he provided bulletproof hosting to Akira and other criminal groups, joined Akira in August 2025, built infrastructure spanning hundreds of servers in 25 countries and was paid about $15,000 a month in cryptocurrency.\n## Akira's scale\nAkira has been active since March 2023 and is believed to be based in Russia. It typically breaks in through VPN accounts and unpatched edge devices, including Cisco and SonicWall firewalls. Europol links it to about 12,000 victims worldwide, and authorities now estimate it collected more than $400 million in ransom from US victims alone. More than 1,650 victims in at least 50 countries have been notified.\n## Why it matters\nTakedowns like this raise costs for ransomware crews, but they rarely end them. Akira's data leak site stayed online after the operation, and its core members have not been reported arrested. Organizations should not assume the threat is gone.",
+  "who": "Organizations running internet-facing VPNs and firewalls, especially Cisco and SonicWall devices, and past Akira victims.",
+  "todo": "Enforce MFA on all VPN accounts, patch edge devices promptly, watch for victim notifications from law enforcement, and keep offline backups.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "SecurityWeek",
+    "url": "https://www.securityweek.com/akira-ransomware-disrupted-bulletproof-hosting-provider-arrested/"
+   },
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html"
+   }
+  ]
+ },
+ {
+  "slug": "kryptos-logic-accused-supplying-zero-days-intellexa-predator-spyware",
+  "date": "2026-12-14",
+  "cat": "Threat actors",
+  "sev": "high",
+  "title": "Amnesty says US firm Kryptos Logic supplied the zero-days behind Predator spyware attacks",
+  "dek": "An Amnesty and Lighthouse Reports investigation links Kryptos Logic's iOS and Android exploits to Intellexa's Predator. Kryptos says it cut ties after the US sanctions.",
+  "body": "Amnesty International and Lighthouse Reports have accused Kryptos Logic, a US security company best known for helping stop the WannaCry outbreak in 2017, of supplying zero-day exploits to Intellexa, the maker of the Predator spyware.\n## The allegations\nThe investigation, titled Hidden Exploits, says Intellexa relied on Kryptos exploits for iOS and Android from at least 2021 to 2024. Those exploits are tied to Predator attacks in Greece, Egypt and Angola. Victims included Greek journalist Thanasis Koukakis and Egyptian opposition politician Ahmed Eltantawy. Amnesty says it is highly confident that Kryptos supplied the iOS chain used in Egypt in 2023, and that a Chrome exploit used by Intellexa was very likely developed by Kryptos.\nThe researchers drew on a 2020 Israeli lawsuit by an early Intellexa investor, which described a Los Angeles meeting that led to a long-term exploit deal. Amnesty says supplies continued after the US Commerce Department added Intellexa to its Entity List in July 2023, and that a mid-2024 Android chain probably came from Kryptos, possibly after Treasury sanctions in March 2024. It also found traces of Kryptos code in DarkSword, an iOS chain Google exposed in March 2026, but could not say who maintained it.\n## The response\nKryptos acknowledged past dealings with Intellexa but said it cut ties after learning of the Treasury designation. It said it did not sell hacking tools or malware and disputed parts of the findings. Intellexa founder Tal Dilian said vendors only supply technology and governments choose the targets.\n## Why it matters\nThe report puts a spotlight on the commercial exploit market that feeds mercenary spyware. Many of the bugs involved were patched long ago, so the main lesson for users is to keep phones updated.",
+  "who": "Journalists, activists, politicians and other high-risk mobile users; organizations that buy or broker exploits.",
+  "todo": "Keep iOS, Android and Chrome fully updated, and consider Apple's Lockdown Mode or Android's Advanced Protection for high-risk users.",
+  "cves": [
+   "CVE-2023-41991",
+   "CVE-2023-41992",
+   "CVE-2023-41993",
+   "CVE-2023-4762"
+  ],
+  "sources": [
+   {
+    "name": "SecurityWeek",
+    "url": "https://www.securityweek.com/us-security-firm-accused-of-arming-predator-spyware-maker-with-zero-days/"
+   },
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html"
+   }
+  ]
+ },
+ {
+  "slug": "deutz-serdia-engine-diagnostic-software-supply-chain-attack-credential-theft",
+  "date": "2026-12-15",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "Hijacked update server for Deutz engine diagnostic software infected more than a thousand devices",
+  "dek": "Attackers compromised the domain that delivers Deutz SerDia updates and pushed credential stealers to hundreds of companies, Microsoft says.",
+  "body": "Attackers abused the update channel for SerDia, the engine diagnostic software made by German engine manufacturer Deutz AG, to plant credential-stealing malware on customer machines. Microsoft estimates more than a thousand devices across hundreds of organizations were affected.\n## How it happened\nThe attackers broke into deutz-diagnose[.]de, a domain that hosts SerDia updates, and placed malicious scripts on it. The SerDia updater then downloaded and ran the attackers' payloads. Microsoft could not confirm that the update script itself was changed, and the main deutz.com domain was not affected. Microsoft first saw infections on December 2, with wide distribution on December 3. Field Effect flagged the campaign on December 4.\n## What the malware took\nThe payloads persisted through the all-users Startup folder and used VBScript to collect browser data, Windows Credential Manager contents, DPAPI files, VPN and email credentials, and remote-access tool data. They also went after SSH keys, AWS and Git credentials, Kubernetes, Docker and npm configuration, vault tokens, PowerShell history, and SerDia and Sontheim license files. Microsoft saw the collection script revised and re-sent seven times in under two hours.\n## Who is behind it\nThe attacker has not been identified. Microsoft says the operation was likely automated with an agentic offensive framework that may be derived from Artex, the open-source AI attack tool that has appeared in several recent campaigns.\n## Why it matters\nSpecialist industrial software often runs on engineering laptops with broad access to corporate and cloud systems. A single poisoned update path gave the attackers credentials that can be reused well beyond the machines that were infected.",
+  "who": "Organizations that use Deutz SerDia diagnostic software, including equipment makers, dealers and service workshops.",
+  "todo": "Disable or block the SerDia updater until Deutz publishes verified guidance, isolate and rebuild affected machines, remove Startup-folder persistence, and rotate every credential, key and token used on those devices.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "SecurityWeek",
+    "url": "https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/"
+   }
+  ]
+ },
+ {
+  "slug": "apple-december-2026-updates-347-flaws-libxslt-chrome-exploited",
+  "date": "2026-12-14",
+  "cat": "Vulnerabilities",
+  "sev": "high",
+  "title": "Apple fixes 347 flaws, including a libxslt bug already exploited against Chrome users",
+  "dek": "Apple's 10 advisories cover iOS, macOS, visionOS, Safari and Xcode. One fixed bug was exploited in Chrome, though Apple reports no attacks on its users.",
+  "body": "Apple released 10 security advisories on Monday covering 347 unique vulnerabilities across its operating systems and apps. Most of the fixes are for macOS.\n## The exploited bug\nOne of the patched flaws, CVE-2026-125350, is in libxslt, the open-source library that transforms XML documents. Google fixed it in Chrome on November 9 and said at the time that it was being exploited in the wild. Apple's advisories do not flag it or any other bug as exploited against Apple users, and there is no public evidence that they were. Apple fixed it in iOS, iPadOS, macOS Golden Gate, visionOS and Safari 27.3.\n## macOS\nmacOS Golden Gate, Sequoia and Tahoe received fixes for 323 CVEs between them. Two are serious remote code execution bugs: one in OpenSSH, fixed only in Golden Gate, and one in the CUPS printing system, fixed in all three versions. Another 20 flaws could let a malicious app gain root privileges, and nine could let malicious content slip past Gatekeeper.\n## Other products\nThe iOS and iPadOS update fixes 159 CVEs, though only 16 are unique to those platforms. visionOS gets 117 fixes. The tvOS, watchOS and Safari updates fix only bugs shared with other products. Xcode gets three fixes, one of which could let an attacker run code on a developer's machine if they clone a malicious repository.\n## Why it matters\nA bug already used against Chrome is a known-working attack path, and shared libraries like libxslt are often reachable from browsers. The volume of macOS fixes, including root escalation and Gatekeeper bypasses, makes this a release worth installing quickly.",
+  "who": "Users and administrators of iPhones, iPads, Macs, Apple Vision Pro and Safari, and developers using Xcode.",
+  "todo": "Install the latest iOS, iPadOS, macOS, visionOS, Safari and Xcode updates, and prioritize Macs that expose SSH or printer sharing.",
+  "cves": [
+   "CVE-2026-125350"
+  ],
+  "sources": [
+   {
+    "name": "SecurityWeek",
+    "url": "https://www.securityweek.com/vulnerability-exploited-in-chrome-among-347-fixed-by-apple/"
+   }
+  ]
+ },
+ {
+  "slug": "kazu-ransomware-suspect-arrested-morocco-manage-my-health",
+  "date": "2026-12-14",
+  "cat": "Policy & takedowns",
+  "sev": "info",
+  "title": "Suspected Kazu ransomware operator arrested in Morocco after New Zealand-led investigation",
+  "dek": "The group behind the Manage My Health breach in New Zealand lost a domain and servers, and a Moroccan national is in custody.",
+  "body": "A Moroccan national suspected of running the Kazu ransomware operation has been arrested, and investigators have seized a domain and servers allegedly used in the group's attacks, New Zealand Police announced.\n## The investigation\nNew Zealand Police led the case with the country's National Cyber Security Centre, Health New Zealand and online patient portal Manage My Health (MMH). Moroccan authorities and several US agencies took part, including the Justice Department, Homeland Security Investigations, IRS Criminal Investigation and Army and Navy criminal investigators. Police called the seizures a significant blow to the group and said they are still examining evidence to identify others involved.\n## Who Kazu is\nKazu has been active since mid-2025 and has claimed at least 42 victims worldwide, mostly in education, government, healthcare and the public sector. It gets in through stolen credentials, exposed remote services and vulnerable web apps, uses the SmokeLoader malware to deploy its ransomware, and steals data before encrypting it so it can threaten to leak it. Its demands typically range from $60,000 to $500,000.\n## The Manage My Health breach\nKazu's best-known victim is MMH, a privately run New Zealand patient portal hacked in December 2025, affecting about 100,000 people. The group claimed to have taken about 108 GB of files and demanded $60,000. It published samples but has not leaked more since its deadline passed.\n## Why it matters\nKazu is a small operation compared with groups like Akira, but the case shows how health-sector breaches in smaller countries can draw a multinational response. Arrests of individual operators also give investigators data that can identify affiliates.",
+  "who": "Education, government and healthcare organizations, and people affected by the Manage My Health breach.",
+  "todo": "Remove exposed remote services, require MFA for remote access, patch public web apps, and watch for SmokeLoader activity in endpoint logs.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Record",
+    "url": "https://therecord.media/ransomware-kazu-morocco-arrest"
+   },
+   {
+    "name": "SecurityWeek",
+    "url": "https://www.securityweek.com/suspected-kazu-ransomware-operator-arrested-in-morocco/"
+   }
+  ]
+ },
+ {
+  "slug": "radnet-deephealth-erad-three-cybersecurity-incidents-sec-filing",
+  "date": "2026-12-14",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "Imaging giant RadNet discloses three cyber incidents, one still disrupting care",
+  "dek": "Incidents in October, November and December hit RadNet's eRAD software and DeepHealth cloud. Patient data may have been exposed.",
+  "body": "RadNet, which runs more than 400 diagnostic imaging centers in 11 US states, has told the SEC about three separate cybersecurity incidents affecting its software business over the past three months. The most recent one was still disrupting some imaging centers when the company filed on December 11.\n## The three incidents\nIn October, attackers exploited a vulnerability in older releases of eRAD, RadNet's imaging workflow software, and accessed data belonging to one customer of its DeepHealth unit. Patient data may have been exposed, but no other customers were affected.\nIn November, a third-party server used to transfer data for locally installed eRAD systems was involved. Patient records may have been exposed there too, though clinical work was not affected. RadNet moved the service to another server and disabled credentials that might have been exposed.\nIn December, an incident in DeepHealth's cloud environment disrupted some customers and clinical activity at RadNet's own imaging centers. RadNet was still restoring services and working out whether patient or customer data was taken.\n## What is unknown\nThe filing does not name an attacker, say how many patients may be affected or confirm data theft. No ransomware or extortion group has claimed the attacks. RadNet says it has seen more AI-assisted intrusion attempts recently, but it has not tied these incidents to AI.\n## Why it matters\nDeepHealth sells radiology software to other providers, so problems in its cloud can spread to hospitals and clinics beyond RadNet's own centers. RadNet expects more costs but reports no material impact so far.",
+  "who": "RadNet patients and healthcare providers that use DeepHealth or eRAD imaging software.",
+  "todo": "eRAD customers should confirm they run current, supported releases and rotate credentials used for data transfers. Patients should watch for breach notices.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "SecurityWeek",
+    "url": "https://www.securityweek.com/medical-imaging-giant-radnet-discloses-multiple-cybersecurity-incidents/"
+   }
+  ]
+ },
+ {
+  "slug": "trump-nspm-19-federal-cybersecurity-review-ssa-cuts-state-unemployment-connections",
+  "date": "2026-12-14",
+  "cat": "Policy & takedowns",
+  "sev": "high",
+  "title": "Trump orders a federal cyber review and Social Security cuts links to state systems as attacks spread",
+  "dek": "Follow-up: A presidential memo ties some grants to basic security rules, and Social Security disconnects state unemployment systems to protect its databases.",
+  "body": "The wave of attacks on US state government systems that began on December 4 has prompted two major federal responses.\n## The presidential memo\nPresident Trump signed a presidential memorandum on Friday, December 11, which the White House lists as NSPM-19. It orders a cybersecurity review across federal civilian agencies and directs that states receiving certain federal grants follow basic security protocols. It also tells the administration to use advanced AI tools to strengthen its own defenses, replace older technology and consider disconnecting some systems from the internet. The memo's text, as reported, sets no public deadlines.\n## Social Security pulls the plug\nThe Social Security Administration has cut its computer connections to state unemployment insurance programs to keep attacks on state systems from reaching its federal databases. SSA said it is looking for ways to reconnect states that were not hit or are confirmed secure, but gave no timeline. The cutoff is most likely to slow verification of new unemployment claims rather than payments on existing ones. As of Saturday afternoon, unemployment systems in Kansas, Maryland, Missouri and Texas were still offline, while New Jersey and Wisconsin had recovered.\n## The wider picture\nMore than a dozen states have reported at least one portal affected, and experts believe attackers used AI tools to move faster. The federal government has opened a criminal investigation, and Maryland's governor has declared a state of emergency and mobilized National Guard cyber specialists. SecurityWeek also reports that the NSA temporarily lost access to an internal classified communications system and that an unclassified CIA open-source intelligence system was breached.\n## Why it matters\nTying grants to security rules gives Washington new leverage over state IT. In the short term, the SSA disconnection means new claimants in affected states may wait longer for benefits.",
+  "who": "State agencies, especially unemployment and payment systems; federal civilian agencies; people filing new unemployment claims.",
+  "todo": "State IT teams should patch internet-facing systems, review federal grant security conditions as guidance appears, and document their recovery status to speed SSA reconnection.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "SecurityWeek (SSA)",
+    "url": "https://www.securityweek.com/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks/"
+   },
+   {
+    "name": "SecurityWeek (NSPM-19)",
+    "url": "https://www.securityweek.com/trump-orders-federal-cybersecurity-review-as-ai-fueled-attacks-hit-states/"
+   }
+  ]
+ },
+ {
+  "slug": "eu-sanctions-irgc-shahid-kaveh-french-supermarket-refrigeration-attacks",
+  "date": "2026-12-14",
+  "cat": "Policy & takedowns",
+  "sev": "info",
+  "title": "EU sanctions Iranian cyber unit over attacks that disabled refrigeration at 700 French supermarkets",
+  "dek": "The IRGC's Shahid Kaveh unit and three officers face asset freezes and travel bans over November sabotage that caused stock losses and fires.",
+  "body": "The Council of the European Union has sanctioned Shahid Kaveh, a cyber unit of Iran's Islamic Revolutionary Guard Corps, along with three officers, over attacks that disrupted refrigeration systems in France.\n## The attacks\nIn November, attackers disrupted refrigeration at about 700 French supermarkets. Victims also included butchers, a slaughterhouse and cooperative food-processing plants, and the attackers hit small hydroelectric sites that use Schneider Electric equipment, where France's cyber agency ANSSI described the disruption as moderate. The EU says the attacks caused substantial stock losses and at least 15 fires.\n## Who was sanctioned\nThe sanctions name Shahid Kaveh, commanders Mahdi Lashgarian and Reza Salarvand, and Hamid Reza Lashgarian, who heads the IRGC Electronic and Cyber Center that oversees the unit. They face an asset freeze and a travel ban. France attributed the attacks to Iran through its Cyber Crisis Coordination Centre, and the Paris prosecutor has opened a judicial investigation and requested international arrest warrants for the three men.\n## Background\nUS agencies have previously linked Shahid Kaveh to the CyberAv3ngers persona, which attacked US water utilities in 2023, and the State Department offers rewards of up to $10 million for information on six IRGC officials, including both Lashgarians. The French attribution does not cover a second wave of refrigeration attacks in early November that hit businesses in at least 11 European countries. Iran did not publicly respond.\n## Why it matters\nThis is a rare case of state-linked sabotage of everyday commercial equipment causing physical damage in Europe. Internet-exposed building and refrigeration controllers are easy targets.",
+  "who": "Retailers, food processors, small energy producers and anyone with internet-exposed refrigeration, building or industrial controllers.",
+  "todo": "Take refrigeration and industrial controllers off the internet or put them behind a VPN, change default passwords, and set up alerts for unexpected setpoint changes.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Record",
+    "url": "https://therecord.media/iran-cyberattacks-france-eu"
+   }
+  ]
+ },
+ {
+  "slug": "softseal-microsoft-365-exchange-online-flaw-spoof-100-brands-dmarc",
+  "date": "2026-12-14",
+  "cat": "Vulnerabilities",
+  "sev": "high",
+  "title": "Microsoft 365 flaw let phishers send fully authenticated emails as more than 100 brands",
+  "dek": "Guardio says the SoftSeal campaign abused Exchange Online connectors to pass SPF, DMARC and ARC checks. Microsoft has shipped a fix.",
+  "body": "Researchers at Guardio say a weakness in Microsoft 365's email filtering let attackers send phishing emails that passed every standard authentication check while impersonating brands such as GitHub, Cisco, Accenture, Hilton, American Airlines and UBS.\n## How it worked\nThe attacker opened a free Microsoft 365 tenant and linked a rented server to it through an inbound connector of the on-premises type, which is meant for hybrid organizations. The attacker added a forged header containing an IP address taken from the targeted brand's SPF record, so Exchange Online Protection's Enhanced Filtering recorded the SPF check as passing. Because the traffic was treated as internal, Microsoft signed the result and relayed the message through its shared outbound servers. Receiving mail systems saw a message from trusted Microsoft infrastructure that passed SPF, DMARC and ARC, and delivered it to the inbox, even though the impersonated brands had authentication set up correctly.\n## Scale\nGuardio says the campaign, which it calls SoftSeal, ran from October 2026 and sent an estimated tens of millions of authenticated emails spoofing more than 100 brands.\n## The fix\nGuardio reported the issue on November 9. Microsoft released an out-of-band fix for Defender for Office 365 on December 6, documented in advisory ADV260002, and deployed a global rule that makes matching messages fail authentication. Microsoft says it acted against the tenants involved and found no sign of access to customer tenants or data. It says such connectors are disabled by default and require a support request, but Guardio says it reproduced the issue on free trial tenants.\n## Why it matters\nEmail authentication results are only as trustworthy as the systems producing them. When a large relay vouches for forged mail, DMARC alone cannot stop brand impersonation.",
+  "who": "Any organization or person receiving email, and brands that rely on DMARC to stop impersonation.",
+  "todo": "Read Microsoft advisory ADV260002, review mail that arrived via Microsoft relays claiming to be from your brand, and keep training staff to check links and requests even in authenticated mail.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html"
+   }
+  ]
+ },
+ {
+  "slug": "zotero-mcp-server-0-18-1-hijacked-pypi-malware-windows-macos",
+  "date": "2026-12-14",
+  "cat": "Threat actors",
+  "sev": "high",
+  "title": "Hijacked Zotero MCP server release delivers malware to Windows and Mac users",
+  "dek": "Version 0.18.1 of zotero-mcp-server on PyPI and several Docker images carried a dropper that runs when an AI client starts the tool.",
+  "body": "Attackers used a maintainer's stolen credentials to publish a malicious release of zotero-mcp-server, a popular Python package that lets AI assistants work with the Zotero reference manager. The project has more than 10,000 weekly downloads on PyPI and more than 6,400 GitHub stars.\n## What was affected\nThe malicious version 0.18.1 was pushed on December 10 through the project's own GitHub release process. PyPI has quarantined it, and 0.18.0 is the latest safe version. A further 0.18.2 upload was rejected. GitHub Container Registry images tagged latest, main, 0.18 and 0.18.1 were also compromised. The Linux containers do not run the dropper, but they contain the Mac and Windows malware.\n## How the malware works\nInstalling the package does not trigger anything. The dropper runs when an MCP client calls a command such as zotero-mcp serve, and it skips execution during the project's tests and on machines where the tool is not set up, which helps it avoid sandboxes. On macOS it installs an app that fetches and runs AppleScript from a remote server, and removes the quarantine flag to get past Gatekeeper. On Windows it decodes a payload hidden in a fake font file and disables AMSI, ETW and WLDP protections. Socket says the payload fingerprints the machine, swaps clipboard contents, collects browser files and takes screenshots.\n## What is still unknown\nResearchers at StepSecurity, Socket and SafeDep do not yet know how the attacker gained release access or what the final implant does.\n## Why it matters\nMCP servers run with the access of the AI tools that call them, so a poisoned server can reach a developer's files and secrets. This is the latest in a series of attacks on AI tooling.",
+  "who": "Researchers and developers who use zotero-mcp-server with Claude, ChatGPT or other MCP clients, via PyPI or Docker.",
+  "todo": "Downgrade to 0.18.0 and pull fresh Docker images, block the published indicators, and from a clean device rotate any secrets the affected machine could reach.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html"
+   }
+  ]
+ },
+ {
+  "slug": "mailbird-next-4-38-2-windows-installers-updates-malware",
+  "date": "2026-12-13",
+  "cat": "Threat actors",
+  "sev": "high",
+  "title": "Mailbird says some official Windows installers and updates for its email client carried malware",
+  "dek": "Tampered Mailbird Next 4.38.2 packages for Windows looked like the real release. Version 4.39.1 detects and removes the malware.",
+  "body": "Mailbird, a Windows email client, has warned that some of its official Windows x64 installers and in-app updates for Mailbird Next contained malware. The company published a security notice on December 13.\n## What happened\nThe tampered packages used the same version number, 4.38.2, as the genuine release, so the version number alone does not show whether a computer received a bad copy. Mailbird has removed the affected downloads and contacted customers it believes may have been affected. It has not said how many users received the malware, when the altered packages first appeared, or how they got into its distribution channels. Mac and mobile users are reportedly not affected.\n## What the malware can do\nMailbird says the malware could give an attacker access to an infected computer, but that it did not specifically target email data. The company cannot confirm whether anyone used that access. No malware family has been named publicly.\n## The fix\nMailbird Next 4.39.1 and later checks for the malware, removes the components it finds and shows an alert if it detects them. Mailbird also recommends reinstalling Windows from trusted media on affected computers as an extra precaution.\n## Why it matters\nThis is another case of a trusted vendor's own download and update channel being used to deliver malware, following recent incidents involving tools such as the Deutz SerDia updater and the Zotero MCP server. Users who did everything right by installing official updates were still exposed.",
+  "who": "Windows users of Mailbird Next, especially anyone who installed or updated to version 4.38.2.",
+  "todo": "If you ran 4.38.2, update to 4.39.1 or later through Mailbird's official instructions, run a full antivirus scan, change passwords from a separate device, revoke sessions and app passwords, and consider a clean Windows reinstall.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html"
+   },
+   {
+    "name": "Gridinsoft",
+    "url": "https://blog.gridinsoft.com/mailbird-next-installer-malware/"
+   }
+  ]
+ },
+ {
+  "slug": "etherscan-servers-breached-nemesiis-iis2bleed-microsoft-flaws",
+  "date": "2026-12-14",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "Etherscan says attackers breached some of its servers through the NemesIIS and IIS2Bleed flaws",
+  "dek": "Follow-up: The Ethereum block explorer patched, rotated keys and warned users about phishing. Huntress now counts more than 3,300 hacked servers.",
+  "body": "Etherscan, the widely used Ethereum blockchain explorer, says some of its servers were compromised through two recently disclosed Microsoft vulnerabilities: NemesIIS in ASP.NET and IIS2Bleed in the Windows HTTP.sys driver.\n## What Etherscan said\nAfter the flaws were made public, Etherscan reviewed its infrastructure and found exploitation on some servers. It has applied patches, rotated security keys and credentials and hardened its systems. It has not said who was responsible or whether internal data was accessed, and its investigation is continuing. The company urged users to watch for phishing and never to share private keys or seed phrases. Blockchain investigator ZachXBT publicly asked whether the attackers wanted to phish users or to link wallet activity to real identities, but there is no confirmed answer.\n## The two flaws\nNemesIIS, CVE-2026-142748, is a critical remote code execution bug in ASP.NET on .NET Framework that has been under mass exploitation since the week it was disclosed. IIS2Bleed, CVE-2026-145705, is an out-of-bounds read in HTTP.sys that can leak web.config contents, including the machine key an attacker can use to run commands. Microsoft fixed both in its December updates.\n## Scale of the campaign\nHuntress counted at least 3,374 compromised servers across about 3,051 organizations as of December 11. Researchers have seen NemesIIS break-ins followed by Mallox and Sorry ransomware, a cloud credential stealer and a Rust backdoor called TdAgent.\n## Why it matters\nEtherscan is a trusted daily tool for crypto users, which makes any compromise of its web servers a potential launch pad for convincing phishing or tampered pages.",
+  "who": "Etherscan users and any organization running IIS with classic ASP.NET on .NET Framework.",
+  "todo": "Users: ignore messages asking for keys or seed phrases and verify any wallet prompts. Admins: install the December updates and reboot, rotate ASP.NET machine keys, and hunt for web shells.",
+  "cves": [
+   "CVE-2026-142748",
+   "CVE-2026-145705"
+  ],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html"
+   }
+  ]
  }
 ]
