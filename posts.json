@@ -7382,5 +7382,258 @@
     "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html"
    }
   ]
+ },
+ {
+  "slug": "trend-micro-partner-portal-breach-nemesiis-iis-server",
+  "date": "2026-12-15",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "Trend Micro says NemesIIS attackers got into one of its servers and took partner portal logins",
+  "dek": "Follow-up: The security vendor reset affected passwords and says its products, services and customer contracts were not affected.",
+  "body": "Trend Micro has disclosed that attackers exploited the NemesIIS flaw in ASP.NET to break into one of its own IIS web servers and take data tied to its partner portal, the site used by companies that resell its products.\n## What was exposed\nThe company says the attackers obtained partner portal usernames and passwords, together with users' names, email addresses and company names. Trend Micro reset every affected password and says it has seen no unauthorized logins using the stolen details. It is notifying affected users individually and has reported the incident to the authorities.\nTrend Micro says its products, services and customer contracts were not affected, and a separate advisory says it found no impact on its SaaS protection infrastructure. It has not said how many partners were affected, whether partners outside Japan are among them, or how the passwords were stored.\n## How it happened\nAfter NemesIIS was disclosed on December 8, Trend Micro says it found more than 50,000 IT assets across the group that could be vulnerable. It blocked most attack attempts, but one IIS server was compromised before it was protected. An executive told a Japanese conference the company had since checked for further compromises, according to ITmedia.\n## The wider campaign\nNemesIIS, CVE-2026-142748, is a critical unauthenticated remote code execution flaw in ASP.NET on .NET Framework running under IIS. Exploitation began within hours of Microsoft's patch, and attackers have used it to plant web shells and cryptominers and to launch ransomware. Huntress now counts at least 3,722 compromised servers across roughly 3,354 organizations.\n## Why it matters\nA security vendor being caught by the same bug it warns customers about shows how short the window between patch and exploitation has become. Partner credentials are also valuable for targeted phishing against resellers and their customers.",
+  "who": "Trend Micro resellers and partners with partner portal accounts, and any organization running ASP.NET on IIS.",
+  "todo": "Partners: change any reused passwords and treat unexpected messages that appear to come from Trend Micro with suspicion. IIS admins: install the December updates and reboot, rotate machine keys and hunt for web shells.",
+  "cves": [
+   "CVE-2026-142748"
+  ],
+  "sources": [
+   {
+    "name": "SecurityWeek",
+    "url": "https://securityweek.com/trend-micro-hacked-via-nemesiis-vulnerability"
+   },
+   {
+    "name": "Security Affairs",
+    "url": "https://securityaffairs.com/205642/cyber-crime/trend-micro-confirms-partner-portal-leak-after-nemesiis-attack.html"
+   }
+  ]
+ },
+ {
+  "slug": "nemesiis-autohunt-self-spreading-worm-iis-servers-eset",
+  "date": "2026-12-14",
+  "cat": "Vulnerabilities",
+  "sev": "critical",
+  "title": "ESET finds NemesIIS Autohunt, a self-spreading worm that scans the internet for unpatched IIS servers",
+  "dek": "Follow-up: The worm picks random address blocks in more than 100 countries, exploits the ASP.NET flaw and drops a downloader. Its messages are in Simplified Chinese.",
+  "body": "Exploitation of the NemesIIS flaw in ASP.NET has entered a new phase: ESET researchers have found a worm, which its authors call NemesIIS Autohunt, that finds and infects vulnerable Microsoft IIS servers without a human choosing the targets.\n## How it spreads\nAbout 70% of the time the worm picks a country from a preferred list of 34, including the US, UK, Germany, Japan, China and Russia. The rest of the time it chooses from a wider list of 74 countries. It downloads that country's published IP ranges, picks a random /16 block and scans ports 80 and 443 using 512 threads. Hosts that look like IIS with ASP.NET are fingerprinted and then exploited. Operators can also feed it specific targets.\n## What it installs\nThe payload is a downloader that fetches a file named iis.exe from attacker domains and reports each new infection back to a check-in page. ESET says status messages in the code are written in Simplified Chinese, which suggests the author writes Chinese, but it has not attributed the worm to a known group.\n## The bigger picture\nNemesIIS, CVE-2026-142748, lets an attacker run code on an IIS server with a single crafted request and no login. Microsoft patched it on December 8. Since then researchers have recorded hundreds of thousands of exploitation attempts from thousands of IP addresses, at least eight separate criminal operations, and payloads ranging from Cobalt Strike and cloud credential stealers to cryptominers and Mallox ransomware. One intruder created a hidden local administrator account and turned on RDP and WinRM.\n## Why it matters\nA worm means every unpatched, internet-facing IIS server will eventually be found, whether or not anyone is targeting that organization. Patching also does not remove a web shell or account an attacker has already added.\n## What to do\n- Install the December Microsoft updates and restart, because the fix only applies after a reboot.\n- Block the domains ESET published and keep IIS and endpoint logs.\n- Look for web shells and unfamiliar local administrators, and rotate credentials and machine keys on any server that may have been hit.",
+  "who": "Organizations running internet-facing Microsoft IIS servers with ASP.NET on .NET Framework.",
+  "todo": "Patch and reboot every IIS server, block the worm's published domains, hunt for web shells and new admin accounts, and rotate machine keys and credentials on suspect hosts.",
+  "cves": [
+   "CVE-2026-142748"
+  ],
+  "sources": [
+   {
+    "name": "Security Affairs",
+    "url": "https://securityaffairs.com/205607/hacking/eset-identified-a-self-spreading-worm-that-exploits-the-nemesiis-vulnerability.html"
+   }
+  ]
+ },
+ {
+  "slug": "cisa-kev-vmware-vcenter-cve-2026-123903-onlyoffice-cve-2026-142119",
+  "date": "2026-12-15",
+  "cat": "Vulnerabilities",
+  "sev": "critical",
+  "title": "CISA says attackers are exploiting a critical vCenter login bypass and an ONLYOFFICE flaw, and gives agencies three days",
+  "dek": "The vCenter bug can let attackers create admin accounts without logging in. The ONLYOFFICE Workspace flaw allows remote command execution. Federal deadline: December 18.",
+  "body": "CISA has added two critical vulnerabilities to its Known Exploited Vulnerabilities catalog, meaning it has evidence they are being used in real attacks, and has ordered federal civilian agencies to fix both by December 18.\n## VMware vCenter Server, CVE-2026-123903\nThis flaw, rated 9.8, is an authentication bypass in the VMware Directory Service (vmdir) component of vCenter Server. An attacker who can reach that service over the network can skip authentication and perform actions they should not be allowed to. That can include creating administrator accounts and reading vCenter Single Sign-On data, which could hand over control of the virtual machines vCenter manages. Broadcom fixed the bug in its VMSA-2026-0011 advisory last month. Rapid7 had earlier noted a public proof-of-concept but no attacks. CISA has not said who is now exploiting it or whether ransomware gangs are involved.\n## ONLYOFFICE Workspace, CVE-2026-142119\nAlso rated 9.8, this bug affects self-hosted ONLYOFFICE Workspace 12.8 and earlier running on Linux with Mono. The application does not check the integrity of ViewState data on its authentication page, so an unauthenticated attacker can run commands with the privileges of the ONLYOFFICE service account. A public exploit has been released. Version 12.9.0 fixes the problem.\n## Why it matters\nvCenter is a long-standing ransomware target because one compromised server can lead to every virtual machine in an environment. Collaboration servers such as ONLYOFFICE hold sensitive documents and are often exposed to the internet for remote staff.\n## What to do\n- Apply Broadcom's vCenter patches and keep vCenter management interfaces off the internet.\n- Upgrade ONLYOFFICE Workspace to 12.9.0 or later.\n- Check both systems for unfamiliar administrator accounts and unexpected processes.",
+  "who": "Organizations running VMware vCenter Server or self-hosted ONLYOFFICE Workspace on Linux.",
+  "todo": "Patch vCenter per VMSA-2026-0011 and upgrade ONLYOFFICE Workspace to 12.9.0, restrict management access, and look for new admin accounts.",
+  "cves": [
+   "CVE-2026-123903",
+   "CVE-2026-142119"
+  ],
+  "sources": [
+   {
+    "name": "Security Affairs",
+    "url": "https://securityaffairs.com/205662/hacking/u-s-cisa-adds-onlyoffice-workspace-and-vmware-vcenter-server-flaws-to-its-known-exploited-vulnerabilities-catalog.html"
+   },
+   {
+    "name": "Cyber Security News",
+    "url": "https://cybersecuritynews.com/vmware-vcenter-vulnerability-cve-2026-123903/"
+   }
+  ]
+ },
+ {
+  "slug": "citrix-netscaler-svm-cve-2026-141110-suspected-ai-agent-six-hour-attack",
+  "date": "2026-12-15",
+  "cat": "Vulnerabilities",
+  "sev": "critical",
+  "title": "Suspected AI agent used a public Citrix NetScaler exploit, then spent six hours stealing configs and opening shells",
+  "dek": "Defused Cyber says one automated attacker rotated through three IPs to exploit CVE-2026-141110 days after Citrix's patch. Restrict the SVM management interface.",
+  "body": "An attacker that researchers believe was an AI penetration-testing agent exploited a newly patched Citrix NetScaler flaw and then worked through a long, multi-stage intrusion on its own, according to deception-technology firm Defused Cyber.\n## What happened\nDefused Cyber says a single agent, rotating between three IP addresses, ran the public proof-of-concept for CVE-2026-141110. Once in, it spent about six hours on reconnaissance, copying configuration data, testing whether it could send data out, opening bind shells and tampering with the system. The firm has not published the IP addresses or other forensic evidence, and the AI attribution rests on its assessment of the activity pattern.\n## The flaw\nCVE-2026-141110, rated 9.4, is an authentication bypass that lets an unauthenticated attacker reach restricted resources. It can only be exploited through the NetScaler SVM management interface. Citrix fixed it last week in advisory CTX697390, alongside five other critical NetScaler bugs. Fixed builds include:\n- NetScaler ADC and Gateway 14.1-73.64 and 13.1-64.43 or later\n- NetScaler SVM 14.1-73.64 and 13.1-64.43 or later\n- FIPS and NDcPP builds 14.1-73.64 FIPS and 13.1-37.296 or later\n## Why it matters\nThe case fits a pattern seen across December: automated attack frameworks pick up public exploits within days and then carry out the slow, methodical post-exploitation work that used to need a human operator. NetScaler configuration files can hold credentials, certificates and network details that help an attacker move deeper into an organization.\n## What to do\nInstall the CTX697390 fixes now. Make sure the SVM management interface is reachable only from a trusted management network, never from the internet. If it was exposed, review it for unexpected shells, configuration exports and outbound connections, and rotate any secrets stored in the appliance configuration.",
+  "who": "Organizations running Citrix NetScaler ADC, Gateway or SVM, especially with an exposed SVM management interface.",
+  "todo": "Apply the CTX697390 updates, lock the SVM management interface to a trusted network, and if it was exposed, hunt for shells and rotate secrets stored in the configuration.",
+  "cves": [
+   "CVE-2026-141110"
+  ],
+  "sources": [
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html"
+   }
+  ]
+ },
+ {
+  "slug": "bex-supply-chain-attack-secrets-public-github-actions-logs",
+  "date": "2026-12-15",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "Bex supply chain attack turned public GitHub Actions logs into a channel for leaking cloud and Kubernetes secrets",
+  "dek": "Malicious commits to the open-source deployment platform harvested credentials in CI and printed them, encoded, into public build logs after disabling the log redactor.",
+  "body": "Attackers pushed malicious code to Bex, an open-source self-hosted deployment platform, and used the project's own GitHub Actions workflows to dump its production secrets where anyone could read them, according to Socket, StepSecurity and SafeDep.\n## What happened\nOn December 15, starting at 09:26 UTC, someone pushed a harmless probe file to the bex-co/bex repository, then two short-lived implants that were reverted within minutes. At 10:11 UTC three credential-harvesting hooks landed, together with a change that exempted their output from the repository's log redactor. The commits were unsigned and went straight to the main branch without review. Socket believes a maintainer's GitHub account was most likely compromised and does not accuse the account holder.\n## How the theft worked\nWhen the right credentials were present in a CI run, the hooks collected credential-like environment variables, read the kubeconfig and pulled Kubernetes Secrets from three namespaces. The data was compressed, Base64-encoded and printed as lines starting with EXFILB64:: into public build logs. One hook sat in a shared library and ran on an hourly schedule, so it kept firing without anyone pushing code. Socket says it confirmed at least one successful exfiltration run.\n## What was exposed\nSocket treats as disclosed a Hetzner cloud token, SSH keys, a Cloudflare DNS token, OpenBao root and unseal keys, backup encryption keys, Terraform state credentials, OIDC and application secrets, and all Secrets in the affected Kubernetes namespaces. Publishing and signing credentials could let an attacker push tampered releases through normal channels.\n## Why it matters\nPublic CI logs are rarely treated as an exit route for data, yet they are readable by anyone. The attack also shows why removing malicious code must come before rotating secrets: rotating first would simply print the new credentials to the log.\n## What to do\n- Bex users: hold off on new releases until the maintainers confirm a clean rebuild with rotated signing keys.\n- Everyone: search CI logs for unexpected encoded output, alert on changes to redaction code, and require signed commits and reviews on protected branches.",
+  "who": "Users of the Bex deployment platform and its related projects, and any team running CI from public GitHub repositories.",
+  "todo": "Pause Bex updates until a verified clean release, search your own CI logs for EXFILB64:: or similar encoded dumps, and enforce signed commits, branch protection and review.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "Socket",
+    "url": "https://socket.dev/blog/bex-compromise"
+   },
+   {
+    "name": "StepSecurity",
+    "url": "https://www.stepsecurity.io/blog/bex-co-bex-compromise"
+   }
+  ]
+ },
+ {
+  "slug": "19-malicious-firefox-extensions-banco-do-brasil-corporate-banking-socket",
+  "date": "2026-12-14",
+  "cat": "Threat actors",
+  "sev": "high",
+  "title": "19 malicious Firefox add-ons posing as bank support tools target Banco do Brasil corporate customers",
+  "dek": "Socket traced 89 versions on Mozilla's official store since February. Later builds fake the bank's password box, steal cookies and can grab one-time codes.",
+  "body": "Researchers at Socket have found 19 malicious Firefox extensions on Mozilla's official add-ons site that pose as tools for fixing login problems with Banco do Brasil's corporate online banking.\n## How the scheme works\nVictims appear to be told by fake technical support to install the add-on and enter a six-digit activation code. Socket found 89 public versions across 19 developer accounts, published between February 11 and December 7, 2026. Ten of the add-on IDs use the bank's own bb.com.br domain to look legitimate.\n## How it grew\n- Early builds copied parts of the bank's corporate login requests.\n- By March, some versions replaced the bank's real password field with a lookalike that asked for branch number, account number and an eight-digit password. Because it appeared inside the genuine page, the address bar gave no warning.\n- An August update reached beyond the bank to other sites, recording passwords and form entries, copying site storage and stealing cookies, including HttpOnly ones.\n- By late September, operators could push a full-screen prompt into the active tab to capture one-time codes.\nSocket saw the code for these features but did not observe live fraud or confirm any unauthorized transfers. The listings reported about 53 daily users on average, a figure based on update checks rather than a victim count. Mozilla blocked one related extension in August, but as of Socket's December 14 report all 19 listings were still available.\n## Why it matters\nExtensions from an official store carry implied trust, and an in-page fake form defeats the usual advice to check the URL. Corporate banking accounts can move large sums, which makes them attractive targets.\n## What to do\nRemove any unfamiliar banking-related add-ons via about:addons. Anyone who installed one should change corporate banking credentials from a clean device, call the bank on a known number, end active sessions and review recent transactions. Organizations should allow only approved extensions on machines used for banking.",
+  "who": "Banco do Brasil corporate banking customers and any Firefox user who installed a bank 'support' or diagnostic add-on.",
+  "todo": "Remove suspicious add-ons, reset banking and other passwords from a clean device, contact the bank, and restrict extensions on finance workstations.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "Cyber Security News",
+    "url": "https://cybersecuritynews.com/firefox-add-ons/"
+   },
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html"
+   }
+  ]
+ },
+ {
+  "slug": "trezor-skladon-shipping-partner-breach-114000-customers",
+  "date": "2026-12-14",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "Trezor says a breach at shipping partner Skladon exposed details of 114,000 customers",
+  "dek": "Names, addresses, phone numbers and order details leaked, including old 2021 orders that should have been deleted. Wallet seeds and PINs were not exposed.",
+  "body": "Hardware wallet maker Trezor says further leaks at its shipping partner Skladon have exposed personal information belonging to 114,133 customers, far more than its first notice suggested.\n## What was exposed\nThe data includes names, phone numbers, delivery addresses, email addresses and order details. Trezor says its own systems were not breached and that no recovery seeds, PINs or passphrases were exposed.\n## How the numbers grew\nSkladon first reported unauthorized access in mid-November, and Trezor disclosed it on November 16, saying the attacker had exported roughly 27,000 orders placed between August 9 and November 7. Skladon then confirmed further leaks on December 9 and December 13. Trezor's December 14 update describes two datasets:\n- 10,169 customers who ordered between November 8 and December 4, 2026.\n- 103,964 older orders, mostly from 2021, which Skladon had kept in identifiable form despite a policy requiring deletion or anonymization.\nSeparately, 7,161 customers who used Trezor's anonymous pickup option were notified; their exposed data did not include home addresses or phone numbers. Trezor has not explained how orders placed after November 7 were exposed.\n## Response\nTrezor began emailing affected customers on December 14 and has cut the time Skladon keeps order data from 90 days to 24 hours after delivery. Skladon has added security measures, and its investigation is continuing. In September Trezor disclosed a separate exposure involving about 67,000 US customers through another logistics provider.\n## Why it matters\nA list of people who bought crypto wallets, with home addresses, is valuable to scammers and creates physical safety risks. Some customers have already reported scam calls.\n## What to do\nTrezor will never phone you unprompted or ask for your recovery phrase. Ignore links, QR codes and phone numbers in unexpected messages, contact Trezor Support directly, and never type recovery words into a website.",
+  "who": "Trezor customers, especially those who ordered in 2021 or between August and December 2026.",
+  "todo": "Treat any contact claiming to be Trezor as suspect, never share or enter your recovery phrase, and consider the physical safety implications of a leaked address.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "Cyber Security News",
+    "url": "https://cybersecuritynews.com/trezor-shipping-data-breach/"
+   }
+  ]
+ },
+ {
+  "slug": "redsys-spain-payment-gateway-breach-card-data-black-friday",
+  "date": "2026-12-14",
+  "cat": "Breaches",
+  "sev": "critical",
+  "title": "Spain's Redsys says hackers took card numbers and security codes from its online payment gateway over Black Friday",
+  "dek": "Redsys puts the toll at about 500,000 cards; banking sources say up to 3 million. The theft hit online purchases from November 27 to 30.",
+  "body": "Redsys, the company that processes most card payments in Spain on behalf of the country's banks, has confirmed that attackers stole card data from part of its online payment gateway.\n## What was taken\nThe stolen data covers cards used for online purchases between November 27 and 30, the Black Friday to Cyber Monday period. It includes full card numbers, expiry dates and card security codes, and reportedly cardholder names. Redsys identified the incident on November 30 and disclosed it publicly on the night of December 14.\n## How many cards\nRedsys says about 500,000 cards, or 0.34% of those it handles, are affected. Spanish media citing banking sources report a much higher figure of two to three million. Redsys says it has not detected any fraud linked to the breach; unconfirmed reports in the Spanish press claim large fraudulent payment attempts were intercepted.\nVisa and Mastercard alerted banks on December 9. Andorra's banking association said about 3% of Andorran-issued cards were affected through an external payment provider and that its banks' own systems were not attacked.\n## Investigation\nSpain's data protection agency and the Bank of Spain have been informed, and the National Cryptologic Center, part of the CNI intelligence service, is investigating. Redsys and affected banks held an emergency meeting on December 14. How the attackers got in, and how many cards will be replaced, are not yet known.\n## Why it matters\nWith security codes included, the stolen data is enough for many online purchases. The two-week gap between detection and public disclosure has also drawn criticism.\n## What to do\n- Check card statements for unfamiliar transactions and report them to your bank.\n- Block the card temporarily if you see suspicious activity, or ask your bank about a replacement.\n- Expect scams that mention the breach: Redsys warns that fraudsters will impersonate banks by SMS, email and WhatsApp. Never give codes or card details through a link.",
+  "who": "Holders of cards issued in Spain and Andorra used for online purchases between November 27 and 30, 2026.",
+  "todo": "Review statements, report unknown charges, block or replace the card if in doubt, and ignore messages asking for codes or card details.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "Demócrata",
+    "url": "https://www.democrata.es/en/economy/cyberattack-on-spanish-banking-a-leak-at-redsys-compromises-data-from-up-to-three-million-bank-cards/"
+   },
+   {
+    "name": "Xataka",
+    "url": "https://www.xataka.com/seguridad/redsys-confirma-ciberataque-unas-500-000-tarjetas-bancarias-potencialmente-afectadas-espana"
+   }
+  ]
+ },
+ {
+  "slug": "ios-27-3-icloud-private-relay-webtransport-ip-leak-regression",
+  "date": "2026-12-15",
+  "cat": "Vulnerabilities",
+  "sev": "info",
+  "title": "iOS 27.3 brings back a Safari bug that leaks real IP addresses past iCloud Private Relay",
+  "dek": "Researchers at Mysk say WebTransport connections again skip the relay, a regression of a leak Apple fixed in iOS 26.6.1. A VPN is the stopgap.",
+  "body": "Apple's iOS 27.3 update, released December 14 with fixes for more than 100 security issues, appears to have reintroduced a privacy flaw that lets websites see an iPhone's real IP address even when iCloud Private Relay is turned on.\n## What the researchers found\nPrivacy researchers at Mysk, acting on a tip from a follower, found that Safari sends WebTransport connections directly rather than through Private Relay, while ordinary HTTPS traffic still goes through the relay. In their test, the HTTPS and WebAuthn checks showed a relay address while the WebTransport check showed the phone's real public address.\nMysk says the same leak was fixed in iOS 26.6.1 and stayed fixed through iOS 27.2.1, so this is a regression. The researchers suspect earlier fixes did not carry over into updated code but have not confirmed the cause. Apple has not commented publicly.\n## What it does and does not expose\nA website that uses WebTransport could learn the address a user expected Private Relay to hide. That can reveal the user's internet provider and rough location and help link visits together. It does not let a site read files, steal passwords or obtain GPS coordinates.\n## Why it matters\nPrivate Relay is marketed as a way to keep sites from learning who and where you are. People who rely on it for privacy, such as journalists or people avoiding tracking, may be exposed without any visible sign.\n## What to do\n- If hiding your IP address matters, use a trusted VPN until Apple ships a fix.\n- Watch Apple's security releases page for an update that addresses the issue.\n- Organizations that depend on Private Relay for staff privacy should not treat it as a guarantee for now.",
+  "who": "iPhone users on iOS 27.3 who rely on iCloud Private Relay to hide their IP address.",
+  "todo": "Use a trusted VPN when IP privacy matters and install Apple's next update once it addresses the regression.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "Cyber Security News",
+    "url": "https://cybersecuritynews.com/ios-27-3-private-relay-flaw/"
+   },
+   {
+    "name": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html"
+   }
+  ]
+ },
+ {
+  "slug": "uk-blames-russia-fsb-centre-16-energy-sector-cyberattack-sanctions",
+  "date": "2026-12-14",
+  "cat": "Policy & takedowns",
+  "sev": "high",
+  "title": "UK blames Russia's FSB Centre 16 for a cyberattack on its energy sector and sanctions the unit",
+  "dek": "The government says the June attack had limited impact but was Russia's first known state-backed cyberattack of its kind on UK energy. The Kremlin denies it.",
+  "body": "The British government has formally accused FSB Centre 16, a unit of Russia's Federal Security Service, of carrying out a cyberattack on a target in the UK energy sector, and has imposed new sanctions on the unit.\n## What the UK said\nOfficials say Centre 16 almost certainly carried out the offensive attack in June 2026. The government described it as the first known state-backed cyberattack of its kind by Russia against UK energy. The impact was limited: it did not reduce power supply, did not threaten the country's energy security and did not target a nuclear facility. The target has not been named.\nPrime Minister Andy Burnham announced the attribution on December 14 while travelling to the G20 summit, and Downing Street announced the sanctions on Centre 16 alongside broader measures against Moscow.\n## A familiar unit\nCentre 16 is also believed to be behind the December 2025 cyberattack on Poland's energy grid, which the UK and EU formally attributed in July. That same month, Britain's National Cyber Security Centre joined agencies from 12 countries, including the FBI and NSA, in warning that the FSB was going after poorly secured network devices in the energy sector.\n## Response\nEnergy regulator Ofgem, the energy department and the NCSC have briefed energy company chief executives on protective steps, and are working with industry through the sector's cyber security strategy. The Kremlin rejected the accusations as groundless.\n## Why it matters\nPublic attribution and sanctions signal that the UK now sees Russian activity against its infrastructure as moving from reconnaissance to actual attacks. Energy operators across Europe have been warned that the same unit targets the routers and other edge devices that often get the least attention.\n## What to do\nEnergy and utility operators should review the July joint advisory, patch or replace end-of-life network devices, remove default credentials and keep management interfaces off the internet.",
+  "who": "UK and European energy and utility operators, particularly those with exposed or ageing network equipment.",
+  "todo": "Review the July 2026 joint FSB advisory, patch or retire vulnerable edge devices, change default credentials and restrict management access.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Record",
+    "url": "https://therecord.media/uk-blames-fsb-for-energy-cyberattack"
+   },
+   {
+    "name": "Security Affairs",
+    "url": "https://securityaffairs.com/205512/security/uk-accuses-russian-fsb-unit-of-targeting-energy-infrastructure.html"
+   }
+  ]
+ },
+ {
+  "slug": "metlife-cyberattack-us-group-benefits-portals-data-exposed-sec",
+  "date": "2026-12-15",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "MetLife tells the SEC a cyberattack exposed data in its US group benefits portals",
+  "dek": "The insurer briefly took systems offline last month and says it expects no material financial impact. It has not said what data or how many people were affected.",
+  "body": "Insurance giant MetLife has disclosed in a filing with the US Securities and Exchange Commission that attackers breached one of its employee benefits portals last month and exposed some data.\n## What MetLife said\nThe company says certain data within its US Group Benefits portals was exposed. After discovering the intrusion it took some systems offline for several hours; they are now running normally. MetLife has notified law enforcement, brought in forensic experts to work out what was taken and says it will notify everyone affected.\nThe filing says the incident had no operational impact and that MetLife does not expect it to materially affect its financial condition. It does not say what kind of data was exposed, how many people are affected or who was behind the attack, and the company did not answer questions about it.\n## Context\nMetLife's filing refers to an unprecedented cyber threat environment. Hundreds of companies have reported attacks in the past month amid a wave of intrusions linked to AI attack tools and newly disclosed vulnerabilities such as NemesIIS. Another benefits provider, Principal Financial Group, recently suffered nearly two weeks of outages that kept customers out of their employee benefits programs.\n## Why it matters\nGroup benefits portals are used by employers to manage insurance for their staff, so they can hold names, dates of birth, Social Security numbers, salary details and dependents' information. Until MetLife says what was exposed, employees covered through MetLife plans should be alert to phishing that references their benefits.\n## What to do\n- Employees: be wary of emails, texts or calls about your MetLife benefits and log in only through the official site.\n- HR and benefits teams: watch for MetLife's notification, review who has portal access and confirm multi-factor authentication is in place.",
+  "who": "Employers that use MetLife US Group Benefits and the employees and dependents covered by those plans.",
+  "todo": "Watch for MetLife notices, treat benefits-themed messages with caution, and make sure employer portal accounts use MFA.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "The Record",
+    "url": "https://therecord.media/metlife-confirms-cyberattack-that-exposed-data-on-employee-benefits-portals"
+   }
+  ]
+ },
+ {
+  "slug": "woolworths-cyberattack-cost-a180-million-week-systems-still-down",
+  "date": "2026-12-14",
+  "cat": "Breaches",
+  "sev": "high",
+  "title": "Woolworths puts the cost of a week of cyberattacks at A$180 million and still has no restoration date",
+  "dek": "Follow-up: Lost supermarket sales account for most of the hit. Leaked documents suggest more than 20 internal systems are down, and suppliers are feeling the strain.",
+  "body": "Australian supermarket giant Woolworths has told the stock exchange that the cyberattacks that crippled its online operations have cost it about A$180 million (around US$117 million) in less than a week.\n## The cost\nAbout A$140 million of the loss comes from lower sales at its main Australian supermarkets between December 8 and 13. The company says the final bill depends on how long the disruption lasts and how much of the business it affects, and it could not say when its online store and internal systems will be back. It has cyber insurance and is working with its insurers.\n## How it unfolded\nOn December 4 Woolworths reported that hackers had accessed data on about 14 million customers, including Everyday Rewards members, which was later advertised for sale. On December 8 it found new unauthorized activity and shut down online services, halting online orders, including through Big W, and disrupting deliveries and distribution in Australia and New Zealand.\nLeaked internal documents reportedly show more than 20 internal systems are down, affecting inventory, product labelling, CCTV monitoring and temperature logs. Stores are using manual workarounds, with some writing specials by hand.\n## Wider impact\nSuppliers report serious problems. One South Australian beverage maker said it could lose up to A$50,000 a week, with pallets of juice and milk waiting to be collected. Woolworths shares fell 4.7% on December 14 after dropping more than 6% the week before, wiping billions of dollars off its value. No group has been publicly named as responsible.\n## Why it matters\nThe figures put a hard number on what a sustained cyberattack can do to a retailer that depends on digital ordering and logistics. The disruption comes amid a wave of attacks on Australian businesses, including Australia Post and Monash IVF.\n## What to do\nWoolworths customers should watch for scams that use the leaked rewards data and change any reused passwords. Retailers should test how long they can run stores and distribution on manual processes.",
+  "who": "Woolworths and Big W customers, Everyday Rewards members, and Woolworths suppliers.",
+  "todo": "Customers: expect phishing using leaked rewards data and change reused passwords. Retailers: rehearse manual fallback for stores, labelling and distribution.",
+  "cves": [],
+  "sources": [
+   {
+    "name": "Security Affairs",
+    "url": "https://securityaffairs.com/205481/hacking/woolworths-puts-a-a180-million-price-on-a-week-of-cyber-attacks.html"
+   }
+  ]
  }
 ]
