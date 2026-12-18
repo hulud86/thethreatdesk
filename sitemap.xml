@@ -1,8 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://thethreatdesk.com/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://thethreatdesk.com/archive.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://thethreatdesk.com/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://thethreatdesk.com/archive.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://thethreatdesk.com/servicenow-ai-platform-cve-2026-138442-sandbox-escape-exploited.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://thethreatdesk.com/sonicwall-sma-1000-cve-2026-152654-management-api-auth-bypass-suspected-exploitation.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://thethreatdesk.com/vmware-vmsa-2026-0012-four-critical-flaws-vm-escape-esx-workstation-fusion.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://thethreatdesk.com/acronis-backup-cpanel-plugin-cve-2026-152070-cve-2026-152079-exploited.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://thethreatdesk.com/1password-breach-fake-job-interview-coding-test-release-tag-bypass.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://thethreatdesk.com/uk-christmas-breach-wave-22-brands-yotpo-runa-boots-sainsburys.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://thethreatdesk.com/artem-revenskii-sector16-sentenced-100-months-energy-scada-attacks.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://thethreatdesk.com/google-gemini-titanium-cyber-defense-model-fairwind-beacon-vetted-access.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://thethreatdesk.com/nodejs-26-json-parse-cve-2026-143945-use-after-free-remote-code-execution.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://thethreatdesk.com/redis-breach-github-actions-ci-secrets-redis-cloud-customer-backups.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://thethreatdesk.com/abbott-cancer-diagnostics-exact-sciences-breach-14-5-million-shinyhunters.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://thethreatdesk.com/candiru-wechat-zero-click-exploit-citizen-lab-xweb-sqlcipher.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://thethreatdesk.com/webrtc-card-skimmers-lowes-cdn-jsdelivr-userway-widget.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://thethreatdesk.com/emperador-ransomware-brunello-cucinelli-loro-piana-gucci-prada-claims.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://thethreatdesk.com/cisco-asa-ftd-cve-2026-131524-cvss-10-vpn-flaw-exploited-cisa-kev.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://thethreatdesk.com/us-justice-department-breach-nemesiis-crisis-communications-system-govcloud.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://thethreatdesk.com/oracle24shell-cve-2026-127507-oracle-database-xml-db-unauthenticated-rce.html</loc><lastmod>2026-12-16</lastmod></url>
@@ -12,6 +25,8 @@
   <url><loc>https://thethreatdesk.com/resy-reservation-platform-offline-suspicious-activity-american-express.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://thethreatdesk.com/rusty-boots-randreaper-uefi-wiper-israeli-company-eset.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://thethreatdesk.com/pendlock-rust-backdoor-approval-gate-per-host-locking-auditteam-bitdefender.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://thethreatdesk.com/iis2bleed-cve-2026-145705-exploited-microsoft-cisa-kev-december-19-deadline.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://thethreatdesk.com/us-insurers-cyberattack-wave-athene-allstate-metlife-sec-filings.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://thethreatdesk.com/deutz-serdia-engine-diagnostic-software-supply-chain-attack-credential-theft.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://thethreatdesk.com/trend-micro-partner-portal-breach-nemesiis-iis-server.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://thethreatdesk.com/cisa-kev-vmware-vcenter-cve-2026-123903-onlyoffice-cve-2026-142119.html</loc><lastmod>2026-12-15</lastmod></url>

@@ -7922,5 +7922,301 @@
         "url": "https://www.helpnetsecurity.com/2026/12/17/google-gemini-titanium-cyber-defense-model/"
       }
     ]
+  },
+  {
+    "slug": "servicenow-ai-platform-cve-2026-138442-sandbox-escape-exploited",
+    "date": "2026-12-18",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "ServiceNow patches an exploited sandbox escape that lets attackers run code without logging in",
+    "dek": "CVE-2026-138442 (CVSS 9.3) let unauthenticated users break out of the AI Platform's script sandbox. ServiceNow says it saw limited exploitation before the fix.",
+    "body": "ServiceNow has fixed three vulnerabilities in its AI Platform, and one of them was used in attacks before a patch existed. The most serious, CVE-2026-138442, is rated 9.3 out of 10. It lets someone with no account escape the restrictions of the platform's script sandbox and run arbitrary code.\nThe CVE record states that ServiceNow detected limited exploitation of the flaw before remediation. The company has not said when the attacks began, how many customers were targeted, or whether any intrusions succeeded.\n## The other two flaws\n- CVE-2026-129922 (CVSS 8.7): a cross-site scripting bug that, in some conditions, lets an unauthenticated attacker run script in another user's browser when they open an affected page.\n- CVE-2026-133518 (CVSS 6.9): an access control weakness that can let an unauthenticated user create, change or delete instance data they should not reach.\n## Who needs to act\nServiceNow says hosted instances already have the fix. Self-hosted customers and partners have received updates and need to install them. Fixed builds are listed for the Zurich, Australia and Brazil release families, including Zurich Patch 12a W48 and Patch 13 W46, Australia Patch 9 and Patch 5b W48, and Brazil Patch 2m, along with several other patch levels.\nServiceNow instances often hold IT tickets, HR records, asset inventories and integration credentials for other enterprise systems, which makes a pre-authentication code execution bug especially valuable to intruders.\n## What to do\n- Confirm your instance runs one of the fixed patch levels, and upgrade self-hosted instances now.\n- Review instance logs for unexpected script execution or data changes by unauthenticated sessions.\n- Rotate credentials stored in the instance for connected systems if you find anything suspicious.",
+    "who": "Organizations running self-hosted ServiceNow AI Platform instances, and partners who manage them. Hosted instances have been patched by ServiceNow.",
+    "todo": "Move self-hosted instances to a fixed Zurich, Australia or Brazil patch level, then review logs for unauthenticated script execution.",
+    "cves": [
+      "CVE-2026-138442",
+      "CVE-2026-129922",
+      "CVE-2026-133518"
+    ],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html"
+      }
+    ]
+  },
+  {
+    "slug": "sonicwall-sma-1000-cve-2026-152654-management-api-auth-bypass-suspected-exploitation",
+    "date": "2026-12-18",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "SonicWall warns of suspected attacks on a critical SMA 1000 management API flaw",
+    "dek": "CVE-2026-152654 (CVSS 9.8) lets unauthenticated attackers read and change appliance settings, and possibly take over the OS. Firmware 12.4.3-04052 fixes it.",
+    "body": "SonicWall is urging customers of its SMA 1000 remote access appliances to patch an authentication bypass in the management console's REST API. The company says it is aware of suspected exploitation attempts, although it has not confirmed that any customer system was compromised.\nThe flaw, CVE-2026-152654, carries a CVSS score of 9.8. An attacker who can reach the management interface can read the appliance configuration and change security settings without logging in. If SSH is also reachable, SonicWall says the attacker may be able to take control of the underlying operating system.\n## Affected and fixed versions\n- Affected: SMA 1000 models 6210, 7210 and 8200v running 12.4.3-03670 (platform-hotfix) and earlier 12.4.x builds.\n- Fixed: 12.4.3-04052 (platform-hotfix) and later.\n- Not affected: the 12.5 branch, and the separate SMA 100 series.\nThe bug was reported by Vlad Stolyarov of Anthropic.\nSecure remote access gateways have been a favorite target for ransomware crews and state-backed groups for years, because they sit on the network edge and hold credentials for the users behind them.\n## What to do\n- Upgrade to 12.4.3-04052 or later as soon as possible.\n- Until then, allow management access only from trusted admin networks, and limit SSH to specific administrator addresses.\n- Look for management API calls from outside admin networks that succeeded without a login, unexpected configuration exports, changes to SSH settings or allowed hosts, unknown authorized_keys entries and unfamiliar root SSH logins.\n- Check for new accounts, scheduled tasks or startup scripts you did not create.",
+    "who": "Organizations using SonicWall SMA 1000 appliances (6210, 7210, 8200v) on 12.4.x firmware.",
+    "todo": "Upgrade to 12.4.3-04052 or later, restrict management and SSH access to admin networks, and hunt for unauthorized config exports or SSH keys.",
+    "cves": [
+      "CVE-2026-152654"
+    ],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html"
+      }
+    ]
+  },
+  {
+    "slug": "vmware-vmsa-2026-0012-four-critical-flaws-vm-escape-esx-workstation-fusion",
+    "date": "2026-12-18",
+    "cat": "Vulnerabilities",
+    "sev": "high",
+    "title": "Broadcom fixes 13 VMware flaws, including four critical bugs that can lead to VM escape",
+    "dek": "VMSA-2026-0012 covers ESX, vCenter, Workstation, Fusion and Remote Console. The worst bugs let an admin inside a guest run code on the host. No exploitation is reported.",
+    "body": "Broadcom has released VMSA-2026-0012, fixing 13 vulnerabilities across VMware ESX, vCenter, Workstation, Fusion and Remote Console. Four are rated critical at CVSS 9.3, and several of them would let an attacker who already controls a virtual machine break out onto the host.\n## The critical flaws\n- CVE-2026-149556: a heap out-of-bounds access in the SVGA virtual graphics adapter in ESX, Workstation and Fusion. It needs local admin rights in a guest with 3D acceleration turned on, and Broadcom describes it as a VM escape.\n- CVE-2026-149557: a heap overflow in 9PFS shared folders in Workstation and Fusion. 9PFS is off by default.\n- CVE-2026-149558: an out-of-bounds write in the VMXNET3 network adapter in Workstation and Fusion.\n- CVE-2026-149568: an out-of-bounds write in Workstation, Fusion and Remote Console, triggered when a user opens a crafted link.\n## Other notable fixes\n- CVE-2026-149565 (CVSS 8.8): command injection in vCenter's SMB file-based backup workflow, for someone with write access to the backup repository.\n- CVE-2026-149559 (CVSS 8.1): shared folder reparse point abuse in Workstation for Windows that lets a guest user touch files outside the shared folder.\nBroadcom has not said that any of the flaws are being exploited. VMware hypervisors and vCenter have been heavily targeted this year, though, including by ransomware crews.\n## Fixed versions\nFixes include ESXi 8.0 U3m, VCF 5.2.5, ESXi 9.0.2.0200 and 9.1.2.0, vCenter 8.0 U3n and 9.1.2.0100, and Remote Console 13.1.2. A vCenter fix for the 9.0.x line is still pending.\n## What to do\n- Patch ESX hosts and vCenter first, then desktop Workstation and Fusion installs.\n- Disable 3D graphics on VMs that do not need it. This needs a guest reboot.\n- Restrict write access to the vCenter backup repository to the backup account and its administrators.",
+    "who": "Administrators of VMware ESX, vCenter and VCF, and users of Workstation, Fusion and Remote Console.",
+    "todo": "Apply the VMSA-2026-0012 updates, turn off 3D acceleration where unused, and lock down write access to vCenter backup repositories.",
+    "cves": [
+      "CVE-2026-149556",
+      "CVE-2026-149557",
+      "CVE-2026-149558",
+      "CVE-2026-149568",
+      "CVE-2026-149565",
+      "CVE-2026-149559"
+    ],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html"
+      }
+    ]
+  },
+  {
+    "slug": "nodejs-26-json-parse-cve-2026-143945-use-after-free-remote-code-execution",
+    "date": "2026-12-17",
+    "cat": "Vulnerabilities",
+    "sev": "high",
+    "title": "Malformed JSON can crash or hijack Node.js 26 servers through a V8 memory bug",
+    "dek": "CVE-2026-143945 (CVSS 9.8) is a use-after-free in JSON.parse(). Node.js 26.15.1 fixes it; versions 22 and 24 are not affected. No attacks are known.",
+    "body": "The Node.js project has disclosed a critical memory corruption flaw in Node.js 26 that can be triggered by nothing more than a bad JSON document. Tracked as CVE-2026-143945 and rated 9.8, the bug sits in the V8 JavaScript engine that Node.js bundles.\n## How it works\nWhen JSON.parse() is fed deeply nested, malformed JSON, it throws the expected SyntaxError. On that error path, however, V8 frees memory without fully cleaning up its internal state, and that memory can later be reused while still in use. Catching the exception does not undo the damage, and common framework body parsers do not filter out the trigger.\nAny unauthenticated attacker who can send JSON to an application can at least crash the process. The reporter showed remote code execution, and the Node.js security team reproduced it, but only under narrow conditions: an endpoint that echoes data back, the exact 26.15.0 binary, and no reverse proxy in front. In the team's own testing, nginx in front of the app blocked the exploit.\n## Versions\n- Affected: all Node.js 26 releases before 26.15.1, and 27 alpha builds up to 27.0.0-alpha.0.3.0.\n- Fixed: 26.15.1 and 27.0.0-alpha.0.4.0.\n- Node.js 22 and 24 are not affected.\nThere is no evidence of exploitation. The bug was found by Tyler Nighswander working with Claude and Anthropic Research. The upstream V8 fix dates to October, so the gap between that fix and a Node.js release is worth noting for teams that track V8 changes.\n## What to do\n- Run node --version on every host and container image that runs Node.js services.\n- Upgrade any 26.x below 26.15.1, then restart every Node.js process, including containers built on older base images.\n- Do not rely on nesting-depth checks before JSON.parse(). They guard only the known trigger and are not an approved fix.",
+    "who": "Developers and operators running Node.js 26.x or 27 alpha builds, especially services that accept JSON from the internet.",
+    "todo": "Upgrade to Node.js 26.15.1 or later, rebuild and restart containers, and keep a reverse proxy in front of exposed apps.",
+    "cves": [
+      "CVE-2026-143945"
+    ],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html"
+      }
+    ]
+  },
+  {
+    "slug": "iis2bleed-cve-2026-145705-exploited-microsoft-cisa-kev-december-19-deadline",
+    "date": "2026-12-16",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "Microsoft confirms attacks on the IIS2Bleed HTTP.sys memory leak; CISA sets a December 19 deadline",
+    "dek": "CVE-2026-145705 leaks heap memory from IIS servers, which can expose ASP.NET machine keys and lead to code execution. Patch now, and rotate secrets if exposed.",
+    "body": "Microsoft has updated its advisory for CVE-2026-145705, the HTTP.sys bug known as IIS2Bleed, to say it has reliable evidence the flaw is being exploited. CISA followed by adding it to the Known Exploited Vulnerabilities catalog, giving federal civilian agencies until December 19 to patch.\nThe flaw was fixed in the December 2026 Patch Tuesday release. It is an out-of-bounds read in the Windows kernel HTTP driver used by IIS, rated 7.5, and it can be triggered remotely without logging in.\n## Why a 7.5 matters\nThe bug comes from a stale range count. When HTTP.sys drops an unsatisfiable byte range, it still builds the response with the original count, so the reply can include memory beyond the file buffer. Researchers from HWG Sababa and Equixly, who published details on December 8, showed it can leak ASP.NET machine keys, connection strings, cached files and other users' page content. A stolen machine key can be used to forge ViewState data and run code on the server. The bug can also crash the kernel.\n## How exploitation unfolded\n- December 8: technical details and a demonstration exploit were published.\n- December 11: ConnectWise reported scanning for vulnerable servers, and Health-ISAC relayed a member report of exploitation.\n- December 16: Microsoft marked the flaw as exploited, and CISA listed it shortly after.\nIIS servers have been under heavy attack this month through the related NemesIIS .NET flaw, CVE-2026-142748, so attackers already have tooling aimed at the same systems.\n## What to do\n- Install the December updates on every IIS server now.\n- If you cannot patch, consider temporarily disabling HTTP/2 and HTTP/3 in HTTP.sys, accepting that some services may break.\n- If a server was exposed before patching, rotate machine keys, connection strings and other secrets in its configuration.\n- Hunt for signs of compromise and restrict IIS access to trusted networks where possible.",
+    "who": "Organizations running Windows servers with IIS or other HTTP.sys-based services, especially those serving HTTP/2 or HTTP/3.",
+    "todo": "Apply the December 2026 Windows updates, rotate ASP.NET machine keys and other secrets on exposed servers, and hunt for intrusions.",
+    "cves": [
+      "CVE-2026-145705"
+    ],
+    "sources": [
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/"
+      }
+    ]
+  },
+  {
+    "slug": "acronis-backup-cpanel-plugin-cve-2026-152070-cve-2026-152079-exploited",
+    "date": "2026-12-18",
+    "cat": "Vulnerabilities",
+    "sev": "high",
+    "title": "Two more Acronis Backup plugin flaws for cPanel are exploited to gain higher privileges",
+    "dek": "CVE-2026-152070 and CVE-2026-152079 are the third and fourth exploited bugs in the plugin since September. Build 1.9.3.1039 fixes them; 1.9.4 has no fix yet.",
+    "body": "Acronis says attackers have used two newly disclosed vulnerabilities in its Backup plugin for cPanel and WHM in limited, targeted attacks. Both carry a CVSS score of 8.8 and let someone who already has a low-privileged account on a Linux hosting server raise their access.\n## The flaws\n- CVE-2026-152070: improper authorization in the plugin's system log collection feature.\n- CVE-2026-152079: operating system command injection.\nThe Canadian Centre for Cyber Security issued an alert, AV26-1281, when the CVE records were published. Acronis has not said how many servers were hit, when the attacks started or who was behind them. As of December 18, CISA had not listed either bug as exploited.\nThis is the fourth exploited flaw in the same plugin since September. CVE-2026-87886, a permissions bug, joined CISA's KEV catalog on September 16, and CVE-2026-87887, an information exposure bug, followed on December 3. Nothing published links the four to a single attacker. On shared hosting servers, a local privilege escalation bug is especially dangerous, because many customers hold low-privileged accounts on the same machine.\n## Fixes\n- All plugin builds before 1.9.3.1039 are affected.\n- Version 1.9.3: update to build 1.9.3.1039 (HF5), which needs the Acronis Cyber Cloud service and protection agent at C26.11.\n- Version 1.9.4: no fixed build yet. Acronis advises downgrading to 1.9.3.\nThe same build fixes four other cPanel plugin flaws with no reported exploitation. The separate Acronis Backup extension for Plesk has four high-severity flaws, fixed in build 1.8.13.666, also with no reported attacks.\n## What to do\n- Install build 1.9.3.1039, or downgrade from 1.9.4.\n- Check protection plans for unexpected changes, and look for unknown pre- or post-commands in Backup Options.\n- If you suspect compromise, delete the local API client and register a new one with a fresh client ID and secret.",
+    "who": "Hosting providers and server admins using the Acronis Backup plugin for cPanel and WHM, plus Plesk users of the Acronis extension.",
+    "todo": "Update to plugin build 1.9.3.1039 (or downgrade from 1.9.4), review backup plans for rogue commands, and reissue API client credentials if compromised.",
+    "cves": [
+      "CVE-2026-152070",
+      "CVE-2026-152079"
+    ],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html"
+      }
+    ]
+  },
+  {
+    "slug": "redis-breach-github-actions-ci-secrets-redis-cloud-customer-backups",
+    "date": "2026-12-17",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Redis confirms attackers hijacked its GitHub workflows and took Redis Cloud backup data",
+    "dek": "A stolen engineer token was used to push secret-dumping workflows to nine public repos. Backup data tied to 26 customer databases was taken. Redis replaced its signing keys.",
+    "body": "Redis has confirmed a security incident in which an attacker moved from a test system into the company's GitHub organization and then into some Redis Cloud data.\n## What happened\n- December 13: the attacker reached a Redis service used to manage test results and read credentials stored there.\n- December 14: using a GitHub token from a Redis engineer's account, the attacker pushed workflows built to dump CI/CD secrets from internal and public repositories. Some of them wrote credentials to files or printed them in job logs.\n- December 15: Redis disabled GitHub Actions across 208 repositories.\n- December 17: the company disclosed the attack.\nNine public repositories were targeted, including Redis Search, RedisJSON and Redis Time Series. StepSecurity counted 27 commits, and Aikido noted each branch was deleted right after it was pushed. A second engineer's account was used to reach the Redis Cloud Terraform provider repository, but no malicious workflow was pushed there. The attacker read, but did not change, files for a Redis Software distribution.\n## Customer impact\nRedis says the attacker took 8.4 MB of backup data tied to 26 customer databases on an entry-level Redis Cloud tier. The customers have not been named. Redis says no official client library was affected, and it is checking Terraform provider version 2.21.0, published December 14, against source and build records. So far it has found no sign of tampering. The attacker has not been identified.\n## Response\nRedis rotated credentials, replaced and revoked three GitHub App release keys, and started reviewing cloud keys, AI service credentials and a crates.io publishing token. It also replaced the open source Redis package signing key, split APT and RPM signing, and moved signing into AWS KMS.\n## What to do\n- If you install Redis from its APT or RPM repositories, remove the old signing key and configure the new one before your next update.\n- Redis Cloud customers should watch for a notice from Redis and consider rotating database credentials.\n- If you use the Terraform provider, pin to a version you have verified.",
+    "who": "Redis Cloud customers, users of Redis APT and RPM packages, and anyone using Redis's Terraform provider or modules such as RedisJSON.",
+    "todo": "Swap in Redis's new package signing key, watch for a customer notice, and rotate Redis Cloud credentials if in doubt.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/redis-development-systems-hacked-customer-data-exposed/"
+      }
+    ]
+  },
+  {
+    "slug": "abbott-cancer-diagnostics-exact-sciences-breach-14-5-million-shinyhunters",
+    "date": "2026-12-17",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Abbott's Cancer Diagnostics breach reportedly hits 14.5 million people",
+    "dek": "Breach trackers put the toll from the summer attack on the former Exact Sciences at 14.5 million. Exposed data includes SSNs and medical records. ShinyHunters claimed it.",
+    "body": "A cyberattack on Abbott's Cancer Diagnostics business, the former Exact Sciences, appears to have affected about 14.5 million people. That figure comes from breach trackers that draw on regulatory filings, including BreachTally, AcidPeak and Breach Census, which list 14,458,982 individuals. SecurityWeek could not independently verify it.\n## Timeline\n- Around June 19: attackers first got into the systems.\n- July 8: Abbott detected the intrusion, and it disclosed the incident on July 16.\n- Early August: Abbott said the attackers had used voice phishing.\n- December 11: Abbott said it had finished reviewing the data and began notifying people.\nThe ShinyHunters extortion group claimed the attack on July 15 and later leaked data it said it had stolen.\n## What was exposed\nAccording to the notifications, the data includes names, Social Security numbers, dates of birth, financial and contact details, and medical records. Texas's breach listing shows about 1.3 million state residents affected. Have I Been Pwned separately analyzed the leaked files and found nearly 11 million unique email addresses, along with names, dates of birth, genders, health information, addresses and phone numbers.\nAbbott says no file-encrypting malware was used, and that the rest of the company was not touched because the former Exact Sciences infrastructure is kept separate. Lab work and patient services continued normally.\n## Why it matters\nIf the tracker figure holds, this is among the largest healthcare breaches of the year. It also adds to a long run of ShinyHunters intrusions that relied on phone-based social engineering of staff rather than software flaws.\n## What to do\n- Patients of Exact Sciences tests, such as Cologuard, should read any notice from Abbott and take up the credit monitoring offered.\n- Consider a credit freeze if your Social Security number was included.\n- Expect targeted phishing that uses medical details, and verify any call claiming to be from Abbott.",
+    "who": "Patients and customers of Abbott's Cancer Diagnostics business, formerly Exact Sciences.",
+    "todo": "Watch for an Abbott notice, use the offered monitoring, consider a credit freeze, and be wary of calls or emails citing your test history.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/abbott-data-breach-reportedly-impacts-14-5-million-people/"
+      }
+    ]
+  },
+  {
+    "slug": "us-insurers-cyberattack-wave-athene-allstate-metlife-sec-filings",
+    "date": "2026-12-16",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Athene and Allstate join MetLife in disclosing cyberattacks as a wave hits US insurers",
+    "dek": "Athene suspects a large amount of personal data was accessed. Allstate believes its intrusion was AI-driven and faced weeks of outages. No link between the attacks is known.",
+    "body": "Three large US insurers have now told the SEC about cyberattacks within days of each other. Nothing published links the incidents, and no attacker has been named, but together they point to a sustained wave against the insurance and financial services sector.\n## Athene\nThe retirement services firm said an attack detected on December 9 likely gave hackers access to personal information on a substantial number of people. It has not said how many. Some systems were taken offline, but operations largely continued, and Athene found no evidence that company or customer funds were lost. Its chief executive credited the company's own AI tools with spotting the intrusion. Athene has not said the attackers used AI.\n## Allstate\nAllstate detected suspicious activity on November 18 and believes it was AI-driven, though it has not explained how. Its containment steps disrupted its ability to serve customers, support agents and sell new policies, with nationwide outages starting November 23. Allstate is still investigating and has not said whether data was taken. Agents told Insurance Journal they were still having problems this week, and unnamed sources say the company plans to reimburse agencies $10 million for outage losses.\n## MetLife\nAs reported earlier, MetLife said an incident detected on November 18 exposed data in its US group benefits portals. It has not said what data or how many people.\n## Others in the sector\nPrincipal Financial Group restored retirement plan transactions after nearly two weeks offline following activity detected December 2. Liberty Mutual is investigating an incident at a vendor that handles photo uploads for home insurance claims.\n## What to do\n- Policyholders of these firms should watch for breach notices and be wary of calls or emails about claims, payments or account changes.\n- Insurance and financial firms should review help desk verification, vendor access and detection coverage for fast, automated intrusions.",
+    "who": "Customers and agents of Athene, Allstate, MetLife and other US insurers, and security teams across financial services.",
+    "todo": "Watch for breach notices, treat unexpected insurance calls with caution, and review vendor access and help desk identity checks.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/cyberattack-wave-hits-us-insurers-as-metlife-athene-allstate-come-forward/"
+      }
+    ]
+  },
+  {
+    "slug": "1password-breach-fake-job-interview-coding-test-release-tag-bypass",
+    "date": "2026-12-18",
+    "cat": "Breaches",
+    "sev": "info",
+    "title": "1Password says its breach started with a fake job interview and a poisoned coding test",
+    "dek": "An attacker used a developer's SSH session to steal a GitHub token, then tagged unreviewed code as a release. 1Password says encrypted vaults were not taken.",
+    "body": "1Password has published two reports explaining how attackers got into its systems in November, and the story begins with a job offer. A fake recruiter approached a 1Password developer on LinkedIn about a backend role and sent a coding exercise. On November 14 the developer ran it on a personal computer, and it contained malicious code.\n## From laptop to production\nThe attacker used an existing SSH connection from that computer to reach the developer's corporate Linux machine, which was running only part of the required security tools. There the attacker took a GitHub token for internal repositories and, on November 17, copied private repositories.\nMerges required a second reviewer, but release tag rules had gaps, and the deployment pipeline trusted any release tag. On November 19 the attacker tagged an unreviewed commit as a release, which triggered three deployments to one backend service within 21 minutes. The malicious version was live for about 24 minutes before responders rolled it back.\nRevoking the token did not end the intrusion. The attacker had changed workflows on unprotected branches so that CI logged repository secrets, exposing three GitHub App private keys. The last activity was seen on November 26. The attacker has not been identified.\n## What was taken\nRows from user and file-reference tables in the US hosting region were copied. They include names, emails, account IDs, public keys, SRP parameters, the non-secret prefix of Secret Keys and email verification tokens, plus vault and item identifiers but no file names or contents. 1Password says encrypted vaults and the keys that protect them were not taken, and it found no tampering in its apps, extensions or updates. CrowdStrike is validating the findings.\n## What to do\n- 1Password says users need not change anything, but should ignore unexpected invitation or recovery emails.\n- Engineering teams should make sure every path to production checks that the exact commit shipped was reviewed, and treat take-home coding tests from unknown recruiters as untrusted code.",
+    "who": "1Password customers in the US region, and software teams whose deployment pipelines trust release tags.",
+    "todo": "Ignore unsolicited 1Password invitation or recovery emails, and require reviewed commits and locked-down tag creation in your own release pipelines.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html"
+      }
+    ]
+  },
+  {
+    "slug": "candiru-wechat-zero-click-exploit-citizen-lab-xweb-sqlcipher",
+    "date": "2026-12-17",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "Citizen Lab ties a zero-click WeChat exploit chain to spyware vendor Candiru",
+    "dek": "A friend request alone could plant malicious code in WeChat on Android. Tencent fixed the six flaws in October. Users should run WeChat 8.0.80 or later.",
+    "body": "Researchers at the University of Toronto's Citizen Lab say they found a zero-click exploit for WeChat on Android on a server linked to Candiru, the Israeli spyware maker placed on a US trade blacklist in 2021. The lab says it has high confidence in the Candiru connection.\n## How the chain worked\nThe attack began with a friend request whose avatar was a crafted web address. WeChat's servers inserted that address into the request without escaping it, which injected an extra field. On the phone, two SQL injection bugs, one of them in the bundled SQLCipher library, wrote attacker-controlled entries into WeChat's local database to queue downloads. A path traversal bug and a weak integrity check then let those downloads replace XWeb, WeChat's built-in browser component, with a malicious version. The queued code ran when the user opened or returned to WeChat. The target did not have to accept the request, so declining it gave no protection.\nThe proof of concept ran on WeChat 8.0.77 and 8.0.79 with the app's own permissions, not full control of the phone. Later-stage payloads were never recovered.\n## Targets\nServer logs showed the exploit aimed at phone numbers in Israel, Finland, China and Yemen. The logs do not prove any phone was infected, and the researchers think the server may have been used for testing or demos rather than by a customer.\n## Fixes\nCitizen Lab reported six flaws to Tencent on October 1. Server-side fixes went live on October 8, and version 8.0.80, released October 28, contains the app fixes. The SQLCipher flaw, CVE-2026-51936, had been fixed upstream in April. Tencent says impact was limited and users need take no action.\n## What to do\n- Make sure WeChat is version 8.0.80 or later. A version number of 8.0.79 alone does not show whether a phone has the patched build.\n- Organizations should push the update to managed devices.",
+    "who": "WeChat users on Android, particularly people at higher risk of targeted surveillance.",
+    "todo": "Update WeChat to 8.0.80 or later and push the update through mobile device management.",
+    "cves": [
+      "CVE-2026-51936"
+    ],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html"
+      },
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/spyware-maker-candiru-developed-zero-click-exploit-targeting-wechat"
+      }
+    ]
+  },
+  {
+    "slug": "webrtc-card-skimmers-lowes-cdn-jsdelivr-userway-widget",
+    "date": "2026-12-17",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Card skimmers that steal over WebRTC hit Lowe's CDN, news sites and an accessibility widget",
+    "dek": "A file on Lowe's own CDN loaded a skimmer for about nine and a half hours on December 15. Other campaigns abused jsDelivr and the UserWay widget.",
+    "body": "Several researchers are reporting a run of payment card skimming attacks that send stolen card data over WebRTC, a real-time browser channel that many security tools and content security policies do not inspect as closely as ordinary web requests.\n## Lowe's\nReport URI's Scott Helme found that on December 15 a JavaScript file hosted on Lowe's own CDN, named to look like a React library, was altered to load a skimmer on lowes.com. A loader on an outside domain served the skimmer only to visitors coming from Lowe's pages. It captured card numbers, expiry dates, security codes, names, addresses, phone numbers and emails. The file was live for about nine and a half hours, and some CDN edge servers kept serving it for hours afterward. How the file was modified and how many shoppers were affected are not known.\n## jsDelivr and newspaper sites\nReflectiz found skimmer code delivered from the legitimate jsDelivr CDN, disguised as Vue, jQuery and Bootstrap, on eight sites. The loader opens a WebRTC channel and runs whatever code it receives. Guardio says the same operator is behind its earlier PaperCut campaign, which hit about 80 US newspaper sites through a shared subscription checkout, and that it has been active since at least November 10.\n## UserWay widget\nReflectiz also found malicious code appended to the UserWay accessibility widget script, which is used on hundreds of thousands of sites. The payload only acts on a hard-coded list of nine domains and stays dormant until a payment form appears.\n## What to do\n- Shoppers who bought on lowes.com on December 15 should watch card statements and consider asking for a replacement card.\n- Site owners should monitor checkout pages specifically, not just the homepage, and use subresource integrity for third-party scripts.\n- Restrict WebRTC connections where checkout pages do not need them, and alert on changes to scripts served from your own CDN.",
+    "who": "Online shoppers, e-commerce operators and any site that loads third-party JavaScript on payment pages.",
+    "todo": "Watch card statements if you bought from affected sites, and monitor checkout scripts, pin third-party code with integrity hashes, and limit WebRTC on payment pages.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html"
+      }
+    ]
+  },
+  {
+    "slug": "uk-christmas-breach-wave-22-brands-yotpo-runa-boots-sainsburys",
+    "date": "2026-12-18",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "More than 20 UK brands report breaches in 10 days, many through shared suppliers",
+    "dek": "A Yotpo intrusion touched TM Lewin and Liverpool FC, while incidents at Runa, Boots Online Doctor and Sainsbury's add to a festive-season spike. The ICO is assessing reports.",
+    "body": "At least 22 brands operating in Britain have warned customers about cyber incidents over the last 10 days, according to a tally by The Record. Many of the breaches trace back to shared technology suppliers, although there is no evidence that they are part of a single campaign beyond clusters around individual vendors.\n## Supplier clusters\n- Yotpo, a marketing software provider, found an intrusion on December 10 and contained it four days later. Clients including TM Lewin, Liverpool FC, the Wimbledon Shop and Ann Summers were affected. Yotpo's chief executive said attackers contacted some clients, a common extortion tactic. TM Lewin says names, emails and phone numbers may have been accessed.\n- Payment platform Apexx exposed data on about 575,000 passengers of Ryanair, Jet2 and Virgin Atlantic.\n- Gift card provider Runa had an incident that wiped balances for some customers of Sainsbury's, John Lewis and Marks & Spencer.\n- Hackers reached admin functions of lottery websites run by Gatherwell, the UK arm of Jumbo Interactive, which serves councils and charities.\n## Direct incidents\nBoots Online Doctor says patients' prescriptions and consultation outcomes may have been accessed. Sainsbury's Food to Order says names, contact details and home addresses may have been taken. Tesco, Lakeland, HyperJar and others blamed unnamed suppliers, while New Look suspended online sales during an investigation.\n## Regulators\nThe Information Commissioner's Office is assessing reports from Sainsbury's, CDS Superstores and New Look. The National Cyber Security Centre did not comment on individual cases but has reported a marked rise in AI-assisted attacks since September.\n## What to do\n- Customers of affected brands should expect convincing phishing that references real orders, and should not pay or click through unexpected delivery or refund messages.\n- Retailers should review which marketing, payment and gift card vendors hold customer data, and confirm how quickly those vendors will alert them.",
+    "who": "Customers of UK retailers, airlines and services named in recent breach notices, and businesses that share customer data with marketing or payment vendors.",
+    "todo": "Be wary of messages citing recent orders or refunds, check gift card balances, and audit vendor access to customer data.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/british-brands-report-wave-of-christmas-breaches"
+      }
+    ]
+  },
+  {
+    "slug": "emperador-ransomware-brunello-cucinelli-loro-piana-gucci-prada-claims",
+    "date": "2026-12-17",
+    "cat": "Ransomware",
+    "sev": "high",
+    "title": "Brunello Cucinelli and Loro Piana investigate as Emperador claims data from four luxury brands",
+    "dek": "The ransomware group says it took data from Brunello Cucinelli, Loro Piana, Gucci and Prada and wants $1.55 million. Only Cucinelli has confirmed an attack so far.",
+    "body": "Two Italian luxury fashion houses, Brunello Cucinelli and LVMH-owned Loro Piana, are investigating suspected cyberattacks after the Emperador ransomware group claimed to have stolen their data. The group says it also has data from Gucci and Prada Group, and is demanding a combined $1.55 million. Gucci and Prada have not commented.\n## What the companies say\nBrunello Cucinelli says it found evidence on December 16 of an attack on a server that hosts its investor relations website. Its stores and internal systems are working normally. It is checking whether the data the hackers published is genuine and is working with Italian police and cybersecurity authorities, but has not confirmed Emperador's involvement.\nLoro Piana told Reuters it has found no sign that sensitive or confidential information was compromised, and that operations are unaffected.\n## The group's claims\nNone of these have been verified:\n- More than 5,800 Loro Piana employee account records, including password hashes.\n- About 84,000 Brunello Cucinelli job applicant records, plus shipping and investor alert data.\n- About 22,000 Prada Group event participants and contact details for more than 600 stores.\n- 32,500 Gucci account records with payment card information.\nIt is not clear whether the four intrusions are connected or how the group got in.\n## Who is Emperador\nSymantec describes Emperador as a ransomware-as-a-service operation active since at least August, with more than 70 claimed victims. Its malware encrypts files on Windows and Linux, deletes backups and disables security tools. Emperador also claimed last week's attack on Nestlé, which confirmed an incident without naming a group.\n## What to do\n- Job applicants, investors and customers of these brands should watch for phishing that uses their details.\n- Gucci customers should monitor payment cards until the claim is confirmed or ruled out.\n- Organizations should make sure public-facing web servers such as investor sites are segmented from core systems.",
+    "who": "Customers, staff and job applicants of Brunello Cucinelli, Loro Piana, Gucci and Prada, and retailers worried about Emperador.",
+    "todo": "Monitor cards and be alert to phishing using brand details, and isolate public-facing web servers from internal networks.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/italy-fashion-ransomware-cyberattacks"
+      }
+    ]
+  },
+  {
+    "slug": "artem-revenskii-sector16-sentenced-100-months-energy-scada-attacks",
+    "date": "2026-12-18",
+    "cat": "Policy & takedowns",
+    "sev": "info",
+    "title": "Russian hacker from Sector16 gets 100 months for attacks on US and European energy systems",
+    "dek": "Artem Revenskii pleaded guilty to wire fraud, hacking and identity theft. Prosecutors say his group accessed SCADA systems and tried to sell access to Moscow.",
+    "body": "A Russian national has been sentenced in the United States to 100 months in prison for his part in hacking energy infrastructure in the US and Europe. Artem Vladimirovich Revenskii, 31, pleaded guilty in May to wire fraud, computer hacking and identity theft. Bloomberg reported that he was arrested in the Dominican Republic in November 2025, sent to the US and held in New Jersey.\n## The group\nProsecutors say Revenskii was a key member of Sector16, a hacking group the Justice Department says has ties to the Russian government. An FBI official called him a criminal proxy of the Russian state. Court documents say he met the group's leaders to raise its profile and to sell its access to Russian government buyers.\n## What the group did\nBetween February and October 2025, Sector16 targeted oil and gas infrastructure in the US, Ukraine, Latvia, France, Germany and elsewhere, repeatedly getting into industrial control and SCADA systems.\n- It attacked a Texas energy company that manages oil pumps, with members of Cyber Army of Russia Reborn, and posted a video of the attack to Telegram.\n- In 2025 it gained access to SCADA systems at a natural gas facility in Poltava, Ukraine, and later changed settings without causing lasting damage. Prosecutors say Revenskii had planned to overload equipment and disable surveillance to cause fires and explosions.\n- He and two others targeted a gas station in Kyiv and tried to knock out part of Ukraine's power grid for three days.\n- He compromised at least seven other US SCADA systems, including one in North Dakota.\nHe also took part in a refund fraud scheme against European hotels that brought in more than $150,000.\n## Why it matters\nUS agencies warned in December 2025 that pro-Russia hacktivist groups, including Sector16 and CARR, were opportunistically hitting water, food and energy operators, often through exposed and poorly protected control interfaces.\n## What to do\n- Operators should take SCADA and HMI interfaces off the internet, change default passwords and require MFA for remote access.",
+    "who": "Energy, water and food sector operators with internet-reachable control systems.",
+    "todo": "Remove control system interfaces from the public internet, change default credentials and require MFA on remote access.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/russian-hacker-artem-revenskii-sentenced"
+      }
+    ]
   }
 ]
