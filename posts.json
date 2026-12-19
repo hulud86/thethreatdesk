@@ -8218,5 +8218,323 @@
         "url": "https://therecord.media/russian-hacker-artem-revenskii-sentenced"
       }
     ]
+  },
+  {
+    "slug": "orlen-ransomware-attack-poland-fuel-payments-gas-trading-tauron-customer-data",
+    "date": "2026-12-17",
+    "cat": "Ransomware",
+    "sev": "critical",
+    "title": "Ransomware hits Poland's Orlen, disrupting fuel payments in four countries as Tauron reports a data breach",
+    "dek": "Orlen halted gas trading and closed stations in Lithuania and Slovakia. Poland's digital minister says ransomware was used. Tauron separately says customer data may have been taken.",
+    "body": "Orlen, Poland's largest energy company, was hit by a major cyberattack on December 17 that disrupted card payments at its fuel stations and forced it to suspend gas trading on the Polish Power Exchange. Poland's digital affairs minister, Krzysztof Gawkowski, later confirmed that the attackers used ransomware. He did not say whether a ransom had been demanded.\n## What was affected\n- Card payments failed at stations in Poland, Lithuania, Slovakia and the Czech Republic. Orlen's Lithuanian and Slovak subsidiaries temporarily closed stations.\n- The Plock refinery was disconnected from IT systems as a precaution. Orlen says its refineries and power plants kept running.\n- Warsaw Chopin Airport reported delays in refueling aircraft.\n- Orlen says it has started restoring fuel distribution from its depots.\nA deputy defense minister called it the largest cyberattack on Orlen in years. An Orlen spokesperson said the attack likely came from the East, and the energy minister said the company suspects Russia. Poland has not formally attributed the incident.\n## A second incident at Tauron\nOn the same day, Katowice-based electricity supplier Tauron, which serves close to 6 million customers, said it was investigating a possible breach of IT systems used by two retail subsidiaries. Early findings suggest personal data of a significant number of customers may have been obtained. Tauron has not said how many people are affected or which data types. The government says the incident does not threaten Tauron's wider operations and that it has no information linking the two attacks.\n## Context\nThe attacks came days after Poland blamed Russia's FSB Center 16 for a December 2025 attack on wind, solar and heat-and-power facilities.\n## What to do\n- Tauron customers should expect phishing that uses their account details and verify any payment request through official channels.\n- Energy and fuel retailers should check that payment and trading systems can run in a degraded mode when corporate IT is cut off.",
+    "who": "Orlen customers and partners in Poland, Lithuania, Slovakia and the Czech Republic; Tauron retail customers.",
+    "todo": "Tauron customers should watch for phishing and fake payment requests. Energy operators should test how payment and trading systems cope when IT is isolated.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions"
+      },
+      {
+        "name": "Cybernews (Reuters)",
+        "url": "https://cybernews.com/news/orlen-poland-cyberattack-gas-trading-disruption/"
+      }
+    ]
+  },
+  {
+    "slug": "hmrc-reprimand-8-5-million-people-unpatched-weblogic-breach-never-notified",
+    "date": "2026-12-18",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "UK tax agency HMRC was breached through a years-old WebLogic bug and never told 8.5 million people",
+    "dek": "The UK privacy regulator reprimanded HMRC after attackers stole names, addresses and call records in 2023 through CVE-2017-10271. HMRC says it will not contact those affected.",
+    "body": "Britain's tax authority, HM Revenue and Customs, was hacked in 2023 through an Oracle WebLogic vulnerability that had been public since 2017, and the names, addresses and call center contact records of 8.5 million people were taken. The breach became public only on December 18, 2026, when the UK data protection regulator issued HMRC a reprimand.\n## How it happened\n- A third party reported the unpatched flaw, CVE-2017-10271, to HMRC in March 2023.\n- HMRC accepted the risk because it planned to move out of the data center that hosted the server. The migration slipped.\n- Attackers got in later in 2023 and took data on several occasions until at least October 25, 2023. HMRC did not notice.\n- The UK National Cyber Security Centre alerted HMRC in January 2024. Fixes were applied between February and December 2024.\n## The regulator's findings\nThe regulator said the breach could have been avoided. HMRC had not scanned or penetration-tested the affected systems, and its own policy called for high-risk fixes within 30 days. The regulator found HMRC broke data protection law between 2018 and 2024, but did not find that it was legally required to tell the people affected. It noted that without notice, people may not be able to connect any harm to the breach.\n## HMRC's response\nHMRC says it accepts the findings in full. It says no taxpayer accounts were accessed and it has seen no evidence of financial loss. It will not contact the 8.5 million people, judging the risk to be low, and has not said who the attacker was. It plans to close its remaining legacy data centers by the end of 2028.\n## What to do\n- Anyone who has called HMRC should be wary of unexpected calls, texts or emails claiming to be from the agency, even if they quote real details.\n- Organizations should not let a planned migration stand in for patching an exposed, known-exploited flaw.",
+    "who": "People who contacted HMRC's call centers before late 2023; public bodies running legacy Oracle WebLogic servers.",
+    "todo": "Treat unexpected HMRC contact with suspicion. Patch or isolate legacy WebLogic servers instead of waiting for migrations.",
+    "cves": [
+      "CVE-2017-10271"
+    ],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims"
+      }
+    ]
+  },
+  {
+    "slug": "pingam-cve-2026-133146-reserved-username-self-registration-exploited-cisa-kev",
+    "date": "2026-12-18",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "Attackers exploit a critical PingAM flaw that grants elevated access through self-registration",
+    "dek": "CVE-2026-133146 (CVSS 9.5) lets attackers register a reserved internal username in unhardened self-hosted PingAM. CISA set a December 20 deadline for federal agencies.",
+    "body": "CISA has added CVE-2026-133146, a critical flaw in Ping Identity's PingAM, to its Known Exploited Vulnerabilities catalog, saying it is being used in attacks. PingAM, formerly ForgeRock Access Management, handles sign-in, single sign-on and federation for many large organizations.\n## The flaw\nThe bug, rated 9.5, is an input validation weakness. In default, unhardened self-hosted installs that expose self-service registration in the top-level realm, an attacker can sign up with a username that matches a reserved internal identity and gain temporary elevated access. Standalone PingAM and deployments alongside PingIDM or ForgeOps are affected.\nAffected versions:\n- 7.0.0 to 7.0.2, 7.1.0 to 7.1.4, 7.2.0 to 7.2.2 and 7.3.0 to 7.3.3\n- 7.4.0 to 7.4.2 and 7.5.0 to 7.5.3\n- 8.0.0 to 8.0.2 and 8.1.0 to 8.1.1\nCISA has not described the attacks or named who is behind them. Ping's advisory sits behind a customer login, and SecurityWeek could not confirm that a fixed release is publicly available.\n## Deadline\nFederal civilian agencies must address the flaw by December 20 and carry out forensic triage. CISA says products that cannot be fixed should be taken out of use.\n## Context\nEarlier this month CISA also warned that two other critical Ping flaws, CVE-2026-80325 and CVE-2026-80326, were being exploited against PingIDM servers.\n## What to do\n- Turn off self-service registration in the top-level realm, following Ping's SECADV202609 guidance, and upgrade beyond the affected versions as fixes allow.\n- Review accounts created through self-registration for names that resemble internal or administrative identities.\n- Check access logs for unexpected privilege use by recently registered users.",
+    "who": "Organizations running self-hosted PingAM 7.x or 8.x with self-registration enabled in the top-level realm.",
+    "todo": "Disable top-level self-registration, upgrade past affected versions, and audit recently self-registered accounts for reserved or admin-like names.",
+    "cves": [
+      "CVE-2026-133146"
+    ],
+    "sources": [
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/critical-ping-identity-vulnerability-exploited-in-attacks/"
+      },
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html"
+      }
+    ]
+  },
+  {
+    "slug": "drupal-json-api-cve-2026-154269-exploited-zero-day-anthropic-oss-scanner",
+    "date": "2026-12-18",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "Drupal JSON:API flaw exploited as an apparent zero-day, the second AI-found Drupal bug under attack",
+    "dek": "CVE-2026-154269 lets unauthenticated visitors pull data that should be private from sites using the JSON:API module. Patches cover Drupal 11, 12 and an end-of-life 10.6.24.",
+    "body": "Drupal has patched CVE-2026-154269, an access control flaw in its core JSON:API module, and warned on the same day that it was already being exploited. CISA added it to its Known Exploited Vulnerabilities catalog on December 17 with a December 20 deadline for federal agencies.\n## The flaw\nJSON:API exposes a site's content as a web API. Weak authorization checks let an unauthenticated attacker retrieve information that should not be public. Sites that do not have the module enabled are not affected. The bug was found by Anthropic's OSS Scanner, which SecurityWeek says identified three underlying weaknesses behind it. Exploitation appears to have started before patches were out. Drupal has not said how widespread the attacks are or who is behind them.\n## Fixes\n- Updates are available for Drupal 11 and Drupal 12.\n- Drupal 10 is end-of-life, but the project made an exception and shipped 10.6.24.\n- The Drupal Steward web firewall blocks some attack paths but not all, so sites behind it still need to update.\n## Context\nThis follows the installer flaw CVE-2026-132165, also found by the OSS Scanner and exploited in November. SecurityWeek counts this as at least the fourth Drupal core bug exploited in 2026.\n## What to do\n- Update now, or disable JSON:API until you can.\n- Review web logs for unusual anonymous JSON:API requests and assume any content reachable through the API may have been read.\n- Rotate any secrets or tokens stored in content fields the API could expose.",
+    "who": "Drupal 10, 11 and 12 sites with the core JSON:API module enabled.",
+    "todo": "Apply the December Drupal core update (10.6.24 for Drupal 10) or disable JSON:API, then review logs for anonymous API requests.",
+    "cves": [
+      "CVE-2026-154269"
+    ],
+    "sources": [
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/second-anthropic-found-drupal-flaw-comes-under-attack/"
+      },
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html"
+      }
+    ]
+  },
+  {
+    "slug": "mitel-micollab-mivoice-eight-exploited-flaws-patches-misa-2026-0015-cisa-kev",
+    "date": "2026-12-18",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "Mitel ships fixes as eight more MiCollab and MiVoice flaws are confirmed exploited",
+    "dek": "Mitel's MISA-2026-0015 patches 15 flaws, eight of them used in attacks, mostly in the AWV conferencing component. CISA gave federal agencies until December 21.",
+    "body": "Mitel has released updates for MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) under advisory MISA-2026-0015 and says eight of the flaws fixed have been exploited. CISA added all eight to its Known Exploited Vulnerabilities catalog on December 18 and told federal agencies to patch by December 21.\n## The exploited flaws\nMost sit in the Audio, Web and Video (AWV) conferencing component:\n- CVE-2026-146888 (9.0): command injection that allows code execution without a login if the attacker knows an active conference ID.\n- CVE-2026-155111 (8.1): unauthenticated command injection through pre-staged content.\n- CVE-2026-146879 (6.5): hard-coded credentials that open conferencing functions without a login.\n- CVE-2026-146868 (9.9): authenticated file upload in the MiCollab Client Service leading to code execution.\n- CVE-2026-146859, CVE-2026-146857 and CVE-2026-155112: authenticated command injection and SQL injection paths to code execution.\n- CVE-2026-155117 (7.8): local privilege escalation in NuPoint Unified Messaging.\nSeven more flaws, including three rated 9.8 or 10.0, are fixed but not reported as exploited.\n## Background\nThis is the second wave of MiCollab exploitation in a month. Accenture linked earlier zero-day attacks to an AI-assisted data theft campaign in November, and Lupovis described a separate actor targeting servers in Canada and Germany through the AWV upload endpoint. Until now, customers had only hardening scripts.\n## What to do\n- Update MiCollab to 10.3 HF1 (10.3.0.105) or later and MiVB SVI to R2.1.0.9-6 or later.\n- Keep AWV off the internet on ports 80 and 443.\n- Look for unexpected .php, .sh, .log or .out files under /home/e-smith/awc/slides/, Chisel tunneling processes, and unusual psql or ldapsearch use.\n- Reset domain passwords for users whose MiCollab passcodes may match them.",
+    "who": "Organizations running Mitel MiCollab 10.3 or earlier and MiVB SVI R2.1.0.9-5 or earlier, especially with AWV exposed.",
+    "todo": "Install MiCollab 10.3 HF1 and MiVB SVI R2.1.0.9-6, block AWV from the internet, and hunt for web shells and tunneling tools.",
+    "cves": [
+      "CVE-2026-146888",
+      "CVE-2026-146879",
+      "CVE-2026-146868",
+      "CVE-2026-146859",
+      "CVE-2026-146857",
+      "CVE-2026-155117",
+      "CVE-2026-155111",
+      "CVE-2026-155112"
+    ],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html"
+      },
+      {
+        "name": "Mitel advisory MISA-2026-0015",
+        "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+      }
+    ]
+  },
+  {
+    "slug": "litellm-proxy-five-advisories-provider-api-key-theft-admin-takeover",
+    "date": "2026-12-18",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "LiteLLM fixes proxy flaws that let any API key holder steal provider keys or become admin",
+    "dek": "Five advisories, the worst rated 9.9, affect the popular AI gateway. A proof of concept shows a limited key can leak the master key and cloud credentials.",
+    "body": "The maintainers of LiteLLM, an open-source proxy that many companies use to route requests to OpenAI, Anthropic and other AI providers, published five security advisories on December 18. None has a CVE yet, and none is reported as exploited, but a working proof of concept exists for the most serious one.\n## The main flaws\n- Credential exposure (9.9): a mixed-case form Content-Type makes the authentication layer see an empty body while the route handler still reads it as JSON. Any valid virtual key, even one limited to a single model, can redirect a provider call to an attacker's server and capture the real provider API key. It can also reach internal hosts and read environment variables such as the master key, database URL and cloud credentials.\n- Unauthenticated variant: on older releases the same injection can be reached by a request that failed authentication.\n- Escalation chain (8.8): unchecked fields written to spend logs can alter a database query, letting any key holder create a proxy admin. That admin can add a custom-code guardrail that escapes its sandbox and runs commands.\n- Spend forgery (8.2): rejected requests can record fake costs and push a proxy past its global budget, blocking all keys.\n- MCP OAuth (7.5): discovery documents from an OAuth MCP server can point the proxy at internal services or cloud metadata.\nVero Security says it reported the 9.9 bug on October 7 and captured both the provider key and the master key in testing.\n## Fixed versions\nThe full set is fixed in 1.108.33, 1.112.9, 1.113.7 and 1.114.1. Releases 1.108.21 and 1.111.1 fixed only the no-key route, and 1.114.0 is still affected.\n## What to do\n- Upgrade to a fully fixed release.\n- Rotate provider API keys, the master key and database credentials if the proxy was reachable by untrusted key holders.\n- Check for admin users or keys you did not create, since upgrading does not remove them.\n- Until patched, reject non-lowercase Content-Type values at the load balancer and avoid custom-code guardrails.",
+    "who": "Teams self-hosting the LiteLLM proxy, especially where virtual keys are issued to many users or apps.",
+    "todo": "Upgrade to 1.108.33, 1.112.9, 1.113.7 or 1.114.1, rotate provider and master keys, and audit for unexpected admin users.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html"
+      },
+      {
+        "name": "LiteLLM advisory GHSA-6g5v-v6mm-qqfv",
+        "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv"
+      }
+    ]
+  },
+  {
+    "slug": "apache-traffic-server-39-flaws-request-smuggling-9-2-17-10-2-2",
+    "date": "2026-12-18",
+    "cat": "Vulnerabilities",
+    "sev": "high",
+    "title": "Apache Traffic Server patches 39 flaws, including two request smuggling and ACL bugs rated 10.0",
+    "dek": "Versions 9.2.17 and 10.2.2 fix bugs that let attackers smuggle requests past the proxy or skip IP-based access rules. No exploitation has been reported.",
+    "body": "The Apache Software Foundation has released Apache Traffic Server 9.2.17 and 10.2.2, fixing 39 vulnerabilities in the caching proxy, which is widely used by content delivery networks and large websites. Eight of the flaws score 9.0 or higher under at least one version of CVSS.\n## The most serious bugs\n- CVE-2026-150577 (10.0 under CVSS 3.1): duplicate chunked Transfer-Encoding headers allow request smuggling. It affects 9.2.15 to 9.2.16, 10.1.4 to 10.1.5 and 10.2.0 to 10.2.1. Corgea says it is a regression introduced by a hardening change that shipped in July.\n- CVE-2026-150543 (10.0 under CVSS 3.1): IP-based remap access rules are skipped when the ACL subject is set to PLUGIN and no plugin supplies a verified client address. Only 10.2.0 and 10.2.1 are affected.\n- CVE-2026-150536 (9.3): request smuggling through header-name hash collisions, affecting nearly all 9.x and 10.x releases.\n- CVE-2026-150582: clients can get around ip_allow method restrictions, for example by sending a denied method in lowercase.\nRequest smuggling lets an attacker hide one HTTP request inside another, which can poison caches, bypass front-end security checks or hijack other users' requests.\n## Exploitation status\nNo attacks have been reported, and as of December 18 none of the flaws were in CISA's exploited catalog or had public exploit code.\n## What to do\n- Upgrade to 9.2.17 or 10.2.2.\n- If you rely on PLUGIN-based ACL subjects on 10.2.x, confirm a plugin supplies verified client addresses or switch to peer-based rules until patched.\n- Do not depend solely on ip_allow method filtering for security-sensitive endpoints.",
+    "who": "Operators of Apache Traffic Server 9.x and 10.x, including CDNs and reverse proxy deployments.",
+    "todo": "Upgrade to Apache Traffic Server 9.2.17 or 10.2.2 and review ACL configurations that rely on plugin-supplied client addresses.",
+    "cves": [
+      "CVE-2026-150577",
+      "CVE-2026-150543",
+      "CVE-2026-150536",
+      "CVE-2026-150582"
+    ],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html"
+      }
+    ]
+  },
+  {
+    "slug": "booking-com-identity-verification-provider-breach-id-documents-selfies",
+    "date": "2026-12-17",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Booking.com warns ID verification data was exposed in a breach at an outside provider",
+    "dek": "Details from identity documents, images and verification results may have been accessed. Booking.com has not named the vendor or said how many people are affected.",
+    "body": "Booking.com is notifying some users that an unnamed third-party identity verification provider was breached and that unauthorized parties may have accessed information submitted during Booking.com's ID checks. It is the company's second breach notification this year, after an April incident involving reservation data.\n## What may have been exposed\n- Personal information taken from identification documents\n- Images submitted during verification\n- The results of those verification checks\nBooking.com says its own systems were not affected and that the provider has investigated, contained and remediated the incident. It has not said when the breach happened, how attackers got in, how many people are affected, or whether travelers, property partners or both are involved.\n## Why it matters\nIdentity document images and verification selfies cannot be changed like a password. They can be reused for account takeovers, fraudulent sign-ups at other services, or convincing scams. Booking.com customers have long been targeted by fraudsters who pose as hotels and ask for payment through messaging apps, and stolen verification data makes those messages more credible.\n## What to do\n- Treat unexpected messages about a booking, especially ones asking for card details or a bank transfer, as suspicious. Booking.com says it never asks for card details, passwords or 2FA codes by email, phone, text or WhatsApp.\n- Check bank and card statements and watch for new accounts opened in your name.\n- Use a unique password for your Booking.com account and turn on two-factor authentication.\n- Businesses relying on outside ID verification vendors should check how long those vendors keep document images.",
+    "who": "Booking.com users and partners who completed the platform's identity verification process.",
+    "todo": "Be wary of booking-related payment requests, monitor statements and credit, and use a unique password with two-factor authentication.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data"
+      },
+      {
+        "name": "Help Net Security",
+        "url": "https://www.helpnetsecurity.com/2026/12/18/booking-com-identity-verification-data-breach/"
+      }
+    ]
+  },
+  {
+    "slug": "hostelworld-breach-guest-booking-details-whatsapp-scams",
+    "date": "2026-12-16",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Hostelworld breach exposes guest bookings, and WhatsApp scammers are already using them",
+    "dek": "Attackers exploited a flaw on December 10 to reach names, contact details and booking data. Guests have since received WhatsApp messages asking them to pay through links.",
+    "body": "Hostel booking platform Hostelworld has disclosed that attackers exploited a vulnerability in its IT systems on December 10 and accessed guest booking information. The company says it fixed the flaw within hours of finding it, but has not said what the flaw was.\n## What was exposed\n- Full names, email addresses and phone numbers\n- Booking dates and the properties booked\nHostelworld says passwords, profile photos, activity data, payment details and bank information were not exposed. It has not said how many guests were affected or which period of bookings is involved. It has notified affected guests and properties and reported the incident to Ireland's Data Protection Commission.\n## Scams have started\nSince December 12, travelers have reported WhatsApp messages that mention their upcoming trips, ask them to confirm a booking through a link and then request card details. Hostels have confirmed these messages are not genuine. Because the scammers know real names, dates and properties, the messages are hard to tell apart from legitimate contact.\n## Context\nThe disclosure came a day before Booking.com warned that ID verification data had been exposed at one of its vendors, and amid a wider run of breaches at travel and payment companies in recent weeks.\n## What to do\n- Do not pay or enter card details through links sent over WhatsApp or SMS, even if they mention your real booking. Contact the hostel or Hostelworld directly.\n- Report and block suspicious messages.\n- If you already entered card details, contact your bank right away and cancel the card.",
+    "who": "Hostelworld guests with recent or upcoming bookings, and the hostels listed on the platform.",
+    "todo": "Ignore payment links sent by message, verify bookings directly with the property, and cancel any card entered on a suspicious page.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details"
+      },
+      {
+        "name": "Malwarebytes",
+        "url": "https://malwarebytes.com/blog/data-breaches/2026/12/whatsapp-scammers-exploit-stolen-hostelworld-booking-details"
+      }
+    ]
+  },
+  {
+    "slug": "omega-watches-online-store-breach-third-party-payment-component-2017-2021-orders",
+    "date": "2026-12-16",
+    "cat": "Breaches",
+    "sev": "info",
+    "title": "OMEGA discloses breach of online store customer data through a third-party payment component",
+    "dek": "Hackers exploited a flaw in software linking the watchmaker's store to payment providers and reached names, contact details and purchase amounts for orders from 2017 to 2021.",
+    "body": "Swiss luxury watchmaker OMEGA, part of the Swatch Group, has told customers that attackers accessed data from its online store by exploiting a vulnerability in a third-party component that connected the store to its payment providers.\n## What was exposed\nThe attacker reached data for orders placed between 2017 and 2021, including:\n- First and last names\n- Email addresses and phone numbers\n- Purchase amounts\nOMEGA says payment card numbers, bank account details and passwords were not compromised. It has not said how many customers are affected, when the intrusion happened, or which countries' stores were involved. No group has claimed the attack.\n## Response\nOMEGA took its online store offline, fixed the vulnerability and added measures to block further access.\n## Why it matters\nA list of people who spent large sums on luxury watches, together with their phone numbers and emails, is valuable to fraudsters. It can be used for targeted phishing, fake warranty or service offers, or scams that quote a real past purchase to gain trust.\n## What to do\n- Be careful with unsolicited emails, calls or texts that mention an OMEGA purchase, and do not click links or share payment details.\n- Change your MyOmega password, and any other account where you used the same password.\n- Retailers should inventory third-party payment and integration modules on their storefronts and make sure they receive security updates.",
+    "who": "Customers who bought from OMEGA's online store between 2017 and 2021.",
+    "todo": "Watch for phishing that cites past OMEGA purchases, and change the MyOmega password and any reused passwords.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers"
+      }
+    ]
+  },
+  {
+    "slug": "randapp-iran-linked-fake-cbs-news-atlantic-council-rand-sites-dotnetagent",
+    "date": "2026-12-17",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "Suspected Iranian hackers spoof CBS News, Atlantic Council and RAND to backdoor policy experts",
+    "dek": "Iru says the RandApp campaign uses fake guest-booking pages that tell visitors to paste a command, installing the DotNetAgent backdoor on Windows and macOS.",
+    "body": "Researchers at Iru have described a campaign, which they call RandApp, that uses lookalike websites for CBS News, the Atlantic Council and RAND Corporation to infect the computers of think tank fellows, former officials and other experts that journalists often call for comment. Iru links the activity to the Iranian government with moderate confidence. None of the impersonated organizations is involved.\n## How it works\n- Targets are invited to appear as a guest or join a meeting and are sent to a fake booking form or meeting page.\n- The page asks them to paste a command into the macOS Terminal or the Windows Run box, a technique often called ClickFix.\n- The command installs DotNetAgent, a backdoor. The campaign is named after a macOS download, RandApp, served from the fake sites.\n## Timeline\nIru says domain registration started on February 17, 2026, shortly before US and Israeli strikes on Iran, with more activity in May and July. The first RandApp build seen on VirusTotal dates to July 5, three days before a ceasefire collapsed. Researcher Cristian Molina says the infrastructure follows the course of the war.\n## Why it matters\nIranian groups have impersonated journalists and think tanks for years to reach Middle East policy experts. Asking targets to run a command themselves sidesteps many email and download protections, because the victim does the installing.\n## What to do\n- Treat any meeting, interview or guest-booking page that asks you to paste a command as malicious.\n- Confirm invitations from media outlets or think tanks through a known contact, not the link in the message.\n- Security teams at policy groups and newsrooms should block or alert on Terminal and Run-box commands launched right after a browser visit.",
+    "who": "Think tank staff, former officials, academics and journalists who work on Iran or Middle East policy.",
+    "todo": "Never paste commands from a web page into Terminal or Run, and verify interview or meeting invitations through known contacts.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "CyberScoop",
+        "url": "https://cyberscoop.com/iranian-hackers-fake-cbs-news-atlantic-council-randapp-dotnetagent/"
+      }
+    ]
+  },
+  {
+    "slug": "fbi-tradertraitor-cita-lab-fake-company-devops-crypto-skills-test-malware",
+    "date": "2026-12-17",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "FBI: North Korea's TraderTraitor ran a fake company, CITA Lab, to hack DevOps staff at crypto firms",
+    "dek": "Fake job ads led engineers to clone a 'skills test' repository that installed malware, which was used to steal credentials and move companies' crypto holdings.",
+    "body": "The FBI has warned that North Korean hackers known as TraderTraitor set up a front company called CITA Lab, posing as a blockchain infrastructure provider, to break into cryptocurrency and blockchain companies through their DevOps employees. The campaign ran from at least late July 2026.\n## How the scheme worked\n- CITA Lab posted job ads on its own site and on LinkedIn, Job3.co, Medium, dejob.ai, Bebee, Jooble, X and Facebook. Recruiters also contacted targets directly on LinkedIn and Maimai.\n- Candidates were asked to complete a skills test or code review by cloning a repository hosted on CITA Lab domains.\n- Running the code locally installed malware. The attackers then stole credentials, escalated privileges and moved the employer's cryptocurrency.\nThe infrastructure was taken offline in October, and the FBI has notified companies it knows were hit. It is publishing the details so that others can find intrusions they have not reported. Domains named include citalab[.]com, git.citalab[.]com, citalab[.]net and git.citalab[.]net.\n## Why it matters\nFake job interviews have become one of the most dependable ways in for attackers. This week 1Password said its own breach began with a fake coding test. DevOps engineers are attractive targets because their machines often hold cloud, CI and wallet credentials.\n## What to do\n- Never clone or run code from a recruiter on a work device. Use an isolated environment if a test is unavoidable.\n- Check recruiters and companies through independent sources, domain records and known contacts.\n- Block the CITA Lab domains and search logs for past connections to them.\n- Report suspicious recruitment approaches to your security team and to IC3.",
+    "who": "Developers and DevOps staff at cryptocurrency, blockchain and fintech companies, and their security teams.",
+    "todo": "Ban running recruiter-supplied code on work machines, block citalab domains, and look for past connections to them.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "FBI IC3 PSA I-121726-PSA",
+        "url": "https://www.ic3.gov/PSA/2026/PSA261217"
+      }
+    ]
+  },
+  {
+    "slug": "suomirat-rust-backdoor-worm-module-clickfix-kongtuke-wordpress-elastic",
+    "date": "2026-12-18",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "SUOMIRAT: a Rust backdoor with an optional worm module spreads through ClickFix lures on hacked WordPress sites",
+    "dek": "Elastic says the same operator appears to run both the KongTuke traffic system and the backdoor, which beaconed from 170 IPs in 10 countries after researchers sinkholed its domains.",
+    "body": "Elastic Security Labs has detailed SUOMIRAT, a Rust-based backdoor delivered through ClickFix lures on compromised WordPress sites. Elastic tracks the activity as REF1732.\n## Delivery\n- Visitors to hacked WordPress sites are filtered by the KongTuke traffic distribution system, which fingerprints them before showing a fake verification page.\n- The page tells them to paste a command that pulls a batch script, a harmless executable and the SUOMIRAT loader with curl.\n- According to earlier research by KKAA Solutions, the attackers also hijacked JavaScript from a trusted widget provider. When a WordPress administrator was logged in, the injected code installed a hidden plugin called wmedia-optimizer to keep access to the site.\n## Capabilities\nSUOMIRAT runs inside a legitimately signed Embarcadero program and loads its main agent straight into memory. Operators can run commands and PowerShell, move files, take screenshots, execute Beacon Object Files and manage persistence. It falls back to a domain generation algorithm if its configuration is missing. A new worm module can map the network and Active Directory, place payloads on writable shares and modify scripts, but it must be triggered by an operator, and Elastic has not seen it used. The malware also checks for NodeSnake and Interlock RAT implants and can launch further tools such as MintsLoader.\n## Scale and links\nElastic sinkholed three DGA domains on December 1 and saw beacons from 170 IP addresses in 10 countries, including the US, UK, Canada, Germany and France, across education, government, telecom and cloud networks. NodeSnake and Interlock RAT are tied to the extortion actor IBM tracks as Hive0163, and Elastic believes one operator controls both the delivery layer and the backdoor.\n## What to do\n- Block or alert on Run-box and Terminal commands launched from a browser session.\n- WordPress admins should look for unknown plugins such as wmedia-optimizer and review third-party scripts.\n- Hunt for mutexes beginning with suomi_ and SUOMI_ environment variables.",
+    "who": "Windows users who visit compromised WordPress sites, and the administrators of those sites.",
+    "todo": "Restrict paste-and-run commands, audit WordPress plugins and third-party scripts, and hunt for SUOMIRAT indicators.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html"
+      }
+    ]
+  },
+  {
+    "slug": "jugged-vishing-phishing-kit-40-us-uk-banks-operator-approval-urlscan",
+    "date": "2026-12-18",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "Jugged phishing kit pairs live scam calls with cloaked bank login pages for about 40 US and UK banks",
+    "dek": "urlscan found pages that wait for an operator's approval before asking for logins, one-time codes, SSNs and PINs, and hide behind decoy sites when the operator is offline.",
+    "body": "Researchers at urlscan have uncovered a phishing kit designed to be used during live voice phishing calls against customers of roughly 40 US and UK banks, including Chase, Wells Fargo, Bank of America, USAA, Navy Federal, Charles Schwab, TD Bank, Barclays and Santander. Each bank gets its own subdomain. The kit belongs to a family of calling and SMS tools called Jugged that is sold on Telegram.\n## How a scam unfolds\n- A caller steers the victim to the phishing page, which at first shows no login form.\n- The page registers the visitor with an operator panel and waits for approval.\n- Once approved, the victim is asked in stages for credentials, a phone number and one-time code, personal details and card data, including Social Security number, CVV and ATM PIN. The operator approves each step.\n- At the end, the page shows a confirmation reference that the caller can ask the victim to read back, making the call feel official.\n## Hiding from defenders\nVisitors first face a proof-of-work check that weeds out simple crawlers. Even then, the server may show a decoy, such as a parked-domain notice or an unrelated fan site. In one case a Schwab subdomain served the kit and switched to a parked page 45 minutes later. urlscan believes the operator turns pages on only while working, so a single clean scan does not prove a hostname is safe.\n## The wider toolkit\nThe same infrastructure hosts a Telegram softphone sold by the minute, an SMS tool with 96 templates for 12 US institutions, and a bot selling keys for automated press-1 robocalls.\n## What to do\n- Banks never need your PIN, full card details or a one-time code over the phone. Hang up and call the number on your card.\n- Banks and security teams should monitor for lookalike subdomains repeatedly over time, not with one-off scans.",
+    "who": "Customers of major US and UK banks, and bank fraud and threat intelligence teams.",
+    "todo": "Never share PINs or one-time codes with callers; call your bank back on a known number. Defenders should rescan suspect domains over time.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Help Net Security",
+        "url": "https://www.helpnetsecurity.com/2026/12/18/vishing-phishing-kit-us-uk-banks/"
+      }
+    ]
+  },
+  {
+    "slug": "microsoft-security-scan-triggered-azure-storage-outage-host-agent-bug",
+    "date": "2026-12-18",
+    "cat": "Vulnerabilities",
+    "sev": "info",
+    "title": "Microsoft says its own security scan set off the December 13-14 Azure outage",
+    "dek": "An internal scan hit a dormant bug in Azure's Host Agent, causing storage servers to be disabled. Full recovery took about 18.5 hours; a permanent fix is due in April 2027.",
+    "body": "Microsoft says the Azure outage of December 13 and 14 was triggered by one of its own internal security scans, not by an attack. In a preliminary incident report, the company said the scan exposed a dormant bug in the Host Agent, the component that monitors and manages server health. When the agent failed, Azure automatically took the affected storage servers out of service to protect customer data.\n## Impact\n- The disruption spread across several regions and more than two dozen services, including Key Vault, Azure Kubernetes Service, Azure DevOps, virtual machines and databases.\n- Customers saw failed storage operations, slow performance and unavailable resources.\n- The scan finished about an hour into the incident, but bringing servers back online took much longer. More than 99.9% of affected data was reachable again after about 11 hours, and all customer impact ended after about 18.5 hours.\nMicrosoft says it found no sign of malicious activity or unauthorized access and that customer data durability was not at risk. It has not said how many customers were affected.\n## What Microsoft is changing\nMicrosoft says new security scans, including future versions of the one involved, will be introduced in stages. A permanent software fix for the Host Agent bug is expected to finish rolling out in April 2027.\n## Why it matters\nThe incident is a reminder that defensive tooling can itself cause outages, as the CrowdStrike update did in 2024. It came about a month after a major Microsoft 365 outage that attackers used as cover for phishing.\n## What to do\n- Review whether critical workloads depend on a single Azure region or on Key Vault availability in one region.\n- Be wary of outage-themed emails asking you to sign in or reset credentials.\n- Apply staged rollouts to your own security scanning and agent updates.",
+    "who": "Azure customers, particularly those relying on storage, Key Vault and AKS in a single region.",
+    "todo": "Review regional resilience for critical Azure workloads and stage your own security tooling rollouts.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/microsoft-security-scan-triggered-major-azure-outage/"
+      }
+    ]
   }
 ]
