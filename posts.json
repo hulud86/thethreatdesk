@@ -8536,5 +8536,260 @@
         "url": "https://www.securityweek.com/microsoft-security-scan-triggered-major-azure-outage/"
       }
     ]
+  },
+  {
+    "slug": "australia-home-affairs-cyber-incident-online-forms-portals-offline",
+    "date": "2026-12-20",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Australia's Home Affairs department takes some online forms and portals offline after a cyber incident",
+    "dek": "The department behind Australia's visa, border and cyber policy says a limited number of non-core online services were affected. It has not said whether data was taken.",
+    "body": "Australia's Department of Home Affairs says it is investigating a cyber incident affecting what it called a limited number of non-core online services. In an alert posted on its website on Sunday, December 20, the department said it had taken some online forms and portals offline as a precaution while the investigation continues, and that alternative arrangements are in place so people can still reach affected services.\n## What we know\n- Home Affairs runs immigration processing, border security, visa and citizenship applications, and national cybersecurity policy.\n- The department describes the disruption as limited. It has not said which forms or portals were pulled, how the intrusion happened, or whether any personal data was accessed or stolen.\n- No group has claimed the incident, and the department has not attributed it.\n## Context\nThe alert lands during an unusually heavy month for Australian organizations. Woolworths is still without online shopping after a series of attacks, Aldi has reported an incident affecting internal applications, and Kmart and Officeworks have disclosed breaches through outside suppliers. One tracker cited by Al Jazeera counts more than 90 Australian organizations hit in December. Prime Minister Anthony Albanese said last week that a string of incidents was being examined for links to criminal groups, but nothing ties this one to them yet. Home Affairs Minister Tony Burke has previously warned that AI is sharply shortening the time between a flaw's disclosure and its exploitation.\n## What to do\n- If you were using a Home Affairs online form, check the department's website for the alternative way to submit it rather than following links in emails or texts.\n- Expect scammers to use the incident as a pretext. Home Affairs will not ask for passwords or payment by text message.",
+    "who": "People and businesses using Australian Department of Home Affairs online forms and portals, including visa applicants.",
+    "todo": "Use the alternative arrangements on the official Home Affairs site and treat incident-themed messages asking for details or payment as suspect.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/12/20/cyberattack-hits-australias-home-affairs-department"
+      }
+    ]
+  },
+  {
+    "slug": "fake-fixes-openai-codex-claude-code-github-issues-powershell-malware",
+    "date": "2026-12-19",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "Fake fixes posted on Codex and Claude Code GitHub issues trick developers into running PowerShell malware",
+    "dek": "About 50 replies from 36 accounts across 45 repositories posed as fellow users with a workaround: a one-line PowerShell command that loads malware in memory.",
+    "body": "Attackers are replying to fresh bug reports on popular GitHub repositories with convincing fake workarounds that install malware. An anonymous researcher who reported the activity to BleepingComputer counted about 50 malicious comments from 36 accounts across 45 repositories, including openai/codex and anthropics/claude-code, as well as Bambu Studio, Audacity and the widely starred v2rayN proxy client.\n## How it works\n- The replies arrive quickly, sometimes within minutes of an issue being opened, and copy the reporter's version numbers and error messages while claiming to have hit the same problem. The researcher suspects they are generated with AI.\n- The \"fix\" is to open PowerShell and paste a single command. The command assembles its download domain from string fragments to slip past text filters, then fetches and runs a loader in memory.\n- The server only hands out the payload when the request carries a PowerShell user agent, which hides it from casual inspection in a browser.\n- A second-stage archive contains an executable disguised as the Sysinternals WinObj tool. The final malware family has not been publicly identified, and few antivirus engines flagged the domain at the time of reporting.\nAt least one person appears to have run the command: a reporter on a Claude Code issue replied that the suggested fix had worked. Anthropic's moderators hid the comments and locked that thread, and Audacity maintainers removed a post within about an hour of it being flagged, but other replies were still live when the activity was reported.\n## Why it matters\nThis is ClickFix-style social engineering moved into issue trackers, where a helpful-looking reply from another user carries real trust. Developer machines usually hold SSH keys, cloud credentials and API tokens.\n## What to do\n- Never paste commands from issue comments into a terminal, especially ones that download and execute remote content.\n- Maintainers should watch new issues for drive-by \"workaround\" replies and report the accounts to GitHub.\n- If you ran such a command, treat the machine as compromised and rotate credentials, SSH keys and tokens from a clean device.",
+    "who": "Developers who file or follow issues on popular GitHub repositories, especially AI coding tools such as Codex and Claude Code, on Windows.",
+    "todo": "Don't run commands from issue comments. If you did, reimage the machine and rotate SSH keys, tokens and cloud credentials from a clean device.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/"
+      },
+      {
+        "name": "BreachNews",
+        "url": "https://breachnews.com/cyber-attacks/fake-github-fixes-openai-codex-claude-code-powershell-malware/"
+      }
+    ]
+  },
+  {
+    "slug": "freshbooks-takes-accounting-platform-offline-security-threat",
+    "date": "2026-12-19",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "FreshBooks takes its accounting, invoicing and payroll platform offline after a security threat",
+    "dek": "The Toronto-based provider first called it emergency maintenance, then said it isolated systems on purpose. Customers have been without invoicing and payroll since December 17.",
+    "body": "Cloud accounting provider FreshBooks has kept its platform offline since December 17 after detecting what it describes as a security threat aimed at its systems. The outage cuts small businesses off from invoicing, payment processing and payroll in the busiest stretch before the holidays.\n## Timeline\n- December 17: the FreshBooks status page attributed the downtime to emergency maintenance.\n- December 18: the company said the outage was a deliberate containment step after a security incident, and that it had isolated systems as a precaution.\n- December 19: services were still down. FreshBooks said it was aiming to recover over the weekend but gave no firm restoration time.\nThe outage covers the web app, payments and billing, payroll and automatic expense imports, the Android and iOS apps, the free invoice generator, the public website and support portals.\n## What FreshBooks has said\nIn a customer notice reported by BleepingComputer, the company said it has no indication so far that information in customer accounts was affected. It has not said what kind of threat it found, whether attackers got inside before systems were isolated, or whether ransomware or extortion is involved.\n## Why it matters\nFor many freelancers and small firms, FreshBooks is the system that sends invoices, collects card payments and runs payroll. A multi-day outage can delay pay runs and cash flow, and outages like this reliably draw phishing that imitates the vendor's login page or a \"service restored\" email.\n## What to do\n- Follow the official status page rather than email links for updates.\n- Plan a fallback for payroll and urgent invoices if the outage drags on.\n- When service returns, sign in directly, review connected bank and payment settings, and consider changing your password and enabling two-factor authentication.",
+    "who": "FreshBooks customers, mostly freelancers and small businesses that rely on it for invoicing, payments and payroll.",
+    "todo": "Track status.freshbooks.com, prepare a manual payroll and invoicing fallback, and ignore emails urging you to log in through a link.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/"
+      },
+      {
+        "name": "BreachNews",
+        "url": "https://breachnews.com/cyber-attacks/freshbooks-takes-accounting-platform-offline-security-threat/"
+      }
+    ]
+  },
+  {
+    "slug": "quest-diagnostics-quanum-lab-portal-breach-2-45-million-patients",
+    "date": "2026-12-18",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Quest Diagnostics says a breach of its Quanum lab-ordering portal exposed data on 2.45 million patients",
+    "dek": "An intruder spent nine days in October inside the portal doctors use to order tests. Social Security numbers, test results and diagnosis codes were among the data exposed.",
+    "body": "Quest Diagnostics has confirmed that an October intrusion into its Quanum Lab Services Manager portal exposed information on about 2.45 million patients. The company disclosed the count in an SEC filing on December 18 and began mailing notification letters the same day.\n## What happened\nQuanum Lab Services Manager is the web portal healthcare providers use to order lab tests and view results. Quest says an unauthorized third party had access from October 12 to October 21. It detected the activity on October 21, cut off the access, reset user passwords and restored the portal on October 23. Quest disclosed the intrusion in October but did not know at the time how many people were affected.\n## What was exposed\nThe data varies by person but can include:\n- Names, contact details, gender and dates of birth\n- Social Security numbers\n- Lab details such as tests ordered, diagnosis codes and results\n- Health insurance plan names and member or group ID numbers\nQuest says card and bank details and driver's license numbers were not involved, and that it has seen no sign the data has been published, sold or misused. It has not said how the intruder got in, though it says the forensic investigation ruled out a PHP vulnerability. No group has claimed the attack.\nPatients of clinics that use only direct electronic health record integrations, rather than the portal, may still be affected because their records sit in a shared repository the portal can reach.\n## What to do\n- Read any Quest letter carefully and enroll in the free Kroll identity monitoring it offers.\n- Consider freezing your credit, since Social Security numbers were exposed.\n- Review insurer explanation-of-benefits statements for tests or services you didn't receive, and be wary of calls that cite your lab results.",
+    "who": "About 2.45 million US patients whose tests were ordered or results handled through Quest's Quanum Lab Services Manager portal.",
+    "todo": "Enroll in the offered identity monitoring, consider a credit freeze, and check insurance statements for unfamiliar claims.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Quest Diagnostics SEC filing",
+        "url": "https://www.sec.gov/Archives/edgar/data/1022079/000094787126001111/ss7181133_8k.htm"
+      },
+      {
+        "name": "BreachNews",
+        "url": "https://breachnews.com/breaches/quest-diagnostics-quanum-data-breach-patient-records/"
+      }
+    ]
+  },
+  {
+    "slug": "shiba-ransomware-claims-city-and-county-of-honolulu",
+    "date": "2026-12-18",
+    "cat": "Ransomware",
+    "sev": "high",
+    "title": "Shiba ransomware gang lists the City and County of Honolulu and threatens to leak files on December 30",
+    "dek": "The newer ransomware-as-a-service group posted Honolulu on its leak site. The city has made no public statement and no service disruption has been confirmed.",
+    "body": "The Shiba ransomware group has added the City and County of Honolulu to its leak site, threatening to publish files it says it stole unless it is paid. The listing appeared on December 18 with a countdown that runs out on December 30.\n## What the group claims\n- The post links to the city's website and shows its seal, but gives no data volume, ransom amount, date of compromise or affected department.\n- Shiba says it both encrypts victims' files and steals data for extortion.\nNone of this has been verified. As of December 19 the city had not published a cyber incident notice or reported any service disruption, and it is not yet clear whether city networks were breached, whether anything was encrypted, or whether the files belong to a city contractor.\n## About Shiba\nShiba is a relatively new ransomware-as-a-service operation that surfaced in September 2026, renting its tools to affiliates who carry out the intrusions. Leak-site listings are a pressure tactic and sometimes overstate what was taken, but they often precede an official confirmation.\n## Why it matters\nHonolulu's city and county government runs public safety, planning, parks, infrastructure, environmental services, driver licensing and vehicle registration for about a million people, so any data theft could include sensitive resident records. The city's TheBus transit system was hit by a cyberattack in 2024.\n## What to do\n- Honolulu residents should watch for an official city notice and be cautious of messages about licensing, vehicle registration or city payments that ask for personal details.\n- Local governments should review exposed remote access and VPN appliances, which have been a common way in for ransomware affiliates this month.",
+    "who": "Residents, employees and contractors of the City and County of Honolulu, if the claim proves true.",
+    "todo": "Watch for official city notices and treat unexpected messages about city services or payments with caution.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "BreachNews",
+        "url": "https://breachnews.com/ransomware/shiba-ransomware-claims-attack-on-city-and-county-of-honolulu/"
+      }
+    ]
+  },
+  {
+    "slug": "konami-style-breach-2-24-million-accounts-6-million-shipping-records",
+    "date": "2026-12-17",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Konami says a breach of its Konami Style store exposed up to 2.24 million accounts and 23 years of shipping records",
+    "dek": "Names, birth dates, addresses and purchase histories were exposed, plus up to 6 million shipping records back to 2003 and a pool of game keys. Passwords and cards were not.",
+    "body": "Japanese game publisher Konami has disclosed a breach of Konami Style, its online store for games, merchandise and downloadable content. The company detected unauthorized access on December 16 and announced it a day later.\n## What was exposed\n- Up to 2.24 million customer registration records, including names, dates of birth, phone numbers, postal and email addresses, login IDs and purchase histories.\n- Up to 6 million shipping records dating from July 2003 to December 2026, with recipient names, phone numbers and delivery addresses.\n- A pool of digital product keys for PC games and add-ons, some of which had already been sold to customers.\nKonami says account passwords and payment card details were not part of the Konami Style breach.\nA discontinued online shop run for Konami Sports until April 2018 was also affected. About 390,000 records on its former customers leaked, along with roughly 2,800 old payment card records. Konami says all of those cards had already expired.\n## Response\nKonami blocked outside access, suspended the store, opened an investigation and reported the incident to Japan's Personal Information Protection Commission. It plans to email affected customers once the scope is confirmed. It has not said how the attackers got in, and no group had claimed the attack at the time of reporting.\nThe breach follows other large incidents at Japanese game companies this year, including a Capcom ID breach in October.\n## What to do\n- Be suspicious of emails, texts or calls that mention Konami Style orders, and don't follow links in them.\n- If you reused your Konami Style password elsewhere, change it there as a precaution.\n- If a game key you bought stops working, contact Konami support through its official site.",
+    "who": "Konami Style customers, people who received Konami Style deliveries since 2003, and former Konami Sports online shop customers.",
+    "todo": "Watch for phishing that cites Konami orders, change reused passwords, and wait for Konami's direct notice.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/"
+      },
+      {
+        "name": "BreachNews",
+        "url": "https://breachnews.com/breaches/konami-style-data-breach-2-24-million-accounts/"
+      }
+    ]
+  },
+  {
+    "slug": "govee-hard-coded-key-37-million-smart-devices-takeover-14-7-million-emails",
+    "date": "2026-12-17",
+    "cat": "Vulnerabilities",
+    "sev": "high",
+    "title": "A hard-coded key in Govee's app could have let anyone take over 37 million smart lights, kettles and hose timers",
+    "dek": "A researcher showed he could silently add himself to other people's Govee devices and estimate home locations. Govee fixed the root cause and says there's no sign of abuse.",
+    "body": "A flaw in the cloud backend of smart home maker Govee could have let an outsider take control of roughly 37 million devices worldwide, according to researcher Sammy Azdoufal, who demonstrated it to reporters at The Verge. Govee sells Wi-Fi lights, including popular holiday string lights, along with kettles, heaters and garden water timers.\n## What went wrong\nGovee's app verified login sessions with a symmetric key that was hard-coded and trivially guessable, which let a forged session pass as genuine. Azdoufal says he could also reach about 14.7 million account email addresses, and that a weak password reset process would have let him take over accounts outright.\nIn demonstrations he:\n- quietly shared Verge writers' devices with his own account without them receiving any notification\n- switched their lights on and off and spelled out a message with outdoor lights\n- turned on a smart kettle and a hose timer\n- estimated one writer's home address from location data Govee stores to calculate sunrise and sunset schedules\n## Govee's response\nGovee called the key an oversight in its development process. It says it fixed the root cause within three days and most critical issues within another nine, with remaining fixes due by the end of the first quarter of 2027. The issues are tracked as CVE-2026-127225 and CVE-2026-127226. Govee says it found no evidence the flaws were exploited or that customer data was accessed without authorization.\n## What to do\n- Open the Govee app and remove any shared users or guests you don't recognize.\n- Update the app and device firmware, use a unique password and turn on two-factor authentication if offered.\n- Avoid leaving heat or water devices such as kettles, heaters and hose timers able to run unattended.\n- Put smart home gear on a separate guest Wi-Fi network and remove devices you no longer use.",
+    "who": "Owners of Govee smart lights, kettles, heaters, water timers and other app-connected Govee devices.",
+    "todo": "Remove unknown shared users in the Govee app, update app and firmware, use a unique password, and keep high-risk devices off when unattended.",
+    "cves": [
+      "CVE-2026-127225",
+      "CVE-2026-127226"
+    ],
+    "sources": [
+      {
+        "name": "Malwarebytes",
+        "url": "https://www.malwarebytes.com/blog/bugs/2026/12/a-not-so-secret-key-exposed-every-govee-smart-device-on-the-planet"
+      },
+      {
+        "name": "9to5Mac",
+        "url": "https://9to5mac.com/2026/12/17/accidental-hacker-took-over-govee-devices-could-have-controlled-37m-of-them/"
+      }
+    ]
+  },
+  {
+    "slug": "germany-bsi-keenadu-android-backdoor-sinkhole-warning-pop-ups",
+    "date": "2026-12-17",
+    "cat": "Policy & takedowns",
+    "sev": "info",
+    "title": "Germany's BSI sinkholes the Keenadu Android backdoor and uses it to warn infected users with pop-ups",
+    "dek": "The agency took over the malware's command servers and pushed warnings to about 4,000 devices, mostly cheap tablets with the backdoor baked into firmware.",
+    "body": "Germany's Federal Office for Information Security (BSI) has sinkholed the command-and-control traffic of Keenadu, an Android backdoor found preinstalled on budget tablets, and is using the redirected channel to show warnings directly on infected devices. The BSI says it is the first time it has notified victims this way. About 4,000 devices had displayed the pop-up at the time of reporting.\n## What the BSI did\n- Redirecting Keenadu's command traffic stops its operators from controlling infected devices, updating the malware or pushing extra payloads.\n- The pop-up only alerts the owner; it does not remove the malware. The BSI says no device data is collected, no privacy is breached and it has no remote access.\n- The operation was agreed with Germany's federal data protection commissioner and supported by Deutsche Telekom's security unit.\n## About Keenadu\nKaspersky documented Keenadu earlier in 2026, when it had seen about 13,000 infections. It spreads through tampered firmware images and system apps, mostly on inexpensive tablets from little-known manufacturers, and was also found in Google Play apps with around 300,000 downloads. The most capable variant gives full control of the device, though its operators have mainly used it for advertising fraud. Because it is often added at the factory or along the supply chain, standard antivirus cleanup does not work.\nTwo years ago the BSI took similar action against the BadBox operation, which had infected more than 30,000 Android devices sold in Germany.\n## What to do if you see the warning\n- Stop using the device for anything sensitive.\n- Reinstall clean firmware from a trustworthy manufacturer or from Google if available, or a supported third-party Android build. If no verified clean image exists, return or replace the device.\n- Change passwords for accounts used on the device, using a different, clean device.",
+    "who": "Owners of low-cost Android tablets and other devices from lesser-known makers, especially in Germany.",
+    "todo": "If the BSI warning appears, stop using the device, reflash trusted firmware or replace it, and change passwords from a clean device.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/news/security/germany-sends-android-device-alerts-to-keenadu-malware-victims/"
+      },
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/germany-android-malware-infection"
+      }
+    ]
+  },
+  {
+    "slug": "ftc-google-1-billion-proposed-settlement-gemini-children-under-13-coppa",
+    "date": "2026-12-17",
+    "cat": "Policy & takedowns",
+    "sev": "info",
+    "title": "FTC seeks a record $1 billion from Google over Gemini being switched on for children under 13",
+    "dek": "The FTC says Google turned on Gemini and AI Mode for under-13 accounts without parental consent. A proposed settlement would also require a kids' version and a way to switch it off.",
+    "body": "The US Federal Trade Commission is seeking a $1 billion civil penalty from Google over allegations that it enabled Gemini-powered services for children under 13 without telling parents or getting their consent. The figure would be the largest penalty yet under the Children's Online Privacy Protection Rule (COPPA). The settlement is proposed and the allegations have not been tested in court.\n## The allegations\n- In May 2025 Google made a teen version of Gemini available on under-13 accounts, switched on by default, without specific safeguards or notice to parents, the FTC says.\n- The services include the Gemini chatbot and Gemini-powered AI Mode in Google Search, which the agency says children had no way to turn off.\n- According to the FTC, Google ignored internal warnings and dropped plans for an age-appropriate version, even though internal testing showed the version it shipped would give children information about vaping and sexual encounters.\n## Proposed terms\n- A $1 billion civil penalty.\n- A version of Gemini designed for children under 13.\n- Controls letting parents turn the AI tools on or off for their children's accounts.\n- A non-AI version of Google Search.\n- Deletion of personal information collected from children through Gemini unless consent was obtained.\nGoogle has announced controls it plans to roll out over the coming months, including a Search mode without AI Overviews, AI Mode and Lens, Gemini off by default for schools, and notifications to parents and schools when students use Gemini.\n## Why it matters\nThe case is a signal that regulators will treat default-on AI features as data collection subject to children's privacy law, not just as product design. Schools and families that manage Google accounts for younger children should expect new settings to appear and review them when they do.",
+    "who": "Parents, schools and administrators managing Google accounts for children under 13; companies shipping default-on AI features.",
+    "todo": "Review Gemini and Search AI settings on supervised child and school accounts, and apply new controls as Google rolls them out.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://bleepingcomputer.com/news/security/ftc-seeks-1-billion-google-settlement-over-childrens-gemini-privacy"
+      },
+      {
+        "name": "Security Affairs",
+        "url": "https://securityaffairs.com/205849/laws-and-regulations/google-faces-record-1-billion-penalty-over-gemini-and-childrens-privacy.html"
+      }
+    ]
+  },
+  {
+    "slug": "vodafoneziggo-frontwave-voucher-partner-breach-148000-customers-employees",
+    "date": "2026-12-17",
+    "cat": "Breaches",
+    "sev": "info",
+    "title": "Breach at voucher partner Frontwave exposes about 148,000 VodafoneZiggo customers and staff",
+    "dek": "Names, email addresses, customer numbers and some phone numbers leaked through the Dutch telecom's outside voucher provider. Passwords, addresses and bank details were not affected.",
+    "body": "Dutch telecom operator VodafoneZiggo says personal data on nearly 150,000 customers and employees leaked after hackers breached Frontwave, an outside company it uses to issue vouchers. The incident was first reported by Dutch broadcaster BNR.\n## What was exposed\n- Names and email addresses\n- Some mobile phone numbers\n- Customer numbers and voucher details\nVodafoneZiggo says passwords, bank details and home addresses were not affected. The leak has been closed and the incident reported to the Dutch Data Protection Authority. Frontwave is investigating how the breach happened. All vouchers issued through Frontwave have been suspended for now while the two companies work on a fix.\n## Why it matters\nThe breach is another example of customer data leaking through a small supplier rather than the brand itself, the same pattern behind this month's wave of UK retail breaches through review and marketing platforms. A combination of name, email, phone number and a real customer number is exactly what makes a phishing message or a fake helpdesk call convincing. Customer numbers in particular can help scammers pass basic identity checks.\n## What to do\n- VodafoneZiggo says it is contacting affected customers and staff directly. Treat any other message about vouchers or your account as suspect.\n- Don't share one-time codes, passwords or payment details with anyone who calls claiming to be from VodafoneZiggo; hang up and call the official number.\n- Companies should inventory which suppliers hold customer data for promotions and loyalty programs and limit what they receive.",
+    "who": "About 148,000 VodafoneZiggo customers and employees whose details were held by voucher provider Frontwave.",
+    "todo": "Be wary of calls, texts and emails about VodafoneZiggo vouchers or accounts, and never share codes or passwords with callers.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "DutchReview",
+        "url": "https://dutchreview.com/news/data-leak-following-vodafoneziggo-cyberattack-netherlands-17122026"
+      },
+      {
+        "name": "Techzine",
+        "url": "https://www.techzine.eu/news/security/146620/major-supply-chain-hack-at-dutch-telco-affects-148k-customers-and-employees/"
+      }
+    ]
+  },
+  {
+    "slug": "connecticut-reemployct-breach-66399-filers-bank-details-seven-states-portals-down",
+    "date": "2026-12-16",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Connecticut says attackers took personal and bank data on 66,399 unemployment filers as seven states keep portals down",
+    "dek": "The ReEmployCT breach is the first count of victims in this month's wave of attacks on state unemployment systems. Kansas says attackers used AI to break in.",
+    "body": "Connecticut's Department of Labor says a cyberattack on its ReEmployCT unemployment system exposed personal and banking information for 66,399 past and present filers. It is the first state to publish a victim count in the wave of attacks on state unemployment systems that began earlier this month.\n## Connecticut's update\n- The affected filers make up about 3% of the roughly 2.2 million people in the system, and most are inactive claimants with no open claim.\n- The department says no unemployment funds were stolen.\n- It has not released technical details about how the system was breached, and no group has claimed responsibility.\n## The wider picture\nAt least 17 states have reported incidents involving unemployment systems in December. As of December 17, Connecticut, Kansas, Maine, Maryland, Mississippi, Missouri and Texas still had portals offline or limited, while ten other states that spotted suspicious activity kept theirs running. Kansas said on December 15 that its investigation found attackers used artificial intelligence to gain access to its system. The Social Security Administration has suspended its connections to state unemployment systems, and the Labor Department's inspector general is leading a criminal investigation. Officials have not said whether a single actor is behind all the incidents.\n## Why it matters\nUnemployment systems hold Social Security numbers and direct-deposit bank details, which is what fraudsters need to redirect benefit payments or file claims in someone else's name. Inactive accounts are easy to overlook because their owners rarely sign in.\n## What to do\n- If you have ever filed in Connecticut, watch for a letter from the Department of Labor, review bank statements and consider a credit freeze.\n- Report any unemployment claim you didn't file to your state labor department.\n- States should purge or archive inactive claimant data and require strong authentication on benefit portals.",
+    "who": "Current and former unemployment filers in Connecticut and other affected states.",
+    "todo": "Watch bank accounts, consider a credit freeze, and report any unemployment claim you didn't file.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "BreachNews",
+        "url": "https://breachnews.com/breaches/connecticut-reemployct-data-breach-66399-filers-state-unemployment-cyberattacks/"
+      }
+    ]
+  },
+  {
+    "slug": "hostile-harbor-phishing-kit-microsoft-365-takeover-no-device-authenticator-huntress",
+    "date": "2026-12-15",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "Hostile Harbor phishing kit hijacks Microsoft 365 accounts and plants its own authenticator in about 18 seconds",
+    "dek": "Huntress tied the kit to more than 2,800 account takeovers across 265 organizations. It relays MFA approvals and then registers a code-only authenticator named NO_DEVICE.",
+    "body": "Huntress has documented Hostile Harbor, an adversary-in-the-middle phishing kit that automates the takeover of Microsoft 365 accounts and sets up persistent access within seconds. The company linked it to more than 2,800 successful logins across 286 identities in 265 organizations, and first spotted the activity in September. BleepingComputer reports signs it dates back to February.\n## How an attack unfolds\n- The lure usually comes from a business contact whose mailbox was already compromised: an invoice, e-signature request or shared document.\n- Links pass through trusted services such as SendGrid, Google, Smartsheet and OneDrive, or through a genuine Microsoft sign-in URL tied to an app the attackers registered in their own tenant.\n- The fake sign-in page sits behind Cloudflare Turnstile and filters out researchers and scanners.\n- The password is relayed through a residential proxy in the victim's own city, so location-based checks look normal. When the victim approves the MFA prompt, the session token goes to the attacker.\n- Within about 18 seconds the kit registers its own code-only authenticator, often named NO_DEVICE and sometimes \"iPhone\" or \"iPad\", which survives a password reset. The median follow-on sign-in came after 3.5 minutes.\nAttackers then read mail, create inbox rules named with just dots to hide messages, and reach SharePoint and admin portals. Huntress says its infrastructure overlaps with the RedLogin operation previously reported by Push Security.\n## What to do\n- Move to phishing-resistant MFA such as passkeys, FIDO2 keys or Windows Hello for Business; push and code MFA can be relayed.\n- Protect security-info registration with Conditional Access, restrict user consent to OAuth apps, and require managed devices.\n- Alert on new authenticators, especially NO_DEVICE, registered right after a risky sign-in, and on inbox rules named \".\", \"..\" or \"...\".\n- After a compromise, revoke sessions and tokens, remove unknown authentication methods, reset the password, delete rogue rules and warn contacts who may have received lures.",
+    "who": "Organizations using Microsoft 365 with push or code-based MFA, and their partners and suppliers.",
+    "todo": "Roll out phishing-resistant MFA, lock down security-info registration, and hunt for NO_DEVICE authenticators and dot-named inbox rules.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Huntress",
+        "url": "https://www.huntress.com/blog/hostile-harbor-phishing-kit"
+      },
+      {
+        "name": "BleepingComputer",
+        "url": "https://bleepingcomputer.com/news/security/hostile-harbor-phishing-kit-hijacks-microsoft-365-accounts-in-seconds"
+      }
+    ]
   }
 ]
