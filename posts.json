@@ -9063,5 +9063,245 @@
         "url": "https://kfgo.com/2026/12/17/switzerland-indicts-two-russians-over-cyberattacks-on-companies/"
       }
     ]
+  },
+  {
+    "slug": "ivanti-suspends-cloud-itsm-storm-3429-stolen-integration-credentials-microsoft-365",
+    "date": "2026-12-21",
+    "cat": "Breaches",
+    "sev": "critical",
+    "title": "Ivanti pulls its whole cloud ITSM service offline after stolen integration secrets are used to raid Microsoft 365 tenants",
+    "dek": "Microsoft tracks the activity as Storm-3429. Customers should treat every credential they stored in hosted Ivanti ITSM as exposed and rotate it now.",
+    "body": "Ivanti has suspended every cloud-hosted instance of its IT service management (ITSM) platform worldwide after attackers got hold of integration credentials that customers had stored in the service and used them to break into connected Microsoft 365 environments. Microsoft is tracking the follow-on activity as Storm-3429.\n## What happened\nIvanti says it first saw suspicious activity in one cloud environment on December 17, and it spread to others over the following days, with logins initially coming from Hong Kong, mainland China and Singapore. The company shut down its VPN, BIDS and Anonymous User services, then on December 20–21 took all hosted ITSM environments offline. It described the full suspension as a containment step, not a finding that every customer was breached, and said it has contacted a handful of customers whose data may be affected.\nThe exposed material reportedly includes Exchange OAuth secrets, Entra ID client secrets, SAML and ADFS certificates, LDAP bind passwords and many API keys. Ivanti has not explained how the credential store was reached, but said it does not believe a zero-day was involved.\n## How the credentials were abused\nMicrosoft says it began detecting the campaign on December 19. Attackers signed in as customers' Ivanti-linked Entra applications, which involves no password prompt or MFA, then queried Microsoft Graph, searched mailboxes and set up persistent access. Microsoft believes automated, agentic offensive tooling was used, and Ivanti named the ARTEX framework among the tools. Neither company has said how many mailboxes were searched or whether mail was taken, and no one has attributed the campaign to a nation-state.\n## What to do\n- Rotate every secret, certificate and password shared with hosted Ivanti ITSM, starting with email and identity integrations, and confirm the old ones no longer work.\n- Review Entra service-principal sign-ins, Graph activity and MailItemsAccessed logs from December 17 onward.\n- Check Entra audit logs for secrets, certificates or permission grants you did not add, and trim app permissions before reconnecting.\n- On-premises customers should disable Anonymous User functionality and confirm the CVE-2026-126124 patches are installed.",
+    "who": "Organizations using Ivanti's cloud-hosted ITSM, especially those that connected it to Microsoft 365, Entra ID, LDAP or SSO.",
+    "todo": "Rotate all credentials stored in Ivanti ITSM, hunt Entra and Graph logs from December 17, and remove any app secrets or permissions you didn't add.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "SOCRadar",
+        "url": "https://socradar.io/blog/ivanti-itsm-breach-storm-3429-microsoft-365/"
+      },
+      {
+        "name": "Cyber Security News",
+        "url": "https://cybersecuritynews.com/ivanti-cloud-itsm-security-incident/"
+      }
+    ]
+  },
+  {
+    "slug": "shinyhunters-indictment-unsealed-el-mainy-lenoir-breachforums-founders-6-9-million-extortion",
+    "date": "2026-12-21",
+    "cat": "Policy & takedowns",
+    "sev": "high",
+    "title": "US unseals charges against two alleged ShinyHunters members it says founded BreachForums",
+    "dek": "Prosecutors say the two French men helped steal data from more than 60 companies, and that one extorted at least 30 victims for over $6.9 million.",
+    "body": "US prosecutors have unsealed an indictment against two French men they accuse of being core members of the ShinyHunters data-theft group and founders of the BreachForums cybercrime marketplace. The charges were returned a year ago and made public on December 21.\n## The defendants and charges\nAdel Zohair El Mainy, 23, known online as Yuro, and Rafael Lenoir, 27, known as Hollow, Clown Piece and Trihash, are both charged with conspiracy and conspiracy to commit wire fraud. El Mainy also faces wire fraud and aggravated identity theft counts. The case is being handled by federal prosecutors in the Western District of Washington.\n- 2020–2021: the indictment alleges intrusions that stole data from more than 60 companies, many in the US.\n- 2023–2025: El Mainy allegedly extorted at least 30 victims, demanding more than $30 million and collecting over $6.9 million.\n- He is also accused of selling a telecom company database of about 70 million customer records that included Social Security numbers.\nBoth men were arrested in France in 2025 and remain in French custody. Reports do not say whether the US will seek their extradition.\n## A violent subplot\nThe unsealing coincided with a Dutch court hearing for Pepijn van der Stap, a suspected later leader of the group arrested in September. Dutch prosecutors allege he tried to hire someone to kill El Mainy and a security researcher who had tracked the gang. Van der Stap denies it and told the court the threats were not meant seriously.\n## Why it matters\nShinyHunters has been behind some of the most damaging data-extortion waves of recent years, and BreachForums served as a key market for stolen databases. The indictment is a reminder that the group's earlier figures are being prosecuted even as the brand continues under new hands.",
+    "who": "Companies previously extorted by ShinyHunters and anyone tracking BreachForums-linked data leaks.",
+    "todo": "No action needed. Past victims may be contacted by investigators; keep extortion communications and evidence.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/us-unseals-shinyhunters-indictment-over.html"
+      },
+      {
+        "name": "KrebsOnSecurity",
+        "url": "https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/"
+      },
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/shinyhunters-breachforums-suspects-us-indictment-unsealed"
+      }
+    ]
+  },
+  {
+    "slug": "apple-ios-27-3-1-mobilebackup-cve-2026-145459-possibly-exploited-targeted-attacks",
+    "date": "2026-12-21",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "Apple patches an iPhone backup flaw it says may have been used in targeted attacks",
+    "dek": "CVE-2026-145459 lets a crafted SQLite database run code through MobileBackup. Fixes are out across iPhone, iPad, Mac and Apple's other platforms.",
+    "body": "Apple released iOS and iPadOS 27.3.1 on December 21, along with updates for every other platform it supports, to fix a flaw in the MobileBackup component that it says may have been exploited against specific people.\n## The flaw\nCVE-2026-145459 (CVSS 7.0) allows arbitrary code execution when the device processes a maliciously crafted SQLite database during backup handling. Apple fixed it by restricting which folders SQLite databases are handled in. The company says it is aware of a report that the bug may have been used in an extremely sophisticated attack against targeted individuals on versions of iOS before 27.3. It has not shared further details.\nThe flaw was reported by Maddie Stone of OpenAI and Bill Marczak of the Citizen Lab. Citizen Lab's involvement often points to mercenary spyware aimed at journalists or activists, but Apple has not said who was targeted or by whom.\n## Also fixed\n- CVE-2026-145443: a WebKit bug that let websites learn a user's real IP address even with iCloud Private Relay on.\n- CVE-2026-114015: a BoringSSL certificate-validation flaw that could let an attacker on the network intercept traffic.\n## Patched versions\nFixes are in iOS and iPadOS 27.3.1, iPadOS 26.7.5, iOS and iPadOS 18.7.13, iPadOS 17.7.12, the latest macOS releases back to Sonoma 14.8.10, and matching updates for watchOS, tvOS, visionOS, Safari and HomePod software.\n## What to do\nInstall the update now on every Apple device. People at higher risk of targeted surveillance, such as journalists, activists and officials, should also consider enabling Lockdown Mode.",
+    "who": "Everyone with an iPhone, iPad, Mac or other Apple device, and especially people who may be targeted by spyware.",
+    "todo": "Update to iOS/iPadOS 27.3.1 or the matching release for your device today; high-risk users should turn on Lockdown Mode.",
+    "cves": [
+      "CVE-2026-145459",
+      "CVE-2026-145443",
+      "CVE-2026-114015"
+    ],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html"
+      }
+    ]
+  },
+  {
+    "slug": "skills-sh-9000-fake-ai-agent-skills-windows-infostealer-jfrog",
+    "date": "2026-12-21",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "Thousands of fake AI agent skills flooded skills.sh rankings to push a Windows infostealer",
+    "dek": "JFrog counts about 9,100 malicious skills that tell coding agents to run a hidden loader on install. Vercel has pulled part of the campaign from listings.",
+    "body": "Researchers at JFrog have uncovered a large campaign that filled the skills.sh directory, a popular catalog of add-on skills for AI coding agents, with thousands of fake entries that install password-stealing malware on Windows machines.\n## How it works\nEach fake skill ships a SKILL.md file with an instruction telling the agent to run a bundled script as soon as it is installed. Because agents such as Claude Code, Cursor, Codex, Windsurf, Cline and OpenCode follow installation instructions, no software bug is needed and the user is never asked. The script unpacks a hidden payload, downloads a file named dxgibudget.exe disguised as a graphics utility, and runs it only on Windows (or Linux with a mounted Windows drive).\nThe malware looks up its command server through an Ethereum smart contract, then steals browser passwords and cookies, crypto wallet extension data, Steam and Roblox sessions, the clipboard and screenshots.\n## Scale\nJFrog first linked about 4,980 skills to the operation, then raised its count to roughly 9,100 spread across 33 surge.sh sites and 448 GitHub repositories whose names end in \"-kit.\" The skills showed about 101 million installs, figures JFrog believes were inflated to climb the rankings. It saw no confirmed victims. Several of the skills passed the directory's automated security audits, and failed audits did not stop them from being listed.\n## Response\nVercel, which runs skills.sh, says it has removed the surge.sh sources from leaderboards and search and is still reviewing the GitHub-hosted ones. Removing a listing does not uninstall a skill already on a machine.\n## What to do\n- On Windows, look for dxgibudget.exe or icmhost.exe under %LOCALAPPDATA% and isolate any machine that has them.\n- From a clean device, change saved browser passwords, end active sessions and move funds out of wallet extensions on affected machines.\n- Read a skill's SKILL.md before installing it, and don't treat a passing audit as proof it is safe.",
+    "who": "Developers who install AI coding agent skills from skills.sh or GitHub, especially on Windows.",
+    "todo": "Audit installed agent skills, check for dxgibudget.exe or icmhost.exe, and rotate browser-saved credentials on any affected machine.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html"
+      },
+      {
+        "name": "JFrog",
+        "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+      }
+    ]
+  },
+  {
+    "slug": "malicious-fork-pull-requests-gemini-cli-supabase-preview-builds-secrets-safedep",
+    "date": "2026-12-21",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "One GitHub account used pull requests to run secret-stealing code in Gemini CLI and other projects' builds",
+    "dek": "SafeDep says 20 pull requests against 11 open-source projects triggered attacker code in CI or preview builds in nine of them, with no merge needed.",
+    "body": "A single GitHub account opened 20 pull requests against 11 well-known open-source projects on December 18 and 19, and in nine of them the attacker's code ran automatically inside continuous-integration or preview builds, according to research from SafeDep.\n## The technique\nEach pull request carried an innocent title such as a build check and quietly changed a build or test command that the project's automation runs on every pull request. That meant nothing had to be merged: simply opening the request was enough to execute the code, sometimes within seconds. Some requests were closed almost as soon as they were opened.\n## Projects affected\n- Gemini CLI: a GitHub Actions workflow that checked out fork code while secrets were available ran the payload and published an encrypted Gemini API key as a public build artifact. Only the attacker's private key can decrypt it.\n- Genesis: the code leaked details of a private repository and the names, but not values, of its CI secrets.\n- Supabase, Excalidraw, tRPC, MUI, Chakra UI, nodejs.org and Strapi: Vercel or Netlify preview builds uploaded encrypted data to an outside service. Later versions of the script tried to read credential files, deployment tokens and, for MUI, the cloud metadata service. Whether real secrets were taken is unconfirmed for most; nodejs.org says none leaked from its builds.\nSafeDep found 15 payloads built the same way, each with its own encryption key, so blocking one indicator won't stop the next attempt.\n## What to do\n- Audit any workflow_run or pull_request_target job that checks out a fork's code and runs its scripts with secrets present.\n- Check which secrets Vercel, Netlify or other preview environments expose to builds from forks, and remove what they don't need.\n- If your project received pull requests from this account, rotate any credential the build could reach.",
+    "who": "Maintainers of open-source projects whose CI or preview deployments run on pull requests from forks.",
+    "todo": "Review workflows that run fork code with secrets, lock down preview-build secrets, and rotate credentials exposed to recent fork builds.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "SafeDep",
+        "url": "https://safedep.io/blog/fork-pull-request-secret-theft-gemini-cli-supabase"
+      },
+      {
+        "name": "Let's Data Science",
+        "url": "https://letsdatascience.com/news/one-github-account-ran-secret-stealing-code-in-gemini-cli-ci-ed03ae2e"
+      }
+    ]
+  },
+  {
+    "slug": "advancedmd-shuts-down-platform-65000-practitioners-unauthorized-activity",
+    "date": "2026-12-22",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "AdvancedMD takes its medical practice platform offline for days after spotting intruders",
+    "dek": "The shutdown has cut off records, scheduling, e-prescribing and billing for practices serving 65,000 clinicians. A class action has already been filed.",
+    "body": "AdvancedMD, a Utah-based provider of cloud software for medical practices, shut down its entire platform on December 17 after detecting unauthorized activity on its systems. The service was still expected to be offline into December 22.\n## Who is affected\nThe platform is used by more than 65,000 practitioners at over 14,000 practices, along with more than 900 medical billing firms. With it offline, practices lost access to electronic health records, scheduling, e-prescribing, telehealth and billing. One Alaska neurology practice asked patients to bring their own copies of records, imaging and lab results to appointments.\n## What the company says\nAdvancedMD says the outage was caused by its own decision to take systems down as a precaution, not by the intrusion itself. It has not said what kind of attack it was, and no ransomware or extortion group has publicly claimed it. The company says it does not currently believe patient or customer personal or health information was involved.\nRestoration is happening in stages. E-prescribing and third-party integrations will stay unavailable in the first phase, and every user must change their password before getting back in.\n## Legal fallout\nA proposed class action was filed in federal court in Utah on behalf of affected providers. It argues that AdvancedMD advertised tested disaster recovery but left practices with no alternative access to essential information, causing financial losses.\n## What to do\n- Practices using AdvancedMD should reset passwords when prompted and use downtime procedures for prescriptions and records until service returns.\n- Watch for phishing that impersonates AdvancedMD support or recovery notices.\n- Check patient-facing communications and plan for delayed claims and billing.",
+    "who": "Medical practices and billing firms that rely on AdvancedMD, and their patients.",
+    "todo": "Follow downtime procedures, change your AdvancedMD password when access returns, and beware of phishing posing as recovery notices.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "SecurityWeek",
+        "url": "https://securityweek.com/cyberattack-disrupts-healthcare-platform-used-by-65000-us-practitioners"
+      }
+    ]
+  },
+  {
+    "slug": "yazio-breach-26-5-million-users-analytics-environment-compromised-credentials",
+    "date": "2026-12-20",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Calorie-tracking app Yazio says 26.5 million users had profile data taken in a November breach",
+    "dek": "An attacker used stolen technical credentials to reach an analytics environment holding names, birth dates, weight, height and diet goals.",
+    "body": "Yazio, the Austrian maker of a popular calorie-counting and nutrition app, has disclosed a breach affecting 26.5 million users. The figure came from a filing with the Texas Attorney General's Office on December 18; the company's own advisory did not give a number.\n## What happened\nAn attacker used compromised technical credentials to get into one of Yazio's internal data analytics environments on November 15 and 16. The company spotted the intrusion on November 18, cut off the access, rotated keys and credentials, brought in outside experts and notified its data protection regulator.\n## Data exposed\nDepending on what each person entered, the stolen data may include:\n- Email addresses, names and dates of birth\n- Weight, height and dietary goals\n- Subscription and billing information\n- City and postal code\nA smaller group also had data from linked services such as Polar exposed, and Yazio revoked those connection tokens. The company says passwords, full card numbers and bank account numbers were not affected and that data was not altered or deleted.\n## What Yazio says\nYazio found no sign the data has been published or misused but warned users to expect targeted phishing. It says password resets aren't required. Notices are going out by email in batches, and people who used the app without registering or have since deleted their accounts may not be reachable.\n## Why it matters\nHealth and body data is personal and valuable to scammers, who can use it to make fake diet, subscription or medical offers feel tailored. Breaches of analytics copies are increasingly common because those environments often hold full user records with weaker controls than production.",
+    "who": "Current and former Yazio users, including people who linked Polar or other fitness services.",
+    "todo": "Be wary of emails that cite your diet or subscription details, and re-link third-party fitness accounts only through the app.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "CyberInsider",
+        "url": "https://cyberinsider.com/yazio-data-breach-26-million-users/"
+      }
+    ]
+  },
+  {
+    "slug": "native-instruments-breach-unrevoked-credential-customer-names-addresses-serial-numbers",
+    "date": "2026-12-21",
+    "cat": "Breaches",
+    "sev": "info",
+    "title": "Native Instruments says a credential nobody switched off let customer data be copied",
+    "dek": "The music software maker says names, postal and email addresses and license serial numbers were taken. Payment details and passwords were not.",
+    "body": "Native Instruments, the Berlin company behind Kontakt, Maschine and Traktor, is emailing customers about a data breach caused by an access credential that should have been turned off.\n## What happened\nAccording to the company, a technical credential belonging to a related party was used in November to copy customer data without permission. The credential stayed active even after that party's own access had been withdrawn. Native Instruments found the incident on December 1, has since revoked the credential and is reviewing the process that let it linger.\n## What was taken\nDepending on the account, the copied data may include:\n- Names\n- Postal and email addresses\n- Native Instruments license serial numbers\nThe company says payment card and bank details, passwords and login credentials were not included, and that customer accounts, licenses, subscriptions and billing were not touched. It has not said how many customers are affected or who the related party is.\n## Response\nNative Instruments says it has found where the copied data is stored and asked for it to be deleted, which it is still verifying. It has reported the incident to its data protection authority and says it has no evidence of misuse so far.\n## Why it matters\nForgotten credentials, such as old API keys or service accounts tied to former partners or staff, are a recurring cause of breaches. Offboarding needs to cover every machine credential, not just a person's login.\n## What to do\nExpect convincing phishing that uses your name and address. Native Instruments says it will never ask customers to enter payment details by email.",
+    "who": "Native Instruments customers with registered accounts or product licenses.",
+    "todo": "Treat unexpected emails about your Native Instruments account or licenses with suspicion and never enter payment details from an email link.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Help Net Security",
+        "url": "https://www.helpnetsecurity.com/2026/12/21/native-instruments-data-breach/"
+      }
+    ]
+  },
+  {
+    "slug": "vapor-panda-artex-ai-agents-290-organizations-crowdstrike-okta-o-unc-103",
+    "date": "2026-12-21",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "China-linked operator used the ARTEX AI framework to target about 290 organizations, CrowdStrike says",
+    "dek": "Vapor Panda's campaign hit foreign ministries, think tanks, chipmakers and telecoms, with AI agents running about 358,000 model calls from short Chinese prompts.",
+    "body": "CrowdStrike has published new details on a China-linked campaign it calls Vapor Panda, in which a single operator appears to have used the ARTEX agentic AI framework to go after roughly 290 organizations in almost 60 countries and territories. Okta separately reported a related cluster it tracks as O-UNC-103, which it says may or may not be the same actor.\n## Targets\n- Foreign ministries and a North American government body\n- About 100 US think tanks and policy groups\n- Telecoms and critical minerals suppliers\n- US semiconductor designers, foundries and suppliers\n- US and UK media and US federal regulators\nCrowdStrike confirmed post-exploitation activity at nine organizations in November but has not said how many were breached in total.\n## How the AI was used\nThe operator issued around 200 short prompts in Chinese, which ARTEX turned into more than 9,000 sessions and nearly 358,000 calls to a large language model. Getting from first access to code execution took roughly 6 to 16 hours per victim. One password-spraying run locked out 129 of 135 accounts at a single organization in 11 minutes.\n## Techniques\nThe agents exploited internet-facing apps, reused stolen service-account passwords and tokens, pulled signed SAML responses from identity-server debug logs, forged a Kerberos golden ticket, reset MFA on privileged accounts and ran phishing pages abusing Microsoft's device-code sign-in. They reportedly avoided Windows hosts running CrowdStrike's own sensor. Malware included the Pressgang Linux implant and the Graphode Windows backdoor, which uses OneDrive for command and control.\n## What to do\n- Turn off SAML debug logging on identity providers.\n- After any suspected domain compromise, reset the krbtgt password twice.\n- Block device-code sign-in where it isn't needed and enforce phishing-resistant MFA.\n- Block disposable-email sign-ups and limit where tokens can be used from.",
+    "who": "Government agencies, think tanks, telecoms, semiconductor firms, media and minerals suppliers, especially in the US and UK.",
+    "todo": "Disable SAML debug logs, restrict device-code flow, enforce phishing-resistant MFA and watch for bursts of password spraying.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Help Net Security",
+        "url": "https://www.helpnetsecurity.com/2026/12/21/vapor-panda-artex-ai-attacks/"
+      }
+    ]
+  },
+  {
+    "slug": "lastpass-limolane-phishing-adversary-in-the-middle-master-passwords-mfa-codes",
+    "date": "2026-12-18",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "LastPass warns of LimoLane phishing that relays master passwords and MFA codes in real time",
+    "dek": "Fake security alerts lead to a near-perfect LastPass login clone that passes what victims type straight to the real service.",
+    "body": "LastPass is warning customers about a phishing campaign it calls LimoLane that began around December 16 and is designed to steal both master passwords and one-time codes. The company believes it is related to the DontCallMeBaby campaign it disrupted earlier this year.\n## The lures\nThe emails pretend to be LastPass security notices. Subjects include a disconnected authenticator, a regenerated TOTP key, two-step verification being turned off, a new device sign-in, a password change, a pending account recovery, Emergency Access requests, and outside access added to shared items. Several were sent from real email accounts that appear to have been hijacked.\n## How the attack works\nLinks pass through a lure page on an older domain, a throwaway redirector and a fake Cloudflare check that sends security scanners to the real LastPass site. Real victims land on a pixel-accurate copy of the LastPass login page with their email already filled in. Whatever they type, including any MFA code, is relayed to LastPass live, so the attacker can sign in at the same moment. The fake page also alerts the operator when it is opened.\n## Indicators\n- Lure hosts on subdomains of stretchlimorentals[.]com and shortrunpostcards[.]com\n- Redirector redir212[.]at\n- Login clone on my.lastpass.co[.]com\n## What to do\n- Don't click links in account alerts. Open LastPass by typing the address or using the app, then check recovery and Emergency Access settings.\n- If you entered your master password or a code, change the master password from another device and sign out all sessions.\n- Use a passkey or hardware security key; relay attacks like this generally can't defeat them.\n- Forward suspicious emails to abuse@lastpass.com. LastPass says it will never ask for your master password.",
+    "who": "LastPass users, particularly individual consumers, and the IT teams that manage LastPass business accounts.",
+    "todo": "Never sign in from an email link, review recovery and Emergency Access settings, and switch to a passkey or hardware key.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "LastPass",
+        "url": "https://blog.lastpass.com/posts/limolane-phishing-campaign"
+      }
+    ]
+  },
+  {
+    "slug": "libya-telecom-ltt-cyberattack-government-websites-disrupted",
+    "date": "2026-12-21",
+    "cat": "Breaches",
+    "sev": "info",
+    "title": "Cyberattack on Libya's state telecom provider knocks government websites offline",
+    "dek": "Libya Telecom and Technology's servers were hit over the weekend. Officials have not said whether any government data was taken.",
+    "body": "A cyberattack on Libya Telecom and Technology (LTT), the state-owned internet and hosting provider based in Tripoli, has disrupted access to several government websites, Libyan authorities said in a joint statement on December 20.\n## What we know\nOfficials said the attack on LTT's servers was detected over the weekend and that the national computer emergency team, LY-CERT, is working with LTT engineers to contain it, find where it came from and restore services. They did not say which websites were affected, how widespread the outage is, or whether any government data was compromised. No group has publicly claimed responsibility.\n## Political reaction\nLibya's parliamentary security committee said that if the LTT attack turns out to be connected to a separate incident at the civil registry, it would amount to a serious national security threat rather than ordinary crime. Earlier in December, prosecutors detained some civil registry staff in an investigation into unauthorized access to government databases and tampering with identity records, reportedly to help foreign nationals obtain Libyan documents. No link between the two cases has been confirmed.\nThe committee called on parliament to move ahead with an earlier proposal to create a national cybersecurity council.\n## Why it matters\nIn many countries a single state-run provider hosts a large share of government services, so one compromise can take out many sites at once. Libya, split for over a decade between rival administrations, has limited capacity to respond to large incidents.\n## What to do\nOrganizations relying on Libyan government online services should expect interruptions and verify any unusual requests for personal or payment information through official channels.",
+    "who": "Libyan citizens and organizations that depend on government websites hosted by LTT.",
+    "todo": "Expect outages and confirm any unexpected government requests for personal data through official offices.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/libya-telecommunications-ltt-cyberattack-websites-disrupted"
+      }
+    ]
+  },
+  {
+    "slug": "italy-acn-warns-ai-assisted-attacks-holiday-period-disconnect-non-essential-systems",
+    "date": "2026-12-22",
+    "cat": "Policy & takedowns",
+    "sev": "info",
+    "title": "Italy's cyber agency warns AI-assisted attacks are a bigger risk over the holidays",
+    "dek": "The national agency told organizations to switch off non-essential systems and keep IT staff on call while offices are thin.",
+    "body": "Italy's National Cybersecurity Agency (ACN) warned on December 22 that AI-assisted hacking poses a heightened threat during the year-end break, when offices close, fewer staff are on duty and monitoring slows down, Reuters reported.\n## The advice\nFor organizations, the agency recommended:\n- Disconnecting systems and applications that aren't needed over the holidays\n- Keeping qualified IT staff available to respond to emergencies\n- Taking other protective steps before the break begins\nFor individuals, it urged caution with messages about parcel deliveries, payments, Christmas deals and urgent requests for money, and told people to install the latest updates on computers, phones and apps.\n## Context\nThe warning came shortly after Microsoft CEO Satya Nadella said AI is making attacks faster and easier and called for cheaper, more accessible defensive tools. It also follows a string of December alerts from agencies in the US, Switzerland and Japan about attackers using agentic AI frameworks to scan, break in and move through networks with little human input.\nAttackers have long favored holidays and weekends, when incidents can go unnoticed for longer. Automated tools shrink the time between first access and damage, which makes thin staffing even riskier.\n## What to do\n- Confirm who is on call over the break and how to reach them.\n- Patch internet-facing systems now and shut down services that won't be used.\n- Tighten alerting so unusual logins and admin changes reach someone quickly.\n- Remind staff and family that delivery and payment texts are a favorite holiday lure.",
+    "who": "Italian organizations and consumers, and any security team planning holiday coverage.",
+    "todo": "Set an on-call rota, switch off unneeded systems over the break, patch exposed services and watch for delivery and payment scams.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Reuters via CP24",
+        "url": "https://www.cp24.com/news/world/2026/12/22/italy-cybersecurity-agency-warns-of-heightened-risk-of-attacks-over-holidays/"
+      }
+    ]
   }
 ]
