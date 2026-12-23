@@ -9303,5 +9303,240 @@
         "url": "https://www.cp24.com/news/world/2026/12/22/italy-cybersecurity-agency-warns-of-heightened-risk-of-attacks-over-holidays/"
       }
     ]
+  },
+  {
+    "slug": "cisa-kev-servicenow-apple-mobilebackup-december-25-deadline",
+    "date": "2026-12-22",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "CISA gives federal agencies until Christmas Day to fix exploited ServiceNow and iPhone flaws",
+    "dek": "The ServiceNow AI Platform sandbox escape and Apple's MobileBackup bug both went into the KEV catalog on December 22, with a December 25 deadline.",
+    "body": "CISA added two actively exploited vulnerabilities to its Known Exploited Vulnerabilities (KEV) catalog on December 22, and it gave federal civilian agencies only until December 25 to fix them. Both flaws were already known to have been used in attacks, but the listing makes patching mandatory for agencies under Binding Operational Directive 22-01, and it is a strong signal for everyone else.\n## The two flaws\n- CVE-2026-138442, ServiceNow AI Platform: a critical sandbox escape (CVSS 9.3) caused by unsafe reflection. A remote attacker without a login can break out of the platform's script sandbox and run code. ServiceNow confirmed limited exploitation before its fixes shipped.\n- CVE-2026-145459, Apple iOS and iPadOS: a SQL injection in the MobileBackup component that can lead to code execution through a malicious SQLite database. Apple fixed it in iOS and iPadOS 27.3.1 and said it may have been used against specific individuals.\n## Why the short deadline matters\nKEV deadlines are normally about three weeks. A three-day window over a holiday shows how seriously CISA rates the risk. For ServiceNow, a successful attack gives access to a system that often holds IT tickets, HR cases, credentials and workflows that touch the rest of the business. For iPhones, targeted exploitation usually means spyware aimed at people of interest, such as officials, journalists and activists.\n## What to do\n- Confirm your ServiceNow instances are on a fixed release. Hosted customers should check with ServiceNow that patches were applied, and self-hosted customers should patch now.\n- Review ServiceNow logs for unusual script execution and new admin accounts since mid-December.\n- Update iPhones and iPads to iOS/iPadOS 27.3.1 or later, and use MDM to enforce it on managed devices.\n- High-risk users should consider Lockdown Mode.",
+    "who": "Federal agencies and any organization running ServiceNow or managing iPhones and iPads.",
+    "todo": "Patch ServiceNow AI Platform instances, update Apple devices to iOS/iPadOS 27.3.1 and check ServiceNow logs for odd script runs.",
+    "cves": [
+      "CVE-2026-138442",
+      "CVE-2026-145459"
+    ],
+    "sources": [
+      {
+        "name": "SC Media",
+        "url": "https://scworld.com/brief/cisa-adds-servicenow-and-apple-vulnerabilities-to-known-exploited-catalog"
+      },
+      {
+        "name": "CISA",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+      }
+    ]
+  },
+  {
+    "slug": "w3c-breach-nu-html-checker-flaw-password-hashes-reset",
+    "date": "2026-12-22",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Hacker got into W3C through its public HTML validator and copied account password hashes",
+    "dek": "W3C reset every account password after an attacker spent 32 hours inside its network. A critical Nu HTML Checker flaw let any schema run commands.",
+    "body": "The World Wide Web Consortium (W3C), the body that develops web standards, has reset the passwords of all its accounts after an attacker broke into its network through the public HTML validator and copied the database of hashed passwords.\n## What happened\nAccording to W3C's incident report, the intruder got in on December 19 and was inside for about 32 hours. Using SSH keys and passwords found on the way, including credentials used by configuration and backup systems, the attacker gained read access to many servers, the configuration management system and source code repositories. An alert about an access token W3C had not created led to the discovery, and access was cut the next day.\nThe attacker searched stolen mail for payment, banking and cryptocurrency terms, which W3C reads as a sign of financial motive. W3C says its specifications and published documents were not changed and it has seen no misuse so far. It has not said how many accounts or mailboxes were involved, and no one has been named as responsible.\n## The flaw\nThe way in was a critical bug (CVSS 9.8, advisory GHSA-h42g-x9f9-rgvr, no CVE yet) in the open-source Nu HTML Checker. The checker would fetch and compile any schema a request named, and Schematron schemas could call Java functions through the bundled Saxon library, including one that runs system commands. No login was needed. Version 26.12.22 fixes it by accepting only schemas loaded at startup and dropping Schematron and Saxon.\n## What to do\n- W3C account holders: set a new password, and change it anywhere else you used the same one. Be wary of emails asking for payment or bank details.\n- Anyone running the checker as a web service (the vnu.jar, vnu.war, npm package or Docker image): upgrade to 26.12.22 or later and treat the server as possibly compromised.\n- Rotate every credential the checker's account could read, and check logs for schema or preset values that aren't in your presets file.",
+    "who": "W3C account holders, members and staff, and anyone self-hosting the Nu HTML Checker.",
+    "todo": "Reset your W3C password and any reused ones; upgrade Nu HTML Checker to 26.12.22 and rotate credentials on servers that ran it.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html"
+      },
+      {
+        "name": "W3C",
+        "url": "https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/"
+      },
+      {
+        "name": "GitHub advisory",
+        "url": "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr"
+      }
+    ]
+  },
+  {
+    "slug": "openwrt-uhttpd-ubus-flaw-root-25-12-7",
+    "date": "2026-12-22",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "OpenWrt fixes a 13-year-old web server flaw that can give attackers root on routers",
+    "dek": "A pre-login memory bug in uhttpd, the web server behind OpenWrt's LuCI interface, is rated 9.8. OpenWrt 25.12.7 fixes it; 24.10 and older get no patch.",
+    "body": "OpenWrt, the open-source router firmware used on millions of home and business devices, has fixed a critical flaw in uhttpd, the small web server that runs its LuCI browser interface by default. The bug can be reached before anyone logs in and was shown to give an attacker root access.\n## How it works\nThe problem sits in how uhttpd handles list requests to its /ubus endpoint. A request that names the same object path over and over makes the response grow to a 16 MiB limit. Before the fix, uhttpd didn't check whether adding a nested section had failed, so closing it wrote past the end of a buffer and corrupted memory. At minimum this crashes the web server; the researcher demonstrated root code execution on OpenWrt 25.12.6. The advisory (GHSA-788h-w5m4-j5xv, CVSS 9.8, no CVE assigned yet) says all builds that ship uhttpd-mod-ubus should be treated as exploitable, because the code dates back to 2013.\nThe report came from GitHub user jro-calif and, per the advisory, was submitted with AI assistance. The same release fixes two smaller pre-login uhttpd bugs.\n## Exposure\nOpenWrt's default firewall blocks the web interface from the internet, so attackers usually need to be on the local network or a network allowed to reach the admin page. Devices that expose LuCI to the internet, or sit on shared networks, are at most risk. No attacks had been reported at disclosure.\n## What to do\n- Upgrade to OpenWrt 25.12.7 or later, or install uhttpd package 2026.11.05~93b05e0b or newer if you build your own images.\n- If you can't upgrade now, limit access to the web interface to trusted devices, or stop uhttpd and manage the router over SSH. Changing the admin password does not help, because the bug is reached before login.\n- OpenWrt 24.10 reached end of life in September and will not get this fix. Plan a move to 25.12.",
+    "who": "Owners and admins of routers and gateways running OpenWrt with the LuCI web interface.",
+    "todo": "Upgrade to OpenWrt 25.12.7, restrict access to the web interface, and move off 24.10 or older.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html"
+      }
+    ]
+  },
+  {
+    "slug": "clickdimensions-click-platform-offline-app-secrets-18-tenants-huntress",
+    "date": "2026-12-22",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "ClickDimensions takes its marketing platform offline after stolen app secrets are used on 18 customer tenants",
+    "dek": "Huntress saw an attacker use Click's customer app secrets to get tokens for Microsoft Graph, Dataverse and Azure. Customers are told to remove the secret now.",
+    "body": "Click, the marketing automation company formerly known as ClickDimensions, has taken its service offline while it investigates reports that customers' application secrets were being misused.\n## What Huntress saw\nManaged security provider Huntress said it observed an attacker abusing the application secrets that ClickDimensions customers had issued to the service, across 18 Microsoft 365 or Google Workspace tenants it monitors. With those secrets the attacker requested tokens for Microsoft Dataverse, Azure Resource Manager and Microsoft Graph, which can open up CRM data, cloud resources, mail and files depending on the permissions granted. In one tenant, the attacker also took over the app owner's account, which was protected only by a password, and added six new secrets across three apps to keep access.\nHuntress has revoked the secrets in affected tenants where it saw activity. Click described the shutdown as a precaution while it looks into unusual activity. No one has claimed the attack, and it is not yet known how the secrets were obtained.\nThe incident is the second in a week in which secrets held by a SaaS vendor were used to reach customer Microsoft 365 tenants, after Ivanti took its cloud ITSM service offline.\n## What to do\n- Online customers: delete the client secret tied to the Click app registration in Microsoft Entra ID, and don't give Click a new one until told to.\n- On-premises customers: change the password of the service account used by Click.\n- Review sign-in logs for the Click app and look for new secrets, permissions or accounts you don't recognize.\n- Protect app owner accounts with MFA.\n- Hunt for activity from 38.179.74.0/24, 149.126.93.0/24 and 154.64.155.0/24, and for the user agents Python-urllib/3.12 and python-requests/2.34.2.\n- Expect to re-add permissions for the service user when Click restores service.",
+    "who": "Organizations using Click (ClickDimensions) with Microsoft 365, Dynamics or Google Workspace.",
+    "todo": "Remove the Click app secret in Entra ID or reset the on-prem service account password, and review the app's sign-ins and permissions.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html"
+      }
+    ]
+  },
+  {
+    "slug": "pymilvus-3-0-6-pypi-credential-stealer-release-pipeline",
+    "date": "2026-12-22",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "Attacker used PyMilvus's own release pipeline to push a credential stealer to PyPI",
+    "dek": "PyMilvus 3.0.6 was live for about 30 minutes with code that targeted cloud keys and AI coding tool credentials. A bug stopped it sending data. Pin 3.0.5.",
+    "body": "Version 3.0.6 of PyMilvus, the official Python client for the Milvus vector database maintained by Zilliz, was published to PyPI with a credential stealer inside. It stayed up for about 30 minutes before being removed. Researchers at Aikido, Endor Labs, JFrog, SafeDep, Socket and StepSecurity tracked the incident.\n## How it got there\nThe attacker didn't need to steal a PyPI token. A single commit made under sre-ci-robot, the project's GitHub automation account, added more than 160 lines to pymilvus/__init__.py under the label \"module initialization update.\" The project's normal release workflow, which uses PyPI Trusted Publishing, then built and published the package. A test build, 3.1.0rc122, also went to TestPyPI first.\n## What it did\nThe malicious code ran as soon as a program imported pymilvus. It looked for cloud credentials, source control tokens, environment variables and login material for AI developer tools such as Claude Code, Gemini CLI and OpenCode, and was meant to send them to a server over plain HTTP. SafeDep found that a bug in the file-collection routine crashed the stealer before it could send anything, so the published package likely leaked nothing. That is luck, not a safeguard.\nSafeDep also reported a separate attack in which an account with write access pushed workflows to three Open Interpreter repositories to try to steal 22 release secrets. The short-lived branch names resembled those seen in recent attacks on Redis, Julia and Bex repositories, but researchers say that doesn't prove a shared operator.\n## What to do\n- Search lockfiles, images and environments for pymilvus 3.0.6 and pin to 3.0.5.\n- Rebuild affected environments from clean package caches.\n- If 3.0.6 was installed anywhere with secrets, rotate cloud keys, Git tokens and AI tool credentials anyway.\n- Review the permissions of CI bot accounts and require review before release workflows can publish.",
+    "who": "Python developers and AI teams using PyMilvus, especially in CI or machines holding cloud or AI tool credentials.",
+    "todo": "Pin PyMilvus to 3.0.5, rebuild from clean caches and rotate credentials on any system that installed 3.0.6.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html"
+      }
+    ]
+  },
+  {
+    "slug": "demon-cookies-phishing-kit-microsoft-365-mfa-zerobec",
+    "date": "2026-12-22",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "Demon Cookies phishing kit steals Microsoft 365 sessions even when MFA is on",
+    "dek": "ZeroBEC found a new adversary-in-the-middle kit that lures victims with fake Adobe Sign requests and a bogus browser-made verification code.",
+    "body": "Email security company ZeroBEC has detailed Demon Cookies, a previously unreported adversary-in-the-middle (AitM) phishing kit that takes over Microsoft 365 accounts despite multi-factor authentication. Kits like this sit between the victim and the real Microsoft login page, so they capture the session cookie issued after MFA and reuse it.\n## How the campaign worked\nZeroBEC spotted the campaign on December 11. Victims got what looked like an Adobe Sign request with a \"funding agreement\" PDF and a calendar invite for a payment reminder. Both pointed to the same attacker domain.\n- The victim enters an email address on a fake Adobe page.\n- The page shows a nine-digit \"verification code\" and asks the victim to type it into a pop-up. The code is made in the browser by JavaScript; Microsoft never issued it. It is there to make the process feel official.\n- The victim is then sent to a Microsoft 365 lookalike login that relays credentials and MFA to Microsoft and keeps the session.\nUnlike several recent campaigns, it does not abuse Microsoft's device code flow. ZeroBEC saw two sign-ins to one compromised account almost back to back, the second from a server in France that also hosted the kit's admin panel. Six more panels were found in other countries. The code overlaps with an earlier toolkit called DEBULL, and notes left in it suggest AI helped write it.\n## Related findings\nZeroBEC also described NovaTokens, a phishing service with about 70 panels that lures people with offers of free AI model tokens and a fake Claude sign-up page, then steals Microsoft or Google logins.\n## What to do\n- Use phishing-resistant MFA such as passkeys or FIDO2 keys, which AitM kits can't relay.\n- Use Conditional Access to require compliant devices and block risky sign-ins.\n- Alert on two sign-ins to one account from different countries within minutes.\n- Revoke sessions and reset passwords, not just MFA, after a suspected compromise.",
+    "who": "Microsoft 365 users and admins, especially finance and contracts staff who handle signature requests.",
+    "todo": "Roll out phishing-resistant MFA, enforce device-based Conditional Access and revoke sessions after any suspected phish.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html"
+      }
+    ]
+  },
+  {
+    "slug": "senate-adjourns-without-confirming-cisa-national-cyber-director-nominees",
+    "date": "2026-12-22",
+    "cat": "Policy & takedowns",
+    "sev": "info",
+    "title": "Senate leaves for the year without confirming nominees to lead CISA and the cyber director's office",
+    "dek": "Kirsten Davies and Michael LoSapio were not confirmed before adjournment. With Democrats taking the Senate in January, both posts may stay with acting heads.",
+    "body": "The US Senate adjourned for the year without confirming either of President Trump's nominees for the country's top civilian cyber posts, Cybersecurity Dive reported. That leaves the Office of the National Cyber Director and the Cybersecurity and Infrastructure Security Agency (CISA) under acting leaders as AI-assisted attacks on government systems mount.\n## The nominees\n- Kirsten Davies, nominated as national cyber director, was left out of a large package of nominations that passed on a party-line vote. Jay Clayton has been acting national cyber director since late November.\n- Michael LoSapio, nominated to lead CISA, faces holds from Democratic Sen. Ron Wyden and retiring Republican Sen. Thom Tillis. Nick Andersen is running CISA as acting director.\nBoth nominees drew opposition over their answers at confirmation hearings about the 2020 election and the January 6, 2021 attack on the Capitol. Democrats take control of the Senate in January, and several have said they oppose both picks, so the posts could stay vacant for a long time. The White House did not immediately comment.\n## Why it matters\nThe gap comes during one of the busiest months for federal cyber defense in years, with exploitation of Microsoft's NemesIIS flaw, breaches at the Justice Department and other agencies, and repeated warnings about agentic AI attack tools. Former officials quoted by Cybersecurity Dive said a Senate-confirmed leader carries more weight with agencies, Congress and industry, and warned that coordinated national policy is harder without one. Some suggested nominating people with bipartisan support who could be confirmed quickly.\n## What it means for defenders\nCISA's day-to-day work, including KEV listings, emergency directives and advisories, continues under acting leadership. Organizations that rely on federal guidance should keep following CISA alerts, but should not wait for new national programs before acting.",
+    "who": "US federal agencies, critical infrastructure operators and organizations that rely on CISA guidance.",
+    "todo": "Keep tracking CISA alerts and KEV deadlines as usual; leadership changes don't pause directives already in force.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Cybersecurity Dive",
+        "url": "https://www.cybersecuritydive.com/news/trump-cyber-nominees-senate-white-house-leadership-void/886549/"
+      }
+    ]
+  },
+  {
+    "slug": "orlando-health-cyber-event-systems-phones-down-mychart",
+    "date": "2026-12-21",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Orlando Health hit by a 'cyber event' that knocks out electronic systems, phones and MyChart",
+    "dek": "One of Florida's largest hospital systems is slowing or cancelling some appointments as staff work on paper. It hasn't said whether ransomware is involved.",
+    "body": "Orlando Health, one of Florida's biggest nonprofit hospital systems, said on December 21 that it had \"experienced a cyber event\" and was working to restore affected systems. The disruption reaches electronic systems and phone lines across a network of about two dozen facilities, including Arnold Palmer Hospital for Children and Winnie Palmer Hospital for Women and Babies. The system also runs hospitals in Alabama.\n## The impact so far\n- Some appointments are being slowed or cancelled; the number of affected patients isn't known.\n- The MyChart patient portal was unavailable.\n- Employees told local station WESH that email, virtual meetings and internal communications were down and staff had moved to paper. One said they were told systems had been shut down to protect them after a hack.\nA spokesperson declined to say whether the incident is a ransomware attack, and the hospital has not said whether patient data was accessed. No group has publicly claimed it.\n## Context\nThe incident arrived the same weekend Carnegie Mellon University reported an AI-assisted attack and Duke University restricted access to some services. Hospitals are frequent targets in the holiday period, when staffing is thin, and downtime in clinical systems can delay care. Similar attacks on US health systems have taken weeks to fully recover from.\n## What to do\n- Patients: confirm appointments by calling the provider directly, and bring a list of medications and recent results if you can.\n- Be wary of calls, texts or emails claiming to be from Orlando Health asking for payment or personal details while systems are down. Use known numbers to check.\n- Watch for any later notice about data exposure, and consider a credit freeze if one arrives.\n- Healthcare IT teams: test downtime procedures, check offline backups and review remote access ahead of the holidays.",
+    "who": "Orlando Health patients and staff in Florida and Alabama.",
+    "todo": "Call ahead to confirm appointments, ignore unsolicited payment requests and watch for a data-exposure notice.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "WESH",
+        "url": "https://www.wesh.com/article/orlando-health-cyber-event-system-outage/74757425"
+      },
+      {
+        "name": "NBC News",
+        "url": "https://www.nbcnewyork.com/news/tech/cyberattacks-disrupt-duke-university-carnegie-mellon/6587170/"
+      }
+    ]
+  },
+  {
+    "slug": "carnegie-mellon-ai-assisted-cyberattack-duke-fuqua-access-restricted",
+    "date": "2026-12-21",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Carnegie Mellon contains an 'AI-assisted' cyberattack as Duke restricts access to some sites",
+    "dek": "CMU limited remote access to some services after an attack it called AI-assisted. Duke put its Fuqua business school and online store behind the campus network.",
+    "body": "Two major US universities restricted access to some of their systems over the weekend of December 19–21 after cyberattacks, NBC News reported.\n## Carnegie Mellon\nCarnegie Mellon University in Pittsburgh said it responded on Friday, December 19, to an \"AI-assisted\" cyberattack on its computing systems. It contained the attack and temporarily restricted remote access to certain services so it could assess the impact. CMU said it had found no evidence that institutional or personal data was taken. It is adding safeguards and bringing remote access back in phases. The university has not said who was behind the attack or how AI was used.\n## Duke\nDuke University said cyberattacks over the weekend led it to limit access to the Fuqua School of Business, including sites that are normally public, to people on the university network or its VPN. The Duke Stores website was still down late Sunday. Duke said its IT security teams would restore access when safe. It did not say whether AI was involved or name a culprit, and a campus email noted that attacks tend to rise over the holidays.\n## Context\nThe incidents add to a run of December attacks on US institutions that organizations have described as AI-assisted or AI-driven, including breaches at federal agencies, insurers and state unemployment systems. Universities are attractive targets: they run large, open networks with many public-facing services, and staffing drops over winter break.\n## What to do\n- Students and staff: use only official university channels for updates and be suspicious of emails about password resets or access changes.\n- Turn on MFA and avoid reusing your university password elsewhere.\n- Higher-education IT teams: review internet-facing apps for unpatched flaws, put admin and staff portals behind VPN or SSO, and confirm who is on call over the break.",
+    "who": "Students, faculty and staff at Carnegie Mellon and Duke, and university IT teams.",
+    "todo": "Follow official university updates, watch for password-reset phishing and put staff portals behind VPN or SSO over the break.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "NBC News",
+        "url": "https://www.nbcnewyork.com/news/tech/cyberattacks-disrupt-duke-university-carnegie-mellon/6587170/"
+      }
+    ]
+  },
+  {
+    "slug": "csg-forte-cyberattack-cable-bill-pay-xfinity-spectrum-dish",
+    "date": "2026-12-21",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Cyberattack on payments firm CSG Forte disrupts bill pay for Xfinity, Spectrum and DISH customers",
+    "dek": "Online, phone and card payments and new service activations were hit. CSG says systems are coming back in stages and hasn't said whether data was exposed.",
+    "body": "CSG Forte, the payments arm of billing and customer-care provider CSG, is recovering from a security incident that disrupted bill payments for customers of several big US cable and satellite companies.\n## What happened\nCSG Forte first flagged problems on its status page late on December 16. By the next afternoon it was calling the event a security incident and had brought in outside cybersecurity firms. According to Cord Cutters News, cited by CableTV.com, customers of Xfinity, Spectrum and DISH were most affected. Activations of new service and changes to TV and internet packages were also delayed.\nAs of December 21, CSG still listed as degraded:\n- Online bill pay and secure web payment portals\n- Credit card and ACH bank payments\n- Payments by phone\n- Card terminals and online checkout tools\nOn December 20 CSG said services were \"beginning to come back online in stages,\" with timing depending on client and platform. There is no full recovery date. The company hasn't named the attackers or the method, and hasn't said whether customer data was exposed.\n## Why it matters\nA single payments and billing provider sits behind many household brands. When it goes down, millions of people can't pay bills in the usual way days before the holidays, and scammers are quick to send fake \"payment failed\" messages.\n## What to do\n- If a payment fails, take a screenshot and try again later instead of submitting it repeatedly.\n- Contact your provider through its official app or number about other ways to pay, and ask for late fees to be waived if a due date passes during the outage.\n- Watch bank and card statements for unfamiliar charges.\n- Ignore texts and emails with payment links that claim to fix the problem; go to the provider's site directly.",
+    "who": "Customers of Xfinity, Spectrum, DISH and other businesses that take payments through CSG Forte.",
+    "todo": "Don't resubmit failed payments repeatedly, ask providers to waive late fees, and ignore unsolicited payment links.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "CableTV.com",
+        "url": "https://www.cabletv.com/news/csg-cyberattack-bill-pay"
+      }
+    ]
+  },
+  {
+    "slug": "google-messages-rcs-attachment-zero-click-chain-digregorio",
+    "date": "2026-12-21",
+    "cat": "Vulnerabilities",
+    "sev": "high",
+    "title": "Researcher shows a zero-click attack on Google Messages that started with a single RCS attachment",
+    "dek": "A path traversal in how Google Messages saved RCS attachments could be chained to run code. Google fixed the entry point, but some links in the chain remain.",
+    "body": "Security researcher Gabriele Digregorio has published details of a zero-click exploit chain against Google Messages on Android, in which a crafted RCS message could lead to code running inside the app without the victim tapping anything. Google has fixed the entry point. No attacks in the wild have been reported.\n## How the chain worked\n- Google Messages downloads RCS attachments in the background. A path traversal in how it saved them let a crafted filename escape its folder and write files elsewhere in the app's storage.\n- The attacker used this to plant forged settings files that pointed the app's spam-screening check at attacker-controlled components.\n- A single text from an unknown number then triggered the spam check, which loaded attacker code through a bundled TinyScheme interpreter and a heap memory-corruption bug.\nThe planted files survived crashes and stayed until the app's data was cleared. The exploit wasn't fully reliable, but a failed attempt could simply be retried with another message. It required a working RCS account to send the attachment.\n## Patch status\nDigregorio reported the chain to Google's Mobile Vulnerability Reward Program on September 2; Google accepted it and awarded a $5,000 novelty bonus. Fixes landed through Google Messages app updates, not the monthly Android security bulletin: filenames are now cut to their last component, and the TinyScheme and old TensorFlow Lite component formats are rejected. Google also removed TinyScheme. The researcher says a second path traversal and the memory-corruption bug are still present, though they were only reachable through the fixed entry point. No CVE has been assigned.\n## What to do\n- Update Google Messages from the Play Store and keep automatic app updates on.\n- If you suspect an unpatched phone was targeted, clearing Google Messages' app data removes planted files.\n- Mobile admins should track app versions, not just Android patch levels, since messaging fixes arrive through the Play Store.",
+    "who": "Android users of Google Messages with RCS chat enabled.",
+    "todo": "Update Google Messages from the Play Store and keep app auto-updates on; clear app data if you suspect compromise.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html"
+      }
+    ]
+  },
+  {
+    "slug": "silver-fox-valleyrat-belarus-telegram-phishing-kaspersky",
+    "date": "2026-12-21",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "Suspected Silver Fox hackers turn to Belarus, sending ValleyRAT through Telegram phishing",
+    "dek": "Kaspersky ties the campaign to the China-linked group with medium confidence. Lures arrive as purchase-order ZIPs that sideload the remote-access trojan.",
+    "body": "Kaspersky says a hacking group it believes with medium confidence is Silver Fox, which is linked to China and usually focuses on Asia and Russia, has been targeting users in Belarus with the ValleyRAT remote-access trojan delivered through Telegram. Kaspersky observed the activity in October.\n## The infection chain\n- A Telegram message carries a ZIP file disguised as a purchase order. Inside is a Windows shortcut (LNK) file.\n- Opening it runs hidden PowerShell that downloads and unpacks a second archive.\n- A legitimate program from the Chinese trading software Tonghuashun (chgport.exe) is used to sideload a malicious DLL, which decrypts shellcode and runs it in memory.\n- That shellcode fetches ValleyRAT, while a legitimate VMware Tools binary sideloads another DLL that adds the loader to Windows autorun so it survives reboots.\nValleyRAT, also known as Winos 4.0, can steal data, run commands, take screenshots, load more modules and wipe data from Telegram, QQ and browsers. Kaspersky found nothing tailored to Belarus, suggesting the operators reuse the same tooling across regions. It also saw the same loading method in China without the Telegram lure.\nTelegram is one of the most widely used messaging apps in Belarus, which may explain the choice of delivery channel.\nSeparately, Palo Alto Networks' Unit 42 described a multi-host intrusion in early December that used ISO disk images and likely delivered ValleyRAT, with new features such as staging on the Polygon blockchain and DNS-over-HTTPS. Unit 42 did not tie that activity to Silver Fox.\n## What to do\n- Treat ZIP and LNK files received through messaging apps as dangerous, especially business documents from unknown contacts.\n- Block or alert on PowerShell launched by shortcut files.\n- Watch for signed binaries such as chgport.exe or vmtoolsd.exe running from user folders and loading unexpected DLLs.\n- Check Registry autorun keys for unfamiliar entries.",
+    "who": "Organizations and Telegram users in Belarus, and Windows users targeted with messaging-app lures more broadly.",
+    "todo": "Block LNK and archive attachments from messaging apps, alert on PowerShell from shortcuts and hunt for DLL sideloading.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html"
+      }
+    ]
   }
 ]
