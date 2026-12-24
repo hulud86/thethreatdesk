@@ -9538,5 +9538,307 @@
         "url": "https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html"
       }
     ]
+  },
+  {
+    "slug": "microsoft-unpatched-smb-signing-flaw-aes-gmac-multichannel-cve-2026-126983",
+    "date": "2026-12-23",
+    "cat": "Vulnerabilities",
+    "sev": "high",
+    "title": "Microsoft warns of an unpatched SMB flaw that lets an interceptor forge signed file-sharing traffic",
+    "dek": "CVE-2026-126983 hits Windows 11 and Windows Server 2022/2025 when AES-GMAC signing meets SMB Multichannel. No patch yet, but there are three workarounds.",
+    "body": "Microsoft has published advisory ADV260003 for CVE-2026-126983, a weakness in SMB signing on Windows 11 (23H2 through 26H2) and Windows Server 2022 and 2025, including Server Core. There is no security update yet and Microsoft has not given a date for one.\n## What goes wrong\nSMB signing is meant to stop anyone on the network from tampering with file-sharing traffic. With the AES-GMAC signing algorithm, the one-time value used for each signature is built from the SMB message ID. When a session is bound to an additional connection through SMB Multichannel, message IDs start again but the signing key stays the same, so the same key and nonce get reused. An attacker who can watch the traffic can use two such signatures to recover enough key material to forge valid signatures for the rest of the session. That lets them read, change or delete any files the signed-in user can reach, without having an account on the server.\nMicrosoft scores it 7.4 and says it was publicly disclosed but not exploited, with exploitation less likely. Samba, which shared the same design and rated it 8.1, shipped fixes on December 10 in versions 4.25.3, 4.24.10 and 4.23.14. Updating Samba does not fix Windows, so mixed networks need both.\n## Microsoft's temporary options\n- Require SMB encryption (both ends need SMB 3.0 or later). This is the only option for SMB over RDMA.\n- Remove AES-GMAC from the signing algorithm order so connections fall back to AES-CMAC. This needs a restart and should not be used on RDMA systems.\n- Disable SMB Multichannel, at a performance cost on multi-adapter systems.\nRestricting TCP port 445 to trusted network segments makes interception harder but does not remove the flaw.",
+    "who": "Admins of Windows 11 and Windows Server 2022/2025 file servers and clients, and Samba deployments in mixed networks.",
+    "todo": "Require SMB encryption or drop AES-GMAC signing until Microsoft ships a fix, update Samba, and keep port 445 off untrusted networks.",
+    "cves": [
+      "CVE-2026-126983"
+    ],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html"
+      }
+    ]
+  },
+  {
+    "slug": "cisa-kev-quantum-catdv-zero-days-movable-type-december-26-deadline",
+    "date": "2026-12-23",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "Attackers used two Quantum CatDV zero-days to make admin accounts; CISA also flags Movable Type bugs",
+    "dek": "CISA added four exploited flaws in CatDV Server and Movable Type to its KEV list and gave federal agencies until December 26 to fix them.",
+    "body": "CISA added four vulnerabilities to its Known Exploited Vulnerabilities catalog on December 23: two in Quantum's CatDV Server media asset management software and two in Six Apart's Movable Type publishing platform. Federal civilian agencies must fix them by December 26.\n## CatDV\nQuantum says both CatDV flaws were exploited as zero-days in a confirmed incident at a customer running CatDV Server 10.8.0.\n- CVE-2026-156441 (CVSS 9.1) is missing authentication on a critical function. It lets an unauthenticated remote attacker create user accounts, including administrators.\n- CVE-2026-156442 (CVSS 7.7) is a SQL injection that needs a highly privileged account.\nThe attackers created admin accounts, logged in with them and then abused CatDV's reporting feature to write files to the server. Quantum has found no evidence of data being deleted or corrupted, but says the access could allow commands to be run, credentials to be taken and settings to be changed. It saw the attack in one customer environment. The fix is CatDV Server 10.8.1, and Quantum advises taking servers offline until they are patched.\n## Movable Type\nJapan's JVN reported in-the-wild attacks on two Movable Type flaws, without details.\n- CVE-2026-125615 (CVSS v4 9.3) is an OS command injection in the installation wizard, mt-wizard.cgi, fixed in 9.3.2, 9.0.12 and 8.8.8.\n- CVE-2026-144980 (CVSS v4 8.7) lets unauthenticated attackers pull sensitive information from Data API list endpoints, fixed in 9.3.3, 9.0.13 and 8.8.9.\nIf you cannot patch, delete mt-wizard.cgi (it is only needed during installation), disable the Data API if you don't use it and limit the admin panel to trusted IP addresses. PowerCMS, which is built on Movable Type, says it is affected too.",
+    "who": "Organizations running Quantum CatDV Server or Movable Type, Movable Type Advanced or PowerCMS, and US federal agencies.",
+    "todo": "Upgrade CatDV to 10.8.1 (offline until then) and Movable Type to 9.3.3, 9.0.13 or 8.8.9; delete mt-wizard.cgi and review admin accounts.",
+    "cves": [
+      "CVE-2026-156441",
+      "CVE-2026-156442",
+      "CVE-2026-125615",
+      "CVE-2026-144980"
+    ],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html"
+      },
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/"
+      }
+    ]
+  },
+  {
+    "slug": "trellix-hx-zero-day-attacks-cve-2026-13403-ssrf-auth-bypass",
+    "date": "2026-12-23",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "Trellix HX endpoint security appliances hit by zero-day attacks before patches went out",
+    "dek": "Trellix confirmed exploitation of its HX appliances on December 5. Three critical flaws allow unauthenticated command execution, file upload and data exposure.",
+    "body": "Trellix has patched three critical vulnerabilities in its HX appliances, the endpoint security platform security teams use to monitor machines and investigate incidents, after several customers reported attacks. Trellix confirmed zero-day exploitation on December 5, and Canada's Cyber Centre issued a warning on December 23.\n## The flaws\n- CVE-2026-13403, a server-side request forgery bug that can lead to unauthenticated remote command execution.\n- CVE-2026-107105, an authentication bypass that allows arbitrary file uploads.\n- CVE-2026-107101, an authentication bypass that can expose restricted information.\nTrellix says the attack works remotely, without logging in, against HX appliances reachable from the internet. Its wording suggests only one of the bugs was used as a zero-day, but it hasn't said which. The Dutch NCSC said on December 15 that multiple flaws had been exploited, and ENISA has added all three to its exploited-vulnerabilities list. CISA had not listed them as of December 23.\n## Timeline\nTrellix released a first patch and alerted customers on December 7, began pushing automatic updates to appliances on December 12 and published its advisory on December 14. Separate patches for two other bugs in its NX, EX, FX, AX, VX and CMS appliances were found in internal testing and have not been exploited.\nTrellix hasn't said who is behind the attacks, what they wanted or how many customers were hit. It disclosed a breach of a source code repository in May but says there is no evidence linking that to these attacks.\n## What to do\n- Confirm every HX appliance actually received the update rather than assuming the automatic push worked.\n- Ask Trellix for its indicators of compromise and check appliances for malicious code.\n- Take HX management interfaces off the open internet where possible.",
+    "who": "Organizations running Trellix HX appliances, especially ones exposed to the internet.",
+    "todo": "Verify HX appliances are on the patched build, request Trellix's IoCs and hunt for compromise, and restrict internet access to the appliances.",
+    "cves": [
+      "CVE-2026-13403",
+      "CVE-2026-107105",
+      "CVE-2026-107101"
+    ],
+    "sources": [
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/"
+      }
+    ]
+  },
+  {
+    "slug": "mongodb-ops-manager-cve-2026-155101-unicode-password-reset-global-owner",
+    "date": "2026-12-22",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "Critical MongoDB Ops Manager bug lets anyone reset the Global Owner's password with a lookalike username",
+    "dek": "CVE-2026-155101 abuses Unicode case handling in password reset on installs with self-registration, the default. Fixed in 8.0.29 and 9.0.3; a public PoC exists.",
+    "body": "MongoDB has disclosed CVE-2026-155101, a critical flaw in Ops Manager, the on-premises console for running MongoDB deployments. It lets an unauthenticated attacker set the password of another local console account, including the Global Owner, the most powerful role. It is rated 9.8 under CVSS 3.1 and 9.3 under CVSS 4.0.\n## How it works\nThe password reset feature handles uppercase and lowercase Unicode characters inconsistently. An attacker can register a \"case-fold twin\" account whose name matches an existing user once case is normalized, then use the reset flow to take over the real account. It needs self-registration to be enabled, which MongoDB says is the default. These are Ops Manager console accounts, not database users, but the Global Owner can read and change data across every organization and project and can lock out the real owner.\n## Versions and status\nBuilds before 8.0.29 and 9.0.3 are affected. The fixed releases came out on December 3, but MongoDB's alert and CVE record initially did not name them; the record was corrected on December 24. MongoDB says it found the bug through its own security program.\nCISA's assessment says there is no known exploitation but that attacks could be automated. Proof-of-concept code has since been posted publicly, though no attacks have been reported.\n## What to do\n- Upgrade to 8.0.29 or 9.0.3.\n- Set mms.user.invitationOnly to true if open sign-up isn't needed. This reduces exposure but is not a fix.\n- Review the audit log for PASSWORD_RESET_EMAIL_SENT_AUDIT, PASSWORD_RESET_AUDIT and PASSWORD_UPDATED_AUDIT events alongside sign-in records.\n- Look for recently created accounts whose names closely resemble existing users.",
+    "who": "Organizations running self-managed MongoDB Ops Manager 8.x or 9.x.",
+    "todo": "Upgrade Ops Manager to 8.0.29 or 9.0.3, turn off open self-registration and audit recent password resets and lookalike accounts.",
+    "cves": [
+      "CVE-2026-155101"
+    ],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html"
+      }
+    ]
+  },
+  {
+    "slug": "grafana-sql-expressions-cve-2026-142621-viewer-code-execution",
+    "date": "2026-12-22",
+    "cat": "Vulnerabilities",
+    "sev": "high",
+    "title": "Grafana patches a critical SQL Expressions bug that a Viewer could use to crash or take over the server",
+    "dek": "CVE-2026-142621 (CVSS 9.2) is a race condition reachable by Viewer-role users, and by anonymous visitors on some setups. It is on by default in Grafana 13.1.0.",
+    "body": "Grafana Labs has fixed CVE-2026-142621, a critical race condition in SQL Expressions, a feature that runs SQL on the Grafana server against the results of data source queries. A crafted expression using a recursive common table expression inside a grouped query can corrupt memory and crash Grafana, and Grafana's advisory says it could be used to run code as the Grafana process. It is rated 9.2. OpenAI is credited with reporting it. There is no public demonstration of code execution and no known exploitation.\n## Who can reach it\n- Any user with the Viewer role, since Viewers can query data sources.\n- Anonymous visitors, on instances that give anonymous users the Viewer role.\n- Enterprise data source permissions can narrow who is able to query. Shared public dashboard links do not give arbitrary query access.\nSQL Expressions is on by default in Grafana 13.1.0. In earlier versions it is only exposed if the sqlExpressions feature toggle has been turned on. The Hacker News notes the CVE record's version list is incomplete, so an absent version should not be read as safe.\n## Fixes\nFixed builds are out for six release lines, each naming the CVE in its release notes. The 12.1, 12.2 and 12.3 lines are past end of support and need to be upgraded. The same releases fix eight other bugs, including an XSS in Explore's node graph view (CVE-2026-130389) and an Editor-to-dashboard-Admin escalation (CVE-2026-130388).\n## What to do\n- Upgrade to a fixed build for your release line.\n- If you can't yet, set sqlExpressions = false under [feature_toggles], after checking whether panels, alerts or recording rules depend on it.\n- Remove the Viewer role from anonymous access unless you need it.\n- Managed Grafana users should confirm fix status with their provider.",
+    "who": "Grafana administrators, especially on 13.1.0 or with SQL Expressions enabled and anonymous Viewer access.",
+    "todo": "Upgrade Grafana to a fixed build, or disable the sqlExpressions toggle, and remove anonymous Viewer access.",
+    "cves": [
+      "CVE-2026-142621",
+      "CVE-2026-130389",
+      "CVE-2026-130388"
+    ],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/grafana-patches-critical-sql.html"
+      }
+    ]
+  },
+  {
+    "slug": "ai-pentestcode-agent-hijacks-five-game-download-sites-windows-malware-censys",
+    "date": "2026-12-23",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "Attacker used an AI pentest agent to hijack five game and software download sites and swap in malware",
+    "dek": "Censys found a Russian-speaking operator directing the open-source PentestCode framework against 36 domains, replacing downloads on Vimm's Lair, MyRealGames and others.",
+    "body": "Researchers at Censys say a Russian-speaking operator used PentestCode, an open-source multi-agent AI penetration-testing framework, to break into download sites and replace legitimate files with a Windows remote-access bot. The operator gave the agent short instructions in Russian, and its goal record was to swap download links so visitors got the attacker's installer. Censys found the activity after discovering more than 3,060 exposed files, including agent logs, task records, scripts and malware, on the attacker's server.\n## The sites\nOf 36 domains targeted, five had their downloads replaced:\n- Vimm's Lair, where SQL injection and a 7-Zip option injection let the agent replace 59 game archives and add a script to 129,444 pages, plus database triggers to restore its changes.\n- MyRealGames, where an admin authorization bypass and a web shell led to 508 replaced executables.\n- Ziperto and ETS2World, both reached through the WP Rocket WordPress plugin, including CVE-2026-125812.\n- Windows10Download, which accepted unauthenticated software listing files and had 13,442 listings redirected.\nThe agent also copied user tables and password hashes from SoftDeluxe and MemuPlay, the latter through an old Page View Count plugin flaw (CVE-2022-0434).\n## The malware\nVictims received a loader named setup-instaler.exe or Installer-setup.exe dressed up with a ZIP-style name matching the game. It adds Microsoft Defender exclusions, checks for antivirus and virtual machines, tries to escalate privileges and marks itself as a critical process so killing it crashes Windows. It takes commands from domains including msicenterservice[.]com and mops[.]to.\nCensys sees this as another example of agent-driven offensive tooling lowering the bar for intrusions, alongside the ARTEX framework.\n## What to do\n- Site owners: patch WordPress plugins, especially WP Rocket, and audit download links and database triggers.\n- Users: get software from the publisher's own site and don't run executables whose names don't match what you downloaded.",
+    "who": "People who download games or software from third-party sites, and operators of WordPress and download portals.",
+    "todo": "Patch WP Rocket and other plugins, check download links for tampering, and block the listed C2 domains.",
+    "cves": [
+      "CVE-2026-125812",
+      "CVE-2022-0434"
+    ],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html"
+      }
+    ]
+  },
+  {
+    "slug": "darksword-iphone-exploit-khaleej-times-news-sites-iverify",
+    "date": "2026-12-23",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "Khaleej Times and eight other news sites quietly served the DarkSword iPhone exploit kit",
+    "dek": "iVerify says injected code sent Safari visitors on older iOS 18 builds to an exploit chain that steals keychain data, messages and crypto wallets.",
+    "body": "Mobile security firm iVerify says a cluster of nine news sites in the UAE, Turkey, Argentina, Venezuela, Nigeria and Georgia were rigged to deliver iPhone exploits to their readers. The best known is Khaleej Times, a major English-language Gulf newspaper, where injected code sat in all 37 of its CDN-hosted JavaScript files from November 28 to December 10. The other sites were first seen serving it between December 2 and 7, and the code was gone from all of them by December 12. A school network's homepage was also affected.\n## How it worked\nThe injected code loaded a hidden iframe that sent visitors to a router, which picked an exploit based on their iOS version. Devices on iOS 18.1.1, 18.4.0 to 18.6.2 and 18.7.0 to 18.7.2 got DarkSword, a known exploit chain that moves from Safari through the GPU process and media daemon to the kernel. Older devices were sent toward the Coruna kit, but only a decoy page was seen. iOS 26 and later were not targeted, and attacks appeared to work reliably only in Safari.\nThe operators didn't build the exploits themselves. They added a script that redirected the kits' reporting to their own server.\n## What it steals\nThe DarkSword payload goes after iCloud Keychain, SMS, iMessage, WhatsApp and Telegram messages, Mail, Notes, contacts, call and location history, Safari cookies, Wi-Fi passwords, iCloud Drive files and crypto wallets such as OKX, Bitget and Solflare. Kaspersky separately documented a variant that also takes over Instagram and Telegram accounts.\niVerify assesses with moderate confidence that a financially motivated, mainly Chinese-speaking group with several affiliates is behind it.\n## What to do\n- Update iPhones and iPads to the latest iOS. People at higher risk should turn on Lockdown Mode.\n- Site owners should check templates, themes and plugins for injected loaders, find how attackers got in and reset admin passwords.",
+    "who": "iPhone and iPad users still on iOS 18.7.2 or earlier, and operators of news and media websites.",
+    "todo": "Update to the latest iOS, use Lockdown Mode if you are at higher risk, and audit website JavaScript for injected iframes.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html"
+      }
+    ]
+  },
+  {
+    "slug": "redis-confirms-stolen-credentials-used-unauthorized-access-follow-up",
+    "date": "2026-12-22",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Redis says credentials stolen in its CI breach were used to get in elsewhere, and attempts continue",
+    "dek": "In an update, Redis says it has found and restricted access gained with some exposed credentials. It still hasn't said which systems they unlocked.",
+    "body": "Redis has updated its account of the breach of its development systems, first disclosed last week. In a statement dated December 22, the company says credentials exposed in the incident have been used to gain unauthorized access, and that attempts to use them are still going on. Redis says it has found and restricted the access gained with some of those credentials, is checking that the affected credentials and sessions no longer work, and has not identified any more affected customers.\nIt has not said which systems the credentials opened, when that access began or who is responsible.\n## Recap of the breach\n- On December 13 an attacker used a compromised access key to read credentials stored in a service that handles software test results.\n- On December 14 the attacker used stolen GitHub tokens to plant malicious workflows in Redis repositories. Those that ran in internal repositories exposed a limited number of credentials.\n- The attacker took 8.4 MB of backup data from 26 entry-level customer databases bought through third-party services. Redis says it has contacted all of those owners.\nRedis still says it found no access to the systems that run customer databases and no impact on production databases. A review of its releases found that no published software was changed.\nOn Monday Redis also detected and blocked automated password-guessing against Redis Cloud sign-in. It found no account taken over that way and has not linked the attempts to the intruder.\n## What customers should do\n- If you install Redis Open Source from packages.redis.io, remove the old signing key and add the replacement before your next install or update.\n- Turn on MFA or single sign-on for Redis Cloud accounts and use a unique password.\n- Earlier advice to pin versions released before December 14 no longer applies, and no reinstall is needed.",
+    "who": "Redis Cloud customers and anyone installing Redis Open Source from packages.redis.io.",
+    "todo": "Replace the packages.redis.io signing key, enable MFA or SSO on Redis Cloud and watch for Redis notices.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html"
+      }
+    ]
+  },
+  {
+    "slug": "scylladb-cloud-breach-jenkins-ssrf-11-customers-attacker-returned",
+    "date": "2026-12-23",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "ScyllaDB Cloud intruder read data from 11 customers' clusters and got back in with 'deleted' credentials",
+    "dek": "An SSRF bug in an internal Jenkins status tool leaked an admin token. After containment, the attacker returned using AWS credentials ScyllaDB had removed but not revoked.",
+    "body": "ScyllaDB says an attacker broke into Scylla Cloud, its managed database service, and read data from clusters belonging to 11 customers, all of whom have been notified. A forensic report by NebuSec has been published, and the incident was marked resolved on Monday, December 21. ScyllaDB has reported it to the FBI and Israel's National Cyber Directorate. Self-hosted ScyllaDB installations are not affected.\n## How it happened\n- An internet-facing internal tool for viewing Jenkins build status had a server-side request forgery flaw. The attacker used it to make the tool send its Jenkins administrator token to an attacker server.\n- With that token, the attacker used the Jenkins script console to decrypt stored credentials in bulk, including database passwords, cloud role credentials, production configuration and a login-provider key.\n- About 17 hours after getting in, the attacker used a production access key to reach the control plane, added firewall rules letting its servers connect to customer clusters and read data. Network data showed some leaving a small number of clusters.\n- Through cross-account roles it also opened sessions in AWS accounts that customers own, and tampered with test branches and a pull request, which were stopped before release.\nScyllaDB found no sign data was changed or deleted. After containment on Friday and Saturday, the attacker came back using credentials ScyllaDB had deleted from Jenkins but that the issuing services still accepted. The company then restricted which identities could use the affected AWS roles.\n## What customers should do\n- Change passwords for every database user, and delete a scylla_user account or other roles you didn't create.\n- Remove unknown allow-list entries and firewall rules for 43.250.54[.]169 and 43.250.54[.]165.\n- If Scylla Cloud runs in your own cloud account, review CloudTrail for ScyllaCloud role activity from December 16 onward. ScyllaDB's suggested window ends December 18, before the attacker's return, so look later too.\n- Rotate any cloud credentials configured in Scylla Cloud.",
+    "who": "Scylla Cloud customers, especially those running it in their own AWS accounts.",
+    "todo": "Rotate database and cloud credentials, remove unknown users and firewall rules, and check CloudTrail from December 16 onward.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html"
+      }
+    ]
+  },
+  {
+    "slug": "dicker-data-microsoft-csp-breach-62-tenancies-temporary-access-pass-gdap",
+    "date": "2026-12-22",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Intruder used Dicker Data's Microsoft partner access to reach 62 customer tenancies",
+    "dek": "The Australian distributor says stolen credentials and Temporary Access Passes got past MFA. Customers on Entra ID Free must export logs before they expire.",
+    "body": "Dicker Data, a large Australian technology distributor, says an intruder got into the environments it uses to manage Microsoft cloud services for resellers and then used that access to reach customer tenancies on December 19 and 20. Its latest statement lists 62 targeted Microsoft tenancies across 53 partners, up from 57 tenancies and 48 partners in earlier reporting. Dicker Data says \"several\" were actually accessed and that it has found no evidence of data theft so far.\n## How the attack worked\n- The intruder signed in to Dicker Data's Cloud Solution Provider management environments with stolen credentials.\n- It got past enforced multi-factor authentication using Temporary Access Passes, which Entra ID accepts as a strong sign-in method.\n- It then used the distributor's delegated admin access to create accounts, grant admin rights and reset passwords inside customer tenancies.\nDicker Data says it has removed the intruder's access, revoked sessions, rotated credentials, temporarily disabled creating Temporary Access Passes, restricted admin access to approved locations and begun removing default GDAP privileges from partner tenancies. It says its internal systems, billing platform and website were not accessed. That cleanup does not remove anything an attacker may have left inside a customer tenancy, so customers need to check their own.\n## What affected organizations should do\n- Export sign-in and audit logs now. Entra ID Free keeps them for only seven days, so evidence from December 19 starts expiring on December 26.\n- Look for accounts or apps with names beginning \"zz\", \"zed\" or \"gdapops\", unexpected role or authentication-method changes and new app credentials.\n- If you find something, disable rather than delete it, revoke sessions, reset admin passwords and get incident response help.\n- Review partner relationships in the Microsoft 365 admin center, remove partner roles you don't need and turn off Temporary Access Passes if unused.\n- Be wary of messages about the breach asking you to sign in or share codes.",
+    "who": "Microsoft 365 customers whose reseller buys through Dicker Data, and Microsoft CSP partners generally.",
+    "todo": "Export Entra logs before they expire, hunt for new admin accounts and apps, and trim partner GDAP roles.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/"
+      },
+      {
+        "name": "Windows Forum",
+        "url": "https://windowsforum.com/news/dicker-data-breach-62-microsoft-tenancies-targeted-as-entra-logs-near-expiry.458070/"
+      }
+    ]
+  },
+  {
+    "slug": "omaha-douglas-county-inc-ransomware-resident-data-extortion",
+    "date": "2026-12-23",
+    "cat": "Ransomware",
+    "sev": "critical",
+    "title": "Omaha confirms ransomware attack as the INC gang threatens to leak residents' data",
+    "dek": "Omaha and Douglas County say a ransomware group stole data in an attack that took down government networks and police systems on December 13.",
+    "body": "The city of Omaha, Nebraska, and surrounding Douglas County have confirmed they are dealing with a ransomware attack and that data was stolen. Mayor John Ewing Jr. and county board chairman Roger Garcia said in a joint statement on December 23 that they are working with the FBI. The attack surfaced on December 13. Officials have not said what data was taken, and forensic work is continuing. The Record reports the city has roughly 488,000 residents, with about 150,000 more in the rest of the county.\nThe INC ransomware group claimed the attack on the evening of December 22 and threatened to publish the data if an undisclosed ransom isn't paid within six days.\n## Impact\n- Government internet and phone networks were taken down, along with police department systems.\n- Public buildings have reopened, but services remain limited. Many city websites are back online.\n- 911 is working. Non-emergency calls need a different number.\n- Ahead of tax season, residents and businesses have to download forms from the city website and mail or hand-deliver them.\nINC has previously been linked to attacks on the Pennsylvania Attorney General's office, Yamaha Motor, Xerox and the State Bar of Texas, and claimed an attack on Accenture earlier this month.\n## Wider context\nThe Omaha attack comes as states deal with a separate wave of attacks on unemployment insurance systems that began December 7. Kansas became the third state to declare an emergency, after Missouri and Maryland, and says data including Social Security numbers was taken from people who filed claims between July 2018 and December 2026. Its order says more than 30 states were hit.\n## What residents should do\n- Be cautious of calls, texts or emails claiming to be from the city or county, especially ones asking for payment or personal details.\n- Consider a credit freeze and watch for notification letters once the city knows what was taken.",
+    "who": "Residents, businesses and employees of Omaha and Douglas County, Nebraska.",
+    "todo": "Watch for official breach notices, treat unexpected city or county messages as suspicious, and consider a credit freeze.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/omaha-cyberattack-ransomware-nebraska"
+      }
+    ]
+  },
+  {
+    "slug": "guitar-center-breach-4-3-million-payment-cards-legacy-server",
+    "date": "2026-12-22",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Guitar Center says 4.3 million online shoppers' card data was stolen through a legacy server",
+    "dek": "Attackers used an API key in an old cloud app and a flaw in an exposed legacy server to reach order records from 2015 to Black Friday, plus the key to decrypt them.",
+    "body": "Guitar Center, the largest US musical instrument retailer, has notified more than 4.3 million people that their payment card details were stolen from its online store systems. Oregon officials put the number at 4,372,397. The attack happened on November 27, Black Friday, and the company worked out how the attackers got in by December 5.\n## How it happened\nAccording to Guitar Center's notices:\n- The attackers used an API key embedded in a legacy cloud application to reach an internal search component.\n- They exploited a vulnerability in a legacy server that could be reached from the internet to get into the e-commerce transaction database.\n- They copied data out and also obtained the encryption key that unlocked the stored card numbers.\nThis was not a skimmer on the checkout page. The stolen file covers online orders from 2015 through November 27, 2026.\n## What was taken\nCard numbers, expiration dates, names, postal and email addresses and phone numbers. Card security codes were not in the files. Many of the cards appear to have expired; about 87% of affected Iowa residents had only expired cards in the data.\nGuitar Center says it took the vulnerable proxy server offline, rotated credentials, shut down other unused legacy components, removed sensitive records from logs and took some development and test environments off the internet. It told the FBI, its payment processor and the card brands, so banks can monitor or reissue cards. No group has claimed the attack.\n## What to do\n- Check card statements for unfamiliar charges and accept replacement cards if your bank sends them.\n- Expect phishing that uses your name, address and order history, and don't respond to unexpected \"Guitar Center\" messages asking for card details.\n- For companies, this is a reminder that forgotten legacy servers and embedded API keys are common ways in.",
+    "who": "Anyone who bought from Guitar Center online between 2015 and November 27, 2026.",
+    "todo": "Review card statements, replace cards if your bank asks, and be wary of phishing that references Guitar Center orders.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach"
+      }
+    ]
+  },
+  {
+    "slug": "sompo-vendor-breach-scala-i-entry-27-57-million-records",
+    "date": "2026-12-23",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Breach at survey vendor puts up to 27.57 million Sompo insurance records at risk",
+    "dek": "Hackers spent about 15 hours in servers hosting Scala Communications' i-entry survey system. Policyholder contact details, policy numbers and some health-related answers were exposed.",
+    "body": "Japanese insurer Sompo says up to about 27.57 million records may be affected by a breach at Scala Communications, a third-party vendor that runs the i-entry customer survey system. Attackers got into the servers hosting i-entry on December 4 and had access for roughly 15 hours. Sompo says its own systems were not breached and that it is still matching the data against its internal records, so the final count may change.\n## What was exposed\n- Up to 16.3 million records with names, contact details and policy numbers of policyholders and insured people, of which 11.62 million also include dates of birth.\n- About 960,000 free-text survey answers that may contain health-related information.\n- Up to 9.7 million records that can't be tied to a person without Sompo's internal database.\n- For current and former employees of Sompo group companies: names, email addresses, survey responses and employee IDs.\nSompo says bank account details, credit card numbers and national ID numbers were not involved. It has no evidence the data has been published or misused, and plans to notify affected people directly once the investigation ends. The company says this is separate from an October incident involving Scala's i-ask service.\n## What to do\n- Sompo customers in Japan should expect targeted phishing that uses real policy numbers and contact details.\n- Don't share passwords or payment details in response to unexpected messages or calls about your policy; contact Sompo through its official channels instead.\n- Organizations should check what customer data survey and marketing vendors keep, and for how long.",
+    "who": "Sompo group policyholders, insured persons and employees in Japan.",
+    "todo": "Watch for Sompo's notification, be wary of messages quoting your policy number, and verify any contact through official channels.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/vendor-breach-puts-up-to-27-57-million-sompo-records-at-risk/"
+      }
+    ]
+  },
+  {
+    "slug": "erkapharm-russian-pharmacy-chains-shut-suspected-cyberattack",
+    "date": "2026-12-22",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Four Russian pharmacy chains owned by Erkapharm shut down after a suspected cyberattack",
+    "dek": "Stores, websites and apps for Doctor Stoletov, Samson-Pharma, Ozerki and Superapteka went down in Moscow and St. Petersburg. The company cites only 'technical problems'.",
+    "body": "Four pharmacy chains owned by Erkapharm Group, one of Russia's five largest pharmacy operators, suspended operations starting December 22 after what sources close to the company described to Russian outlet Vademecum as a cyberattack. The affected chains are Doctor Stoletov, Samson-Pharma, Ozerki and Superapteka.\n## What is known\n- The disruption was first reported on the morning of Monday, December 22, in St. Petersburg, and also hit Moscow.\n- Pharmacies stopped serving customers, and the chains' websites, mobile apps and customer support went offline, as did Erkapharm's corporate site. Online medicine orders failed.\n- The sites were still down on Tuesday, and no restoration date has been given. Meduza reported more than 1,000 pharmacies were affected as the shutdown went into a second day.\nErkapharm has not confirmed a cyberattack. The four chains posted identical notices saying their sites, apps and pharmacies were temporarily suspended because of technical issues and that specialists were working to restore services. No group has claimed responsibility, and it is not known whether ransomware was involved.\nErkapharm runs more than 1,100 stores, employs over 8,500 people and serves more than 7 million customers a month. Vademecum initially also reported problems at Tabletka.ru, but that company denied any attack and said its website outage was planned maintenance.\n## Context\nThis is the second major disruption to Russian pharmacies in under 18 months. In July 2025 a cyberattack forced hundreds of Stolichki and Neofarm pharmacies to close temporarily and disrupted payments and reservations.\n## Why it matters\nPharmacy chains depend on central systems for tills, stock and prescriptions, so a single intrusion can stop service at every store at once. Retail and healthcare operators should make sure they have tested offline procedures for dispensing and sales.",
+    "who": "Customers of Erkapharm's pharmacy chains in Russia, and pharmacy and retail operators that rely on central IT.",
+    "todo": "Pharmacy operators should test offline dispensing and sales procedures and segment point-of-sale systems from corporate networks.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/russia-pharmacies-cyberattack-outage"
+      },
+      {
+        "name": "Meduza",
+        "url": "https://meduza.io/en/news/2026/12/22/more-than-1-000-pharmacies-across-russia-affected-by-suspected-cyberattack-as-major-chains-remain-shut-for-second-day"
+      }
+    ]
+  },
+  {
+    "slug": "fidelity-international-uk-investing-breach-customer-email-platform",
+    "date": "2026-12-23",
+    "cat": "Breaches",
+    "sev": "info",
+    "title": "Fidelity International says hackers got UK investors' personal details from a customer email platform",
+    "dek": "Names, emails, dates of birth and postcodes were taken. Fidelity is the third big UK investment platform to report a breach this month, after Hargreaves Lansdown and AJ Bell.",
+    "body": "Fidelity International has told customers of its UK personal investing business that an unauthorised third party obtained some of their personal information. The breach involved a platform the company uses to email customers, which Fidelity says is separate from the systems that hold and manage investments.\n## What was taken\n- Names\n- Email addresses\n- Dates of birth\n- Postcodes\nFidelity hasn't said how many people were affected, how the attacker got in or whether the email platform is run in-house or by a supplier. Its UK business has more than 1.7 million customers and over £120 billion in savings. The company says customers' money and investments remain safe, and it is contacting affected people directly.\n## Part of a wider pattern\nFidelity is the third major UK investment platform to disclose a breach in December, following Hargreaves Lansdown and AJ Bell. The disclosures come amid a wave of pre-Christmas cyber incidents in the UK. The National Cyber Security Centre has reported a marked rise in AI-assisted attacks since September, and the prime minister told ministers this week that the government needs to move faster on cyber defence.\n## What customers should do\nThe stolen details are exactly what fraudsters need to make convincing phishing messages, so the main risk is follow-up scams rather than direct account access.\n- Treat unexpected emails, texts or calls claiming to be from Fidelity with suspicion, especially ones asking for passwords, security codes or urgent money transfers.\n- Log in by typing Fidelity's address yourself rather than using links in messages.\n- Make sure your account uses a strong, unique password and two-step verification.",
+    "who": "Customers of Fidelity International's UK personal investing platform.",
+    "todo": "Ignore unexpected messages asking for codes or transfers, log in directly rather than through links, and enable two-step verification.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/fidelity-uk-investment-platform-data-breach"
+      }
+    ]
   }
 ]
