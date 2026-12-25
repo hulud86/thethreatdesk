@@ -9840,5 +9840,259 @@
         "url": "https://therecord.media/fidelity-uk-investment-platform-data-breach"
       }
     ]
+  },
+  {
+    "slug": "papercut-ng-mf-zero-day-exploit-chains-ai-assisted-attacks-fixes-december-28",
+    "date": "2026-12-24",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "PaperCut warns attackers are chaining unpatched zero-days against internet-facing NG and MF print servers",
+    "dek": "No CVEs or patches yet: fixes are due December 28. Until then PaperCut says to pull NG/MF servers off the internet and hunt for rogue admin accounts and plugins.",
+    "body": "PaperCut has warned customers that attackers are exploiting several previously unknown vulnerabilities in PaperCut NG and PaperCut MF, its widely used print management servers. The company describes the attacks as multi-step exploit chains that appear to have been built with AI help, and says they target servers that can be reached from the internet.\nPaperCut has not published CVE numbers or technical details, and has not said who is behind the attacks or how many servers have been compromised. It says the exploit chains were spotted by Anthropic's security researchers and outside experts, who reproduced them in a lab, and that it has now built fixes. The vendor believes the timing was chosen to coincide with the holiday period, when IT teams are thin, and warned that attackers are now using AI to reverse-engineer patches within a day or two of release.\n## Patch timing\n- Fixes are scheduled for PaperCut NG/MF 26.0.8 and 25.0.15 on December 28 at 11 p.m. UTC.\n- Version 24 and older will not get a backport; PaperCut says that is not technically feasible, so those customers must move to a supported release.\n- PaperCut Hive, Pocket, Mobility Print and Print Deploy are not affected.\n## Signs of compromise\n- Administrator or user accounts you don't recognise, unexpected changes to admin rights, or log entries showing accounts created and then deleted\n- Unfamiliar plugins in the server's lib-ext folder, or suspicious scan actions, site servers or configuration changes\n- Missing, truncated or edited server.log files, unexplained service restarts, or outbound connections from the application server to unknown addresses\nPaperCut servers were also hit in a separate campaign that began on August 31, when GreyNoise saw a suspected Russian-speaking operator use AI agents to compromise at least 440 instances through two older flaws. It is not known whether the two waves are connected.",
+    "who": "Organizations running PaperCut NG or PaperCut MF application servers, especially any reachable from the internet or through a reverse proxy.",
+    "todo": "Block public access to NG/MF servers now, check for the listed signs of compromise, and install 26.0.8 or 25.0.15 as soon as they ship on December 28.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html"
+      },
+      {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/"
+      }
+    ]
+  },
+  {
+    "slug": "usps-confirms-contained-cyberattack-the-cabal-data-theft-claims",
+    "date": "2026-12-22",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "US Postal Service confirms a cyberattack after The Cabal claims to have stolen its databases",
+    "dek": "USPS says the incident is contained and mail is still moving. The extortion group claims customer, employee and payment records plus about 5,700 credentials.",
+    "body": "The US Postal Service has confirmed a cybersecurity incident after a young extortion group known as The Cabal listed the agency on its leak site on December 19 and posted a small sample of what it says is stolen data.\nIn statements to reporters, USPS said it spotted suspicious activity, activated its incident response procedures and has since contained and remediated it. The agency says it has no sign of a widespread attack against the Postal Service as a whole and that its systems remain operational through the holiday delivery peak. It has not said when the intrusion happened, how the attackers got in, or whether any data was actually taken.\n## What The Cabal claims\n- Databases with customer records and addresses\n- Employee directories\n- Postage transaction and check payment records\n- Around 5,700 user credentials, some allegedly with plaintext passwords\nThe group says it holds full copies of the databases and is demanding payment. None of these claims has been independently verified.\n## Context\nThe Cabal has emerged in recent weeks with claimed breaches of DoorDash, where Have I Been Pwned counted about 274 million unique email addresses, and Nestlé. USPS is also the latest in a run of US federal bodies to disclose intrusions this month, alongside the Justice Department and other agencies. There is no public evidence yet linking the USPS incident to any of those attacks or to the widely exploited flaws behind several of them.\n## What to watch for\nStolen postal data is ideal material for delivery scams, which already spike in December. Be wary of texts or emails about missed deliveries, redelivery fees or address problems, and check tracking only by typing the USPS address yourself.",
+    "who": "USPS employees and customers whose records may be in the claimed data, and anyone receiving holiday delivery messages.",
+    "todo": "Ignore unsolicited delivery or fee messages, check tracking directly at usps.com, and change any reused password tied to a USPS account.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft"
+      },
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/usps-contained-cyberattack-after-suspicious-activity"
+      }
+    ]
+  },
+  {
+    "slug": "bank-of-india-suspends-online-fund-transfers-suspected-credential-compromise",
+    "date": "2026-12-24",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Bank of India halts online fund transfers and new payees after an attempted cyber incident",
+    "dek": "Transfers, new beneficiaries and QR payments are paused across internet and mobile banking. The bank says a few customers' logins may have been exposed.",
+    "body": "Bank of India, one of the country's largest state-owned lenders, has suspended several digital banking functions after detecting what it called an attempted cybersecurity incident affecting the transaction flow of its Universal Application.\nThe restrictions began on December 24 and cover retail and corporate customers. The bank described them as precautionary and said the login credentials of a few customers may have been compromised. It did not explain how that happened and gave no date for restoring service.\n## What is affected\n- Online fund transfers and registration of new beneficiaries in retail internet banking, mobile banking and corporate internet banking\n- QR code payments\n- Omni Retail Internet Banking and Omni Biz Corporate Internet Banking, which were taken offline\n- The Omni Neo mobile app, where customers can still view balances but cannot start transactions\nIn a filing to stock exchanges, the bank said the incident has had no material impact on its domestic operations, financial results or business continuity.\n## A string of incidents\nThis is the third security disclosure from Bank of India in under a week. On December 19 it reported an unauthorised access attempt on the mobile app of its Kenyan unit, which was hosted on a third-party cloud platform, and on December 21 it suspended the mobile banking DMZ at Bank of India (Uganda) after a similar attempt. The bank has not linked those overseas incidents to the domestic suspension. Separately, police in Pune say fraudsters siphoned about Rs 92.5 crore from accounts at Bank of Maharashtra between December 14 and 17.\n## For customers\nFraudsters often exploit outages like this with fake \"service restoration\" messages. Check status only through the official app or website, call the bank on a verified number about unfamiliar transactions, never share OTPs or PINs, and report suspected fraud to India's 1930 cybercrime helpline.",
+    "who": "Bank of India retail and corporate customers in India, and customers of its Kenya and Uganda subsidiaries.",
+    "todo": "Use only the official app or website for updates, never share OTPs or PINs, change your banking password once service returns, and report fraud to 1930.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "GBHackers",
+        "url": "https://gbhackers.com/bank-of-india-cyberattack"
+      },
+      {
+        "name": "Business Today",
+        "url": "https://www.businesstoday.in/industry/banks/story/bank-of-india-flags-another-security-incident-suspends-uganda-mobile-banking-dmz-574842-2026-12-21"
+      }
+    ]
+  },
+  {
+    "slug": "partyline-webrtc-skimmer-300-payment-pages-tax-social-security-portals-guardio",
+    "date": "2026-12-24",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "PartyLine card skimmer reaches 300+ payment pages, from parking fines and property taxes to Social Security",
+    "dek": "Guardio says a one-line loader slipped into trusted scripts opens a WebRTC channel at checkout, sending card data around the web tools that usually catch skimmers.",
+    "body": "The WebRTC card-skimming operation that hit newspaper checkouts and big retailers last month has kept growing. Guardio Labs says the latest wave, which it calls PartyLine, is now live on more than 300 payment pages in eight countries, many of them public-sector portals.\n## Where it turned up\n- Pages for parking fines, utility bills, county property taxes and Social Security-related payments\n- Prison phone credit top-ups and ticketing sites\n- A platform behind more than 220 furniture stores\nAn earlier wave, documented by Guardio in November, hit about 80 US newspaper sites through a shared checkout form. Other researchers have since tied related skimmer crews to sites including DigiCert, Barnes & Noble, Lowe's and Fandango.\n## How it works\nAttackers add a single line of code to a file the site already trusts, such as a vendor script or a hosted library. That loader waits until a card field like the CVV box appears, then opens a WebRTC connection to the attacker's server. The server checks the visitor before sending a roughly 2.7 KB stealer that captures card number, expiry date and CVV, plus name, email, phone and address when available. Because the data leaves over WebRTC rather than ordinary web requests, it can slip past Content Security Policies and tools that watch normal traffic.\nReport URI counted 11 malicious loaders across nine GitHub accounts requested more than a million times in 30 days, and Guardio logged about 1.69 million requests for the PartyLine loader between November 10 and December 18. Other variants hide inside copies of jQuery, Vue or Bootstrap, accessibility widgets, rogue Google Tag Manager containers or fake Stripe payment boxes.\n## Advice for site owners\nGuardio's view is blunt: a checkout page has no reason to open a WebRTC connection, so if one does, treat it as an incident. Audit every third-party script on payment pages, pin and verify the libraries you host, and keep CSP permissions narrow.",
+    "who": "Operators of checkout and payment pages, especially government payment portals and sites built on shared vendor scripts, and people who paid bills online recently.",
+    "todo": "Site owners: audit third-party scripts, pin dependencies and alert on WebRTC from checkout pages. Shoppers: watch card statements and report unknown charges.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html"
+      }
+    ]
+  },
+  {
+    "slug": "cegid-crb-csb-banking-platforms-offline-qonto-low-value-testing-attempts",
+    "date": "2026-12-23",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Attack on French software firm Cegid leads to test charges on Qonto business accounts",
+    "dek": "Cegid pulled its bank-link services offline. Qonto cut the connection, saw low-value testing on a few accounts and left about 22,000 customers unable to sync or pay through it.",
+    "body": "Cegid, a Lyon-based maker of accounting and payroll software that says it serves 750,000 customers in 130 countries, is investigating a security problem in two services that sit between businesses and their banks.\nThe affected platforms, Cegid Relations Bancaires (CRB) and Cegid Serveur Bancaire (CSB), pass bank statements and payment orders between banks and companies' accounting software. Cegid detected the incident on December 20 and took both offline as a precaution. It has not said what happened or responded to questions.\n## Knock-on effect at Qonto\nOnline business bank Qonto, which has more than 750,000 small business and freelance customers, uses the Cegid link to connect accounts to accounting tools. It suspended the connection as soon as it learned of the incident and later reported low-value testing attempts on a very limited number of customer accounts, a pattern typical of criminals checking whether stolen access works before trying larger transfers.\n- Qonto says its own systems were not compromised and it sees no sign of wider impact on customer accounts at this stage.\n- About 3% of its customers, roughly 22,000 businesses, cannot sync transactions or make payments through the Cegid link.\n- Qonto would not say whether any of the test attempts succeeded, and the connection will stay off until Cegid finishes its investigation and meets Qonto's security requirements.\n## A tough month for French banking\nThe incident comes amid a series of supplier-related problems in French finance. BRED Banque Populaire shut its online banking earlier in December after a data exposure, and in November attackers raided Crédit Mutuel Arkéa through a third-party provider, with prosecutors putting the preliminary loss at €220 million. There is no indication these incidents are connected, but the Banque de France has warned that the failure of a single technology supplier can have significant consequences.",
+    "who": "Businesses using Cegid's CRB or CSB bank-connection services, and Qonto customers who link accounts to accounting software through Cegid.",
+    "todo": "Review recent transactions for small unexplained debits, check payment orders before approving them, and plan manual reconciliation until the link returns.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/hackers-test-bank-accounts-after-cyberattack-on-french-accounting-firm"
+      }
+    ]
+  },
+  {
+    "slug": "voya-financial-breach-financial-advisors-social-security-numbers-vpro-portal",
+    "date": "2026-12-23",
+    "cat": "Breaches",
+    "sev": "info",
+    "title": "Voya Financial says hackers took financial advisors' names and Social Security numbers from two portals",
+    "dek": "An SEC filing says intruders got into two online portals in October. State notices show at least 7,696 people affected so far; customer funds were not touched.",
+    "body": "Retirement and benefits provider Voya Financial has disclosed that hackers stole personal information belonging to financial advisors after getting into two of its online portals.\nIn a filing with the US Securities and Exchange Commission on December 21, Voya said it detected the unauthorised access on October 29 and has identified a significant number of advisors whose information was obtained. It has not said how the attackers got in, and no known cybercrime group has claimed responsibility.\n## What we know\n- One of the portals is Voya for Professionals (VPro), which is named in state breach notifications. The second has not been identified.\n- Data taken from VPro includes names and Social Security numbers.\n- Voya hasn't given a total, but notices filed in Texas (6,356 people) and South Carolina (1,340) put the count at no fewer than 7,696.\n- The company says customer funds remained secure, operations and account access were not disrupted, and it doesn't expect a material impact on its business.\nVoya manages or administers about $1.2 trillion in assets. Its disclosure follows recent cyber incidents at MetLife, Athene and Allstate, though there is no sign the attacks are connected.\n## Why advisors should act\nNames paired with Social Security numbers are enough for identity theft and for convincing impersonation of advisors to their clients or to other financial firms. Affected advisors should take up any credit monitoring offered, consider a credit freeze, and be alert to phishing that uses their details or claims to come from Voya.",
+    "who": "Financial advisors who use Voya for Professionals or other Voya advisor portals.",
+    "todo": "Watch for Voya's notification letter, freeze your credit or enrol in offered monitoring, and treat unexpected messages using your personal details with suspicion.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/"
+      }
+    ]
+  },
+  {
+    "slug": "intercept-old-signal-tip-line-hijacked-suspected-chinese-intelligence-hewa",
+    "date": "2026-12-21",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "Hijackers ran The Intercept's abandoned Signal tip line and solicited sources, reporters say",
+    "dek": "The news outlet let its Signal tip account go dormant. Investigators say whoever took it over posed as The Intercept for weeks, and two outlets say they were likely Chinese intelligence.",
+    "body": "The Intercept, a US investigative news outlet that relies heavily on anonymous sources, has confirmed that a third party took over its old Signal tip line and has since moved to a new one.\nAccording to reporting by Drop Site News and Hewa Network, the outlet stopped monitoring the Signal account and let it go dormant. Unknown operators then gained control of it and spent weeks messaging people while impersonating The Intercept. The takeover is believed to date to around June 2026 and was only uncovered when an outsider trying to reach the outlet discovered that its leadership no longer controlled the account. Public reports do not explain the technical method used.\n## Who was behind it\nDrop Site says the operators were likely Chinese intelligence operatives, and Hewa says they appeared to be Chinese intelligence agents seeking US government material. The Intercept's general counsel told staff that a third-party damage assessment concluded a state actor was responsible. No government has publicly attributed the operation, and China has not commented.\nThe Intercept says it has implemented new protocols to prevent similar attacks. Drop Site reported that the outlet had not publicly warned readers or sources who may have contacted the old line, and that staff were only told recently.\n## Why it matters\nSecure tip lines are only as safe as the account behind them. A dormant or poorly managed contact point can be taken over and used to collect leaks, identify whistleblowers or feed disinformation, all while looking legitimate to the people reaching out.\n## Lessons for newsrooms\n- Treat tip-line accounts as critical infrastructure: assign an owner, monitor them, and enable Signal's registration lock.\n- Retire old contact points publicly rather than letting them lapse.\n- Tell sources clearly how to verify they are talking to you, and warn them quickly if a channel is lost.",
+    "who": "Sources who contacted The Intercept's old Signal number, and newsrooms or organizations that publish Signal or other secure tip lines.",
+    "todo": "Newsrooms should audit who controls each tip account, turn on Signal registration lock, and publicly retire unused contact points.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Drop Site News",
+        "url": "https://www.dropsitenews.com/p/intercept-signal-tips-china-breach"
+      },
+      {
+        "name": "The Intercept",
+        "url": "https://theintercept.com/2026/12/21/an-update-on-the-intercepts-secure-tipline/"
+      }
+    ]
+  },
+  {
+    "slug": "hunt-io-ai-agent-campaign-aerospace-defense-artex-hermes-130-organizations",
+    "date": "2026-12-23",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "Exposed servers show an AI-agent campaign probing about 130 aerospace and defense targets",
+    "dek": "Hunt.io found four servers where AI agents ran recon and exploitation against defense primes, suppliers and national labs, including admin access to 138 Artifactory servers.",
+    "body": "Threat hunting firm Hunt.io says it found four exposed servers holding about 30,000 files from an AI-assisted campaign aimed at aerospace and defense organizations in the US and Europe. The company shared its findings with CISA and national CERTs before publishing.\nThe files show AI agents running most of the workflow, from reconnaissance to automated exploitation and data collection, while a human operator chose targets and set scope. The four servers hosted a Hermes AI pipeline, the ARTEX attack framework (the largest node), a system for probing AI assistants and an intelligence-gathering node. The agents ran on DeepSeek and Grok models.\n## What the operator tried\n- Tested about 320 JFrog Artifactory servers, gained admin access to 138 and ran commands on dozens, including one at a European aerospace manufacturer.\n- Mapped 457 assets at a network test and measurement company and harvested about 1,000 employee email addresses from public sources.\n- Probed AI platforms at three US national laboratories, finding two exposed Open WebUI instances at one.\n- Pointed 11 scripts at a major US defense contractor's internal AI assistant; Hunt.io found no evidence the attacker reached chatbot conversations.\nOverall the ARTEX node listed about 130 organizations, of which 42 were tested and 26 had findings. Targets included defense primes, component suppliers, weapons makers and policy institutes. Activity ran from October to November, with ARTEX first seen in use on November 26.\n## Attribution\nHunt.io has not tied the campaign to a named group. It believes the servers belong to one operator or a closely linked group, and Chinese-language material on all four nodes points to a Chinese-speaking actor, though that is not confirmed. ARTEX has turned up in several other campaigns this month.\n## Defensive takeaways\nExposed build and artifact servers were the most productive entry point. Defense suppliers should take Artifactory and similar systems off the internet, rotate admin credentials and review logs, and lock internal AI assistants behind strong authentication.",
+    "who": "Aerospace and defense manufacturers and suppliers, national laboratories and policy institutes, especially those exposing JFrog Artifactory or AI chat front ends.",
+    "todo": "Remove Artifactory and other build servers from the internet, rotate their admin credentials, check for unexpected commands, and require SSO on internal AI tools.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/ai-assisted-campaign-targets-aerospace-and-defense-firms-in-us-europe/"
+      }
+    ]
+  },
+  {
+    "slug": "australia-asic-dewr-pause-online-services-holidays-reduce-attack-surface",
+    "date": "2026-12-24",
+    "cat": "Policy & takedowns",
+    "sev": "info",
+    "title": "Australian agencies switch off online services over the holidays to shrink the attack surface",
+    "dek": "ASIC's registers and portals are offline until January 4 and DEWR has paused employment and training systems, following an ASD warning about holiday attacks.",
+    "body": "Several Australian federal agencies are taking online services offline over Christmas and New Year, not because they have been breached but to reduce what attackers can reach while staff are on leave.\n## Who is offline\n- The Australian Securities and Investments Commission (ASIC) suspended its online registers, portals and transactional services from 5 p.m. on December 23 until 9 a.m. on January 4. Companies cannot register, update details, lodge documents, search business registers or make online payments in that window. ASIC says it will waive late fees and take no action over deadlines missed because of the outage. Moneysmart, supervision and market surveillance continue.\n- The Department of Employment and Workplace Relations (DEWR) took selected employment, recruitment, apprenticeship, vocational training and skills recognition systems offline from 11 a.m. on December 24 until 9 a.m. on January 4, offering email alternatives and possible deadline extensions.\n## Why now\nThe shutdowns follow an advisory from the Australian Signals Directorate last week urging critical infrastructure operators to consider disconnecting non-essential internet-facing systems before the break, block unknown traffic by default and adopt an assume-breach stance. ASD received 1,089 cyber incident reports between July 1 and December 21, up 70% on the same period last year, and expects the pace to continue while IT teams are understaffed.\nThe government says no Australian agency has a current cybersecurity incident and that the move is purely preventive. Australian officials said this week that criminal groups rather than states are behind a recent wave of attacks on the country, which has included incidents at Home Affairs and other organisations. Italy's cyber agency issued similar advice to disconnect non-essential systems over the holidays.\n## Takeaway\nTaking a service offline is a blunt tool, but for systems nobody will use for two weeks it removes risk at little cost. Organisations elsewhere facing thin holiday staffing can apply the same logic.",
+    "who": "Australian businesses and individuals who use ASIC registers or DEWR employment and training systems, and IT teams planning holiday coverage.",
+    "todo": "Plan around the January 4 return; elsewhere, consider disconnecting internet-facing systems that won't be used or watched over the break.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/"
+      }
+    ]
+  },
+  {
+    "slug": "dnssec-aggressive-synthesis-flaw-bind-unbound-powerdns-knot-forged-answers",
+    "date": "2026-12-23",
+    "cat": "Vulnerabilities",
+    "sev": "high",
+    "title": "DNSSEC flaw let BIND, Unbound, PowerDNS and Knot mark forged answers as authenticated",
+    "dek": "Researchers showed an attacker with any signed domain could make validating resolvers return fake addresses with the AD flag set. Fixes shipped in July; some packages still lag.",
+    "body": "Researchers from Palo Alto Networks Unit 42, Purdue, UT Dallas and UC Irvine have published details of a DNSSEC validation weakness that let four major recursive resolvers return forged answers and label them as cryptographically verified.\n## How it worked\nThe attack abuses aggressive synthesis, a default-on feature that lets a resolver use cached signed proofs of non-existence to answer queries without asking upstream. An attacker who controls any DNSSEC-signed domain could get affected resolvers to return forged addresses for names that don't exist in a parent zone, with the Authenticated Data (AD) flag set. Software that trusts that flag would treat the answer as genuine.\n## Affected software and fixes\n- BIND 9 (CVE-2026-11721): fixed in 9.20.26, 9.21.24 and 9.20.26-S1.\n- Unbound (CVE-2026-44690, only with aggressive-nsec enabled): fixed in 1.25.2.\n- PowerDNS Recursor (CVE-2026-52688): fixed in 5.2.12, 5.3.9 and 5.4.4.\n- Knot Resolver (no CVE): fixed in 5.7.7 and 6.4.1.\nThe flaw was reported in April and all four projects released fixes on July 22. BIND's maintainer and PowerDNS rated it 7.5 out of 10. No exploitation has been reported and none of the CVEs is in CISA's KEV catalog.\n## Limits\nThe demonstrated attack only worked against parent zones that use NSEC records; about 91% of top-level domains surveyed use NSEC3, which was not shown to be vulnerable. Before the fixes, about 6% of 62,618 validating open resolvers had the caching behaviour the attack needs, though the researchers did not test whether they could actually be poisoned. Technitium and Hickory DNS were not affected.\n## Patch lag\nMonths after the fixes, some distributions still ship vulnerable builds: Debian 12's PowerDNS Recursor and Unbound packages were still listed as affected, while Debian 13 has fixed versions. The researchers have also proposed tightening the relevant DNSSEC standards.",
+    "who": "Operators of BIND, Unbound, PowerDNS Recursor or Knot Resolver as validating recursive resolvers, including ISPs, enterprises and distribution maintainers.",
+    "todo": "Confirm resolvers run the fixed versions or later, check distribution packages such as Debian 12 for backports, and keep DNSSEC validation enabled.",
+    "cves": [
+      "CVE-2026-11721",
+      "CVE-2026-44690",
+      "CVE-2026-52688"
+    ],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html"
+      }
+    ]
+  },
+  {
+    "slug": "wa-sync-whatsapp-web-session-theft-rogue-manageengine-agent-apac-smbs-acronis",
+    "date": "2026-12-23",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "WA Sync malware hijacks WhatsApp accounts at Asia-Pacific businesses through a rogue remote-management agent",
+    "dek": "Acronis says fake invoices install a ManageEngine agent from attacker servers, which then steals WhatsApp Web sessions, browser cookies and saved passwords. Logging out doesn't fix it.",
+    "body": "Acronis Threat Research Unit has detailed a campaign against small and medium businesses in Asia-Pacific, particularly Southeast Asia, that takes over WhatsApp accounts without needing a password, one-time code or QR scan.\n## The infection chain\nVictims receive a fake business document, usually an invoice, over WhatsApp. Opening it from WhatsApp Web or the desktop app installs a legitimate remote management tool, the ManageEngine Endpoint Central agent, pointed at servers the attackers control. No exploit is involved: the lure simply keeps asking for administrator rights, up to 100 times, until the user gives in, and some variants use a known UAC bypass. Acronis found about 50 rogue management servers, the oldest dating to May.\n## The tools\n- WA Extractor copies the WhatsApp Web session, uploads it and deletes itself.\n- WA Sync goes further, also stealing every browser cookie and saved password. A restore mode loads the stolen session into the operator's own browser.\nWith the session in hand, the attacker sends fake invoices to the victim's contacts, spreading the campaign. The stolen cookies can open email, banking and cloud accounts too. The same management access has been used to install residential proxy software, cryptocurrency miners and other remote access tools.\n## Why logging out doesn't help\nBecause the rogue management agent stays on the machine, the operator can simply come back and grab a fresh session after the victim signs out of WhatsApp. Cleaning up means removing the agent and treating every browser session and saved password on that computer as compromised.\nAcronis has not attributed the campaign but believes it is run by one operator or a small team, since the same servers delivered both tools. The control panel was written in Chinese. Similar WhatsApp-spreading campaigns have previously hit Brazil.",
+    "who": "Small and medium businesses in Asia-Pacific that use WhatsApp Web or WhatsApp Desktop for customer and supplier communication.",
+    "todo": "Look for unexpected ManageEngine agents and remove them, sign out all WhatsApp linked devices, reset browser-saved passwords and never approve repeated admin prompts from documents.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html"
+      }
+    ]
+  },
+  {
+    "slug": "hugging-face-40-repositories-probe-fal-ai-lora-pipeline-pickle-ssrf-jfrog",
+    "date": "2026-12-24",
+    "cat": "Threat actors",
+    "sev": "info",
+    "title": "40+ Hugging Face repositories appear built to test attacks on an AI model-processing backend",
+    "dek": "JFrog found poisoned pickle files, SSRF probes and malformed SafeTensors aimed at the pipeline that ingests LoRA models, with clues pointing to fal.ai. No compromise is confirmed.",
+    "body": "JFrog researchers have found more than 40 systematically named Hugging Face repositories that look like a structured attempt to probe the backend of a service that downloads and processes LoRA models, the small add-on files used to customise image and language models.\nThe repositories sit under two accounts. One has published machine learning work since July 2023; the other was created on December 20, the same day both accounts began posting the campaign's files. They share a data collection endpoint, identical model card templates and a common campaign ID. Several indicators, including repository names, point to fal.ai, a generative AI hosting platform, as the intended target.\n## What the files did\n- Malicious pickle files that collect environment details and cloud metadata and send them to a webhook.\n- Server-side request forgery probes aimed at AWS and Google Cloud metadata services and at local ports used by Redis, Consul, Prometheus, Nomad and ComfyUI.\n- Deliberately malformed SafeTensors files to test how the parser handles bad input.\n- Injection test cases to see whether metadata or config fields can push content into backend processing.\nIn one repository the commit history swaps the same file back and forth between a harmless test model and malicious pickle content, which JFrog says looks like a test for a time-of-check-to-time-of-use gap. One account also hosted a Space with browser scripts that probe internal services and cloud metadata endpoints.\n## Research or attack?\nJFrog says the layout resembles a security test, but the data exfiltration and internal probing are concerning, and it cannot confirm whether the target was compromised. Neither Hugging Face nor fal.ai has commented publicly.\n## Takeaway\nAny service that pulls models from public hubs is accepting untrusted input. Refuse pickle formats, parse SafeTensors strictly, run model processing in sandboxes without access to cloud metadata or internal services, and re-check files after validation rather than trusting a cached result.",
+    "who": "AI platforms and MLOps teams that automatically download and process models or LoRA adapters from Hugging Face or other public hubs.",
+    "todo": "Block pickle-based model formats, isolate model processing from cloud metadata and internal ports, and validate files at load time, not just on download.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html"
+      }
+    ]
+  },
+  {
+    "slug": "anthropic-oss-scanner-21337-flaws-fixed-open-source-maintainers",
+    "date": "2026-12-23",
+    "cat": "Vulnerabilities",
+    "sev": "info",
+    "title": "Open-source maintainers have fixed more than 21,000 flaws reported by Anthropic's AI scanner",
+    "dek": "Anthropic says about 85,000 reports have gone out since October, with a median fix time under a week, and is adding features after complaints about volume.",
+    "body": "Anthropic has released an update on OSS Scanner, the opt-in AI vulnerability scanner for open-source projects it launched in October, saying maintainers have now fixed 21,337 issues it reported.\n## The numbers\n- About 85,077 reports had been sent to maintainers as of December 15.\n- Maintainers patched 25% of all reported issues. Of the 12,253 reports rated high or critical, 4,378 (36%) have been patched.\n- The median time to fix was 6.6 days overall and 4.7 days for high and critical findings.\n- More than 1,800 projects have enrolled or asked to join.\n- Separately, of 1,338 manually validated vulnerabilities Anthropic shared between April and early October, at least 496 have been patched.\nAnthropic says the scanner is getting more thorough, finding 734 issues on the same test codebases compared with 369 in October, though results vary by about 11% between runs. It also claims its suggested patches were less likely to introduce new bugs than fixes written by maintainers, a comparison that comes from Anthropic's own analysis.\n## Changes coming\nAfter feedback from maintainers, many of whom have complained about the volume of AI-generated reports, Anthropic plans to let projects receive findings as private security advisories, set a minimum severity to cut noise, get shorter human-facing summaries, and be told when a scan finds nothing. It also wants to alert enrolled projects to major issues in their dependencies.\n## Why it matters\nAI tools are now finding bugs faster than many volunteer maintainers can fix them, and attackers are using similar models to turn patches into exploits within days. Several AI-found flaws, including recent Drupal bugs, have been exploited shortly after disclosure. Faster triage and fixing is the other half of that race, and the backlog of roughly 64,000 unfixed reports shows how much work remains.",
+    "who": "Open-source maintainers, especially of projects enrolled in or receiving reports from AI vulnerability scanners, and organizations that depend on them.",
+    "todo": "Maintainers should set up a private intake for security reports and prioritise high-severity findings; users should keep open-source dependencies updated promptly.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html"
+      }
+    ]
   }
 ]
