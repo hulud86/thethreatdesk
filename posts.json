@@ -10094,5 +10094,255 @@
         "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html"
       }
     ]
+  },
+  {
+    "slug": "coinbase-christmas-day-deposit-processing-bug-corporate-funds-stolen",
+    "date": "2026-12-25",
+    "cat": "Breaches",
+    "sev": "critical",
+    "title": "Coinbase says an attacker abused a deposit-processing bug on Christmas Day to take corporate funds",
+    "dek": "Coinbase calls the loss small and says customer funds were untouched. Blockchain trackers put the haul at roughly $80–86 million.",
+    "body": "Coinbase confirmed on December 25 that an attacker exploited a defect in the software that processes deposits and used it to withdraw money belonging to the company. Chief security officer Jeff Lunglhofer said the problem was spotted on Christmas morning and patched.\n## What Coinbase says\n- Only corporate cash was taken, which the exchange described as a small amount. It has not given a figure.\n- Customer funds and accounts were not affected, and the attacker did not get into Coinbase systems or customer accounts.\n- The company is trying to recover the money. No recovery had been announced.\nCoinbase has not explained which check in the deposit flow failed, which wallet the money came from, or how the bug allowed withdrawals.\n## What the blockchain shows\nOn-chain analysts tracked a burst of withdrawals over several hours, mostly in USDC with a smaller amount of Coinbase Wrapped Bitcoin. PeckShield counted about $80 million, while Lookonchain estimated $85.6 million spread across about 40 possibly linked wallets. The proceeds were swapped into ETH and DAI and moved through intermediary addresses. The two firms' totals cover slightly different sets of transactions, and wallet clustering on its own does not prove a single operator.\n## Why it matters\nUnlike the 2025 incident in which bribed support staff leaked customer records, or the Bybit theft that manipulated wallet signing, this looks like a logic flaw in an exchange's own accounting. Patching it stops new abuse but cannot reverse transfers that have already settled on-chain. The theft adds to a record year: Chainalysis figures cited by CryptoSlate put 2026 thefts from exchanges and services at nearly $9 billion.",
+    "who": "Coinbase and its customers; other exchanges and custodians that credit deposits automatically.",
+    "todo": "Customers need take no action on balances, but should ignore 'refund' or 'recovery' messages that ask for logins; exchanges should review deposit-crediting logic and withdrawal anomaly alerts.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "GBHackers",
+        "url": "https://gbhackers.com/coinbase-confirms-christmas-day-exploit/"
+      },
+      {
+        "name": "CryptoSlate",
+        "url": "https://cryptoslate.com/coinbase-suffers-85-million-christmas-day-exploit-as-crypto-thefts-approach-9-billion-in-2026/"
+      }
+    ]
+  },
+  {
+    "slug": "anacron-backdoor-cve-2026-159651-debian-ubuntu-kali-google",
+    "date": "2026-12-24",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "Google finds a root backdoor hidden in Debian's anacron package for a year, reaching Ubuntu 26.10 and Kali",
+    "dek": "CVE-2026-159651: a 'fix' merged in December 2025 lets one specific 4 KB payload run as root and hides it from logs. Fixed in anacron 2.3-53.1.",
+    "body": "Google Security has disclosed a deliberately planted backdoor in anacron, the job scheduler Debian and many derivatives use to run periodic tasks on machines that are not always on. It is tracked as CVE-2026-159651.\n## How it got in\nThe code arrived in anacron 2.3-46, released into Debian's unstable branch in December 2025. The same person, using the name \"Henri P\", filed a bug report and then supplied the change meant to fix it, which was pitched as adding integrity checks for job scripts and better log messages. Google found it while auditing Debian packages, told Debian's security team on December 23, and published details on the oss-security list on December 24.\n## What it does\n- Anacron looks for a 4 KB file in /tmp whose name is derived from the system time, so it can be predicted.\n- If the file's SHA-256 hash matches a value hidden in an error string, anacron runs its contents as root.\n- A separate change suppresses the job from anacron's normal logging.\nOnly the one matching payload will run. Google could not recover it and suspects it is a stager for more code. Because /tmp is usually writable by any user, anyone with a local foothold and the payload could get root. Google reports no known exploitation, though the log-hiding means absence of evidence proves little.\n## Who is affected\nanacron 2.3-46 through 2.3-53, found in Debian testing and unstable, Kali Linux, Ubuntu 26.10 Desktop and its flavors, Raspbian testing and SparkyLinux Rolling. Debian 12 and 13 stable and Ubuntu 24.04 and 26.04 LTS are not affected. Fixed builds are 2.3-53.1 for Debian, Devuan and Kali, and 2.3-50ubuntu1.1 for Ubuntu 26.10.",
+    "who": "Users of Debian testing/unstable, Kali Linux, Ubuntu 26.10 and other rolling derivatives that ship anacron.",
+    "todo": "Run apt-cache policy anacron, upgrade to a fixed build (2.3-53.1 or 2.3-50ubuntu1.1), and do a compromise review on affected systems that untrusted users or software could reach.",
+    "cves": [
+      "CVE-2026-159651"
+    ],
+    "sources": [
+      {
+        "name": "Tenable",
+        "url": "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor"
+      },
+      {
+        "name": "Security Affairs",
+        "url": "https://securityaffairs.com/206448/security/cve-2026-159651-google-uncovers-hidden-root-backdoor-in-linux-anacron.html"
+      },
+      {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/"
+      }
+    ]
+  },
+  {
+    "slug": "adoptium-bot-accounts-ci-secrets-leaked-temurin-17-download-url-altered",
+    "date": "2026-12-24",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Hijacked Adoptium bot accounts dumped CI secrets and briefly pointed a Temurin 17 download at an outside host",
+    "dek": "Two bot accounts pushed 61 commits in three hours, leaking signing and repository credentials. A forged Marketplace listing for Temurin 17 lived for about four minutes.",
+    "body": "The Eclipse Adoptium project, which builds the widely used Temurin distribution of OpenJDK, had two of its GitHub bot accounts abused on December 24, according to an analysis by StepSecurity.\n## What happened\nBetween roughly 12:49 and 16:03 UTC, the eclipse-temurin-bot and adoptium-bot accounts pushed 61 commits, including reverts, to 11 repositories. Many added workflows that printed CI secrets into public job logs in encoded forms that slipped past GitHub's log masking. Targets included the upload credentials for Adoptium's apt, yum and apk repositories, the Marketplace signing key, Docker Hub logins, bot tokens, and Jenkins and Azure credentials. One push to a production branch ran under an Azure identity with Contributor rights.\nAt 15:26 UTC, adoptium-bot merged its own pull request changing the download link for the Temurin 17.0.21.1+2 Linux x64 listing to a host on dnslog.cn, signed with the leaked Marketplace key so it verified. It was reverted about four minutes later, but because the Marketplace API reads data on a schedule, it is unclear who saw it.\n## What is and isn't known\nGitHub release assets were unchanged and the GPG key that signs Temurin releases was not among the targeted secrets, though StepSecurity stops short of calling it safe. The highest risk is to apt users, since the repository upload credential could write packages and individual Debian packages are not signed. No tampered package had been found. Someone claimed the activity was a penetration test; Adoptium has not confirmed that.",
+    "who": "Developers and organizations installing Eclipse Temurin JDKs, especially from packages.adoptium.net via apt, or via the Adoptium Marketplace API and legacy Docker images.",
+    "todo": "Hold apt installs from Adoptium until it confirms credential rotation; verify any Temurin 17.0.21.1+2 Linux x64 download from December 24 against GPG and SHA-256; enable signature checks in setup-java; block *.dnslog.cn.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "StepSecurity",
+        "url": "https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin"
+      }
+    ]
+  },
+  {
+    "slug": "adminer-6-3-4-pre-auth-rce-postgresql-nul-byte-docker-image-still-vulnerable",
+    "date": "2026-12-25",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "Adminer fixes a critical pre-login code execution flaw, but the official Docker image still ships a vulnerable build",
+    "dek": "A NUL byte in the database name lets an unauthenticated visitor run code through Adminer's login page. Version 6.3.4 fixes it; a public proof of concept exists.",
+    "body": "Adminer, the single-file PHP database management tool, released version 6.3.4 on December 25 to fix a flaw rated 9.8 out of 10 that lets anyone who can reach the login page run code on the web server. No CVE had been assigned; it is tracked as GHSA-ppcf-545x-q33p.\n## How it works\nAdminer connects to whatever database host a visitor names before it checks a password. In the PostgreSQL PDO driver, a NUL byte in the database name truncates the connection string so the username field is parsed as connection options. One of those options can make OpenSSL load an uploaded file as a library. A strong database password does not help. Version 6.3.1 had added a NUL check to one PostgreSQL driver but not the PDO one.\nThe published attack needs the pdo_pgsql extension, outbound network access, an executable temp directory and OpenSSL 3 with engine support. Both official 6.x Docker images include the driver. Code runs as the web server account, not root, but an attacker could alter Adminer to capture database logins typed into it.\n## The Docker problem\nWhen The Hacker News checked, the official image's latest tag still pointed at 6.3.2, which is affected, so simply pulling may not fix anything. The advisory reports the attack working against several official image versions, including 5.x builds, and no fixed 5.x release was listed. No attacks had been reported at disclosure. The same release also fixes a separate SQL-execution bug when importing MySQL or MariaDB dumps.",
+    "who": "Anyone running Adminer 6.3.3 or earlier, including the official Docker images, especially if the login page is reachable from the internet.",
+    "todo": "Replace Adminer with 6.3.4 or later and delete old copies; check the version inside running containers; restrict the login page by IP or VPN; search logs for %00 in the db parameter and sslkey in the username.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html"
+      },
+      {
+        "name": "Cyber Press",
+        "url": "https://cyberpress.org/critical-adminer-vulnerability/"
+      }
+    ]
+  },
+  {
+    "slug": "korea-customs-service-traveler-declaration-system-breach-860000-suspected-ai",
+    "date": "2026-12-25",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "South Korea's customs service says a suspected AI-assisted attack may have exposed 860,000 travelers' data",
+    "dek": "Names, birth dates, partial passport numbers and customs declarations from the online traveler declaration system may have been taken.",
+    "body": "The Korea Customs Service announced on December 25 that unauthorized access to its online declaration system for travelers may have exposed personal data on about 860,000 people.\n## What was exposed\nAccording to the agency, the data includes names, dates of birth, the first three characters of passport numbers, the contents of customs declarations, the number of family members traveling together, and whether the person was flight crew.\n## What happened\nThe agency detected abnormal access on Tuesday, December 22, and says it blocked it with emergency measures. It is investigating how the intrusion happened and how far it reached, plans to notify everyone who may be affected, and has asked the National Intelligence Service and the national cybersecurity agency for a joint security inspection. Officials described the incident as a suspected AI-assisted attack but have not said what led them to that view, and no one has been named as responsible.\n## Context\nThe breach is the latest in a run of incidents at South Korean institutions, which over recent weeks have included banks and financial firms, the state nuclear operator's employee data, the online travel authorization system and the post office. Separately, the country's Office of National Security raised cyber readiness across government, military and private sectors ahead of the New Year, with more monitoring for threats such as credential stuffing.\nFor travelers, the exposed fields are not enough on their own to take over accounts, but they are useful for convincing phishing, such as fake customs or duty-refund messages.",
+    "who": "Travelers who filed customs declarations online when entering South Korea.",
+    "todo": "Be wary of texts, emails or calls claiming to be from Korean customs or about duty refunds; don't click links or share passport details, and check any notice through the agency's official site.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/12/25/suspected-ai-hack-compromises-data-of-860000-travellers-to-south-korea"
+      },
+      {
+        "name": "DataBreaches.net",
+        "url": "https://databreaches.net/2026/12/25/south-korea-says-cyberattack-may-have-exposed-data-of-860000-travelers/"
+      }
+    ]
+  },
+  {
+    "slug": "seoul-national-university-hospital-korea-payment-networks-breach-patient-card-data",
+    "date": "2026-12-24",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Hack at Seoul National University Hospital's card payment vendor exposes patient numbers and card data",
+    "dek": "Korea Payment Networks was breached on December 12 and told the hospital 11 days later. Some old 2014 records include full card numbers and expiry dates.",
+    "body": "Seoul National University Hospital disclosed on December 24 that patient information leaked after a breach at Korea Payment Networks, the outside company that handles its card payment services.\n## What was taken\n- Patient ID numbers for people who paid at the hospital between January and March and in August of this year.\n- Card numbers, which the hospital says were encrypted or partially masked.\n- For older payment records from 2014, card numbers and expiry dates.\nThe hospital says card security codes and medical treatment information were not exposed. It has not said how many patients are affected.\n## Timeline\nUnauthorized access to the vendor's merchant services system took place on December 12. The vendor notified the hospital on December 23, and the hospital posted a breach notice the next day. The affected web service has been suspended, the vendor has started a detailed investigation and tightened monitoring and access controls, and the hospital is texting affected patients in batches.\n## Why it matters\nThe case is a reminder that payment processors often keep transaction data far longer than the merchant expects: records from 12 years ago were still reachable. Card numbers with expiry dates can be enough for some fraudulent online purchases where no security code or extra authentication is required, and patient identifiers can lend credibility to scam calls posing as the hospital.",
+    "who": "Patients who paid by card at Seoul National University Hospital, particularly in early 2026, August 2026 or 2014.",
+    "todo": "Affected patients should check card statements, ask their issuer about a replacement card, and treat unexpected calls or texts referencing their hospital visits with suspicion.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Seoul Economic Daily",
+        "url": "https://en.sedaily.com/society/2026/12/24/seoul-national-university-hospital-patient-data-leaked-in"
+      },
+      {
+        "name": "DataBreaches.net",
+        "url": "https://databreaches.net/2026/12/25/seoul-national-university-hospital-payment-agency-hacked-some-patient-information-leaked/"
+      }
+    ]
+  },
+  {
+    "slug": "nexi-breach-card-data-cvv-42000-transactions",
+    "date": "2026-12-25",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Italian payments giant Nexi says hackers stole card data, including some CVVs, tied to about 42,000 transactions",
+    "dek": "The intrusion was found December 10. Nexi says strong customer authentication should block most misuse but has notified card networks and regulators.",
+    "body": "Nexi, one of Europe's largest payment processors, has confirmed that an unauthorized party got into one of its systems and stole payment card data linked to about 42,000 transactions.\n## What Nexi disclosed\n- The intrusion was detected on December 10. A breach notice dated December 21 said the investigation had established with a high degree of certainty that transaction and card data were taken.\n- In a limited number of cases the stolen data includes CVV security codes, and in fewer cases contact details.\n- Nexi says the affected transactions are a tiny fraction of the roughly 42 billion it processes a year and that all affected customers have been notified.\n- It has informed Italy's data protection authority, stepped up fraud monitoring and alerted the card networks so issuers can take precautions.\nNexi has not said which system was hit, how the attackers got in, how long they had access, or how many cards and people are involved; the 42,000 figure counts transactions, not cards. It has not said whether any fraud has followed.\n## Risk to cardholders\nNexi points out that stolen card details alone cannot complete payments that require strong customer authentication, such as approval in a banking app or a fingerprint. But card data with CVVs can still be used where that check is skipped, and contact details make targeted phishing easier. Italian police had already warned in November about fake Nexi texts that pretend to block a payment.",
+    "who": "Holders of cards processed by Nexi, mainly in Italy, especially those notified by Nexi or their bank.",
+    "todo": "Check recent card activity and report unknown charges to your issuer; reject payment approval requests you didn't start; verify any 'Nexi' or bank contact through the official app or the number on your card.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Cyber Security News",
+        "url": "https://cybersecuritynews.com/nexi-data-breach"
+      },
+      {
+        "name": "Punto Informatico",
+        "url": "https://www.punto-informatico.it/attacco-nexi-rubati-dati-carte-cvv/"
+      }
+    ]
+  },
+  {
+    "slug": "rajasthan-government-websites-offline-suspected-ransomware-attack",
+    "date": "2026-12-24",
+    "cat": "Ransomware",
+    "sev": "high",
+    "title": "Rajasthan pulls state government websites offline after spotting a suspected ransomware attack early",
+    "dek": "Officials say the state data centre caught early signs of the attack and shut systems down, preventing data loss. Sites are being restored in phases.",
+    "body": "Several official websites of the Indian state of Rajasthan, including the main government portal, the state assembly's site and the Information and Public Relations Department's site, were unreachable on December 24 after what officials described as a suspected ransomware attack.\n## What officials said\nThe state's Information Technology and Communication Department said preparations were under way to target websites of various departments, and linked the activity to what it called a global wave of ransomware attacks on Microsoft-based platforms. The cybersecurity team at the Bhamashah State Data Centre noticed early signs of the attack and immediately shut systems down, which the department says prevented any data loss.\nThe sites were taken offline as a precaution and put through security checks, and are being brought back in phases once verified. Officials have not said how many sites were affected, which software was targeted, or who was behind the attempt.\n## Context\nThe department did not name a vulnerability, but its reference to Microsoft-based platforms comes as attackers continue to exploit NemesIIS (CVE-2026-142748), the critical ASP.NET flaw that has been used against IIS web servers worldwide since early December, including in intrusions that ended with ransomware. That link has not been confirmed for Rajasthan.\nShutting down early is costly for citizens who rely on online services, but defenders increasingly prefer it to the alternative: several organizations hit this month only discovered encryption or data theft after attackers had been inside for days.",
+    "who": "Rajasthan state government departments and residents who use state online services.",
+    "todo": "Government web operators running IIS/ASP.NET should confirm the December .NET Framework updates are installed and hunt for web shells and odd w3wp.exe child processes.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Week (PTI)",
+        "url": "https://www.theweek.in/wire-updates/national/2026/12/24/rajasthan-govt-websites-taken-offline-after-suspected-ransomware-threat.html"
+      }
+    ]
+  },
+  {
+    "slug": "lazarus-rewritten-blindingcan-backdoor-chrome-edge-app-bound-key-theft-japan",
+    "date": "2026-12-25",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "Lazarus rebuilds its BLINDINGCAN backdoor from scratch and adds Chrome and Edge password theft",
+    "dek": "Gen Digital found the new version on machines in Japan and the Philippines, with modern encryption, in-memory plugins and a tool to steal browsers' app-bound keys.",
+    "body": "North Korea's Lazarus Group has deployed a rewritten version of BLINDINGCAN, a backdoor CISA first documented in 2020, according to research by Gen Digital's Alexandru-Cristian Bardaș.\n## Where it was seen\nThe toolset was found on a machine in the Philippines on September 2, on a machine in Japan in November and on a second Japanese machine in mid-December. BLINDINGCAN is associated with Lazarus's long-running \"Operation Dream Job\" campaigns, which lure targets with fake job offers. The initial access vector in these cases is not known.\n## What changed\nThe commands available to operators are the same, but the rest has been replaced:\n- New cryptography (X25519 key exchange and ChaCha20), LZMA compression and a libcurl-based HTTPS transport.\n- Indirect system calls to dodge endpoint monitoring, with reconnaissance and plugins running in memory.\n- Persistence as a service in the netsvcs group or as an LSA security package loaded by lsass.exe at boot.\n- DLL sideloading using legitimate executables, with files placed in folders named after OpenAI, DnsCache and the LINE messenger to blend in.\n- A keylogger and clipboard plugin, and the ability to pull Chrome's and Edge's App-Bound Encryption key, letting operators decrypt saved passwords and cookies. A memory scan found the public ChromElevator tool.\n## Why it matters\nApp-Bound Encryption was Google's answer to infostealers that simply read browser databases. Groups like Lazarus now routinely defeat it, so stolen session cookies remain a direct route into cloud and crypto accounts, a familiar Lazarus goal.",
+    "who": "Organizations in Japan and the wider Asia-Pacific, especially in sectors Lazarus targets with job-offer lures such as defense, aerospace and crypto.",
+    "todo": "Warn staff about unsolicited job offers with attachments; alert on new LSA security packages and netsvcs services; watch for signed binaries loading DLLs from unusual folders; limit saved browser passwords on sensitive machines.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html"
+      }
+    ]
+  },
+  {
+    "slug": "wolfssl-three-client-certificate-authentication-bypasses-no-cves-5-9-6",
+    "date": "2026-12-24",
+    "cat": "Vulnerabilities",
+    "sev": "high",
+    "title": "Three wolfSSL client-certificate bypasses were fixed quietly, with no CVEs for scanners to flag",
+    "dek": "Servers that rely on wolfSSL for mutual TLS could accept clients they should reject. Version 5.9.6 fixes all three; two more issues remain unpatched.",
+    "body": "Researcher Abhinav Agarwal disclosed on December 24 three ways to get past client-certificate authentication in wolfSSL, the embedded TLS library used in IoT devices, appliances and some nginx builds. He scored each 9.1. None has a CVE, because wolfSSL says it does not issue CVEs retroactively once fixes are public, which means vulnerability scanners may never flag affected versions.\n## The three bypasses\n- A CA certificate sent by a client could end up in the server's trust store even after failing verification, and stay trusted until the worker process restarted. Affects 4.2.0 to 5.9.4; fixed in 5.9.6.\n- Intermediate certificates loaded alongside the server's own certificate were treated as trusted CAs, so any client certificate from the CA that issued the server's certificate would be accepted. Affects 3.11.0 to 5.9.2; fixed in 5.9.4.\n- A resumed TLS 1.3 session accepted a client certificate without proof the client held its private key. Affects 5.2.0 to 5.9.2; fixed in 5.9.4.\nAgarwal reproduced the issues using nginx 1.28.1 built against wolfSSL. Only servers that require client certificates are affected. There are no reports of exploitation.\n## Still open\nHe also reported two certificate verification issues in wolfSSL's OpenSSL compatibility layer that affect current releases, including 5.9.6, and have no fix yet. Details are being withheld until patches ship.",
+    "who": "Vendors and operators of devices and servers that use wolfSSL with client-certificate (mutual TLS) authentication, including nginx built against wolfSSL.",
+    "todo": "Upgrade to wolfSSL 5.9.6, ask device vendors which wolfSSL version they ship, review logs for unexpected successful client authentications, and watch for the next wolfSSL release.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Forethreat",
+        "url": "https://forethreat.com/news/wolfssl-client-certificate-auth-bypass-dec-2026/"
+      },
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html"
+      }
+    ]
+  },
+  {
+    "slug": "interpol-operation-haechi-vii-142-million-seized-5760-suspects",
+    "date": "2026-12-21",
+    "cat": "Policy & takedowns",
+    "sev": "info",
+    "title": "INTERPOL's HAECHI VII crackdown seizes $142 million and identifies 5,760 fraud suspects in 48 countries",
+    "dek": "The July–November operation targeted voice phishing, romance scams, sextortion, investment fraud and BEC, and blocked about 163,000 bank accounts.",
+    "body": "INTERPOL announced on December 21 the results of Operation HAECHI VII, a five-month campaign against cyber-enabled financial crime that ran from July to November across 48 jurisdictions, including the US, UK, India, Japan, South Korea, Nigeria, Singapore and Brazil.\n## The results\n- About $142 million seized: roughly $132 million in regular currency, $8 million in virtual assets and $2 million in property and vehicles.\n- 5,760 suspects identified, a provisional figure.\n- About 163,000 bank accounts blocked and 50 crypto wallets frozen.\n- INTERPOL Silver Notices issued to trace assets in several large cases.\nThe crimes targeted included voice phishing, romance scams, online sextortion, investment fraud, business email compromise, e-commerce fraud and money laundering through illegal online gambling.\n## Examples\nAuthorities in Palau froze about $1.6 million in stablecoins linked to suspected scam-centre activity. In a Cambodia–Singapore case, about $13 million was recovered from a BEC scam using INTERPOL's rapid stop-payment mechanism. Nigerian police arrested three people over a romance scam against a Korean victim and seized five domains. Meta disabled more than 222,000 accounts and 11,000 ad accounts, and Uppsala Security helped trace crypto. The operation was funded by the Korean National Police Agency.\n## Why it matters\nThe numbers are large but so is the problem: fraud losses run into tens of billions of dollars a year. The fast stop-payment recoveries show that reporting a fraudulent transfer within hours, not days, gives victims their best chance of getting money back.",
+    "who": "Victims of online fraud and the banks, platforms and police that handle reports.",
+    "todo": "If you are scammed, report it to your bank and police immediately, since fast reporting makes interception possible; businesses should confirm payment-detail changes by phone using known numbers.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "INTERPOL",
+        "url": "https://www.interpol.int/News-and-Events/News/2026/International-effort-to-tackle-financial-crime-seizes-USD-142-million-in-assets"
+      }
+    ]
+  },
+  {
+    "slug": "att-fcc-settlement-75-million-cybersecurity-2024-snowflake-breach",
+    "date": "2026-12-21",
+    "cat": "Policy & takedowns",
+    "sev": "info",
+    "title": "AT&T agrees to spend $75 million on security and pay $15 million to settle the FCC's probe of its 2024 breach",
+    "dek": "The FCC consent decree covers the Snowflake-linked theft of call and text records for about 109 million wireless customers.",
+    "body": "AT&T has agreed to invest at least $75 million in new cybersecurity and data protection measures and make a $15 million voluntary payment to the US Treasury to resolve a Federal Communications Commission investigation, the FCC announced on December 21.\n## The breach\nThe probe concerned the 2024 theft of call and text metadata for about 109 million AT&T wireless customers, described as the largest known exposure of US telecom customer data. Attackers used stolen credentials to log in to an AT&T workspace on the Snowflake cloud data platform, part of a wider campaign that hit more than 150 Snowflake customers whose accounts lacked multi-factor authentication. The records showed who customers called and texted and how often, but not the content.\n## The settlement\nThe FCC said AT&T had already spent more than $45 million on extra safeguards since the breach, on top of the new $75 million commitment. AT&T said it was one of many companies targeted by criminals abusing one vendor's product, that law enforcement arrested and charged those responsible with its help, and that it remains committed to protecting customer data.\n## A costly year\nThe FCC deal follows a $59 million settlement with 43 state attorneys general in mid-December over the 2024 incident and an earlier breach that exposed more than 70 million records, including 39 million Social Security numbers. In October a judge approved a $177 million class-action settlement over the same breaches. The cases show regulators treating weak access controls on third-party cloud data as the company's own failure.",
+    "who": "AT&T customers and any organization that stores sensitive data in third-party cloud platforms.",
+    "todo": "Enforce MFA and network restrictions on every cloud data platform account, including service and contractor logins, and rotate credentials that may have been exposed by infostealers.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Business Insurance (Reuters)",
+        "url": "https://www.businessinsurance.com/att-to-invest-75-million-in-cybersecurity-efforts-to-resolve-us-probe/"
+      }
+    ]
   }
 ]
