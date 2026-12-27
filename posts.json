@@ -10344,5 +10344,251 @@
         "url": "https://www.businessinsurance.com/att-to-invest-75-million-in-cybersecurity-efforts-to-resolve-us-probe/"
       }
     ]
+  },
+  {
+    "slug": "new-zealand-police-riod-intelligence-system-breach-vendor-data-retrieved",
+    "date": "2026-12-27",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "New Zealand Police say attackers took some data from a vendor-run intelligence system before it was shut down",
+    "dek": "Suspicious activity on the RIOD deployment and intelligence-sharing platform was spotted on Christmas Eve. Police say core systems were not touched but are still working out what was taken.",
+    "body": "New Zealand Police have confirmed a cyberattack on a third-party system used for operational intelligence, and say the intruders managed to pull some information out before the platform was taken offline.\n## What police have said\nSuspicious activity was detected on December 24. Police chief information officer Matt Winter told RNZ on December 27 that police believe they stopped the attack early, but that the attackers retrieved some information in that window. The vendor and the police cyber security team isolated and shut down the platform. Police say their core operational systems were not affected.\nRNZ identified the system as RIOD (Real-time Intelligence Operational Deployment), a shared view of emerging issues that police use to share intelligence, plan deployments and coordinate during events and emergencies. Police have not named the vendor.\n## What is still unknown\n- What kind of information was taken: personal details, internal reports or deployment plans.\n- How the attackers got in and how long they had access before December 24, when the activity was only noticed.\n- Who is behind it. No group has claimed the attack.\nPolice Minister Mark Mitchell said he had been assured police acted quickly to contain the threat. Under New Zealand privacy rules, a breach likely to cause serious harm must be reported to the Privacy Commissioner within 72 hours of an agency deciding it meets that bar; police have not yet said whether this one does.\n## Why it matters\nThe incident fits a pattern seen across the region this holiday season of attackers reaching government bodies through supplier-run platforms rather than core networks. Intelligence and deployment data is sensitive even when it holds no personal records, because it can reveal how and where police operate.",
+    "who": "New Zealand Police, people named in police intelligence records, and agencies that rely on vendor-hosted operational platforms.",
+    "todo": "Agencies should inventory vendor-hosted systems that hold sensitive data, require MFA and logging on supplier access paths, and rehearse shutting down third-party platforms quickly.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Cyber Security News",
+        "url": "https://cybersecuritynews.com/new-zealand-police-cyberattack/"
+      },
+      {
+        "name": "Malay Mail",
+        "url": "https://www.malaymail.com/news/world/2026/12/27/new-zealand-police-report-suspected-data-breach-say-core-systems-unaffected/248640"
+      }
+    ]
+  },
+  {
+    "slug": "blackboard-lms-offline-worldwide-security-incident-universities-exams",
+    "date": "2026-12-26",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Blackboard takes its learning platform offline worldwide after a security incident, cutting off universities before exams",
+    "dek": "Blackboard says an 'isolated subset' of LMS customers was affected but has kept the service down for everyone. Belgian universities are weighing whether to delay January exams.",
+    "body": "Blackboard, one of the most widely used learning management systems in higher education, pulled its platform offline for all customers on December 26 while it investigates a security incident.\n## What Blackboard has said\nIts first status notice, posted early on December 26 US Eastern time, said it was investigating a security incident and had taken the service down as a precaution. Later that day it said some customers had been affected, describing them as an isolated subset of its LMS customers. It has not said how many, named no institutions and given no cause. It has not confirmed that any data was taken, and says it will contact customers directly if their information was involved.\nThe platform was to stay down for every institution until at least the evening of December 27 US Eastern time, and Blackboard stopped giving fixed times for its next update.\n## Who is affected\n- In Belgium, KU Leuven, the University of Antwerp, Hasselt University, the University of Liège and several Flemish university colleges lost access to course material, according to VRT. KU Leuven said it did not yet know whether it was among the affected customers.\n- Antwerp said it could push back exams, which start on January 4, if the outage drags on.\n- Columbia Southern University in the US and the Chinese University of Hong Kong also reported outages.\n## Context\nBlackboard became a standalone company after its former parent Anthology went through Chapter 11 restructuring. The outage comes months after rival Canvas was taken down by a breach at its owner Instructure in May; nothing public links the two incidents.\nUniversities in Europe should note that, as data controllers, they may face GDPR breach-reporting duties once Blackboard formally tells them their data was affected.",
+    "who": "Universities, colleges and students using Blackboard Learn worldwide.",
+    "todo": "Prepare offline course and exam plans, warn students about Blackboard-themed phishing, and watch for a direct notice from Blackboard to start breach-reporting clocks.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Startup Fortune",
+        "url": "https://startupfortune.com/blackboard-takes-its-learning-platform-offline-over-a-security-incident/"
+      },
+      {
+        "name": "CASRAI",
+        "url": "https://casrai.org/news/blackboard-impacted-customers-subset-offline-27-december-2026"
+      },
+      {
+        "name": "Blackboard status page",
+        "url": "https://status.blackboard.com/"
+      }
+    ]
+  },
+  {
+    "slug": "mynaportal-electronic-application-system-breach-300000-people-my-number",
+    "date": "2026-12-25",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Japan's Digital Agency says a breach of Mynaportal application systems may have exposed data on 300,000 people",
+    "dek": "About 9,000 My Number IDs and 11,000 bank account numbers are among the data, mostly from applications people started but never finished. Some online services stay down until January.",
+    "body": "Japan's Digital Agency said on December 25 that unauthorized access to electronic application systems reached through Mynaportal, the national online government portal, may have exposed personal information on about 300,000 people.\n## What happened\nThe agency noticed multiple errors in the application system on December 19, began investigating and shut down two systems the same day: the electronic application system used for municipal procedures and the one-stop service for setting up a company. Digital Minister Shunji Furukawa announced the unauthorized access on December 22 without saying whether data had leaked. The cause is still under investigation.\n## What may have leaked\n- Names and addresses, mostly from applications that were started but not completed.\n- My Number identification numbers for about 9,000 people.\n- Bank account numbers for about 11,000 people, as entered by applicants. Balances were not exposed.\n- Possibly email addresses and phone numbers, which are still being counted.\nThe agency says the figures may change. It says the Mynaportal service itself, My Number cards, the My Number health insurance system and access to medical and tax records were not affected, and that no misuse had been confirmed as of December 25.\n## Services still suspended\nOnline applications for moving, passports and pensions, and changes to registered public-benefit bank accounts, remain unavailable. People are being told to apply at municipal counters, by post or at passport offices, and to contact the receiving office if a deadline is close. The agency hopes to restart in early January; separate scheduled maintenance takes all of Mynaportal down from December 29 to January 4.\nAffected people will be notified as they are identified. The agency warns that it never asks for passwords or card details by email or phone.",
+    "who": "People in Japan who used Mynaportal to start municipal or company-formation applications online.",
+    "todo": "Treat calls, texts and emails claiming to be from the Digital Agency with suspicion, never give passwords or card numbers, and watch bank accounts entered in online applications.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "ITmedia NEWS",
+        "url": "https://www.itmedia.co.jp/news/article/2612/25/2000004415/"
+      },
+      {
+        "name": "ScanNetSecurity",
+        "url": "https://scan.netsecurity.ne.jp/article/2026/12/25/57172.html"
+      }
+    ]
+  },
+  {
+    "slug": "nhg-health-singapore-crm-breach-1-1-million-nric-survey-app-ai-tools",
+    "date": "2026-12-24",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Singapore's NHG Health says 1.1 million people's data was exposed through a patient feedback app; minister suspects AI tools",
+    "dek": "Names, NRIC numbers and chronic disease codes were in the CRM system attackers accessed three times in August and September. Medical records and financial data were not involved.",
+    "body": "NHG Health, the public healthcare group serving central and northern Singapore, and Synapxe, the country's public healthcare IT agency, disclosed on December 24 that attackers accessed a customer relationship management (CRM) system holding data on about 1.1 million people.\n## What was exposed\n- Names, contact details and NRIC identity numbers.\n- Ages and administrative codes for chronic diseases.\nThe organizations say medical records and financial information were not exposed, because the CRM sits in an external cloud environment kept apart from patient record systems.\n## How it happened\nThe intrusion was found on December 22 during a cybersecurity check, but the attackers had accessed the CRM three times in August and September 2026. They got in through a feedback survey application used to manage patient interactions, by exploiting a weakness in the application and misusing a session key. The account involved was disabled and the surveys were taken offline. No further access was seen after a security update in October.\nInvestigators found no evidence that data was changed or taken out, and there has been no ransom demand. The incident has been reported to the Cyber Security Agency, the Personal Data Protection Commission and police.\n## The AI question\nHealth Minister Ong Ye Kung said the attack may have been opportunistic and may have used AI tools to find and exploit weaknesses. Authorities have not said which tools, if any, were involved. The Ministry of Health says it will update systems more often and add AI-based penetration testing.\nNHG Health has urged patients to watch for identity fraud and phishing that uses their personal details.",
+    "who": "About 1.1 million NHG Health patients and residents in Singapore; healthcare providers that run patient-facing survey or CRM apps.",
+    "todo": "Patients should be wary of calls and messages that cite their NRIC or health conditions; providers should review session handling and access logs on survey and CRM integrations.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/"
+      },
+      {
+        "name": "Malay Mail",
+        "url": "https://www.malaymail.com/news/singapore/2026/12/24/healthcare-cyber-incident-puts-names-nric-numbers-of-11-million-singapore-residents-at-risk/248385"
+      }
+    ]
+  },
+  {
+    "slug": "kfc-japan-breach-17-45-million-app-members-third-party-analytics-service",
+    "date": "2026-12-24",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "KFC Japan warns up to 17.45 million app members may be affected after hackers hit a third-party analytics service",
+    "dek": "Names, phone numbers, birth dates, emails and KFC prepaid card numbers with PINs may have been taken. KFC suspended some prepaid card functions.",
+    "body": "Kentucky Fried Chicken Japan has warned that personal data of its app members may have leaked after attackers breached a cloud-based data analytics service run by an outside company.\n## What happened\nThe analytics provider spotted unauthorized data extraction, and the access was discovered on December 18. KFC Japan disclosed the incident just before Christmas Eve, its busiest day of the year. It has not yet worked out how many people were affected, but says the total could reach 17.45 million customers and employees, roughly the size of its app user base.\n## Data that may be exposed\n- Membership numbers, full names, phone numbers, dates of birth and email addresses.\n- KFC card (prepaid card) numbers and their personal identification numbers.\n- Information linking accounts to outside services.\nKFC Japan says no credit card numbers were at risk because it does not store them, and no account passwords leaked because the app signs users in by email.\n## Response\nThe company says it has blocked the route the attackers used, suspended certain prepaid card functions and reported the incident to Japan's Personal Information Protection Commission. App ordering, online reservations and in-store pickup are working normally.\nThe breach follows a string of large incidents at Japanese restaurant and retail brands this autumn, including McDonald's Japan and Burger King Japan, as well as several firms caught up in the separate Yotpo review-platform breach.\n## Advice for customers\nKFC Japan is asking customers to be wary of unexpected messages, avoid clicking links or opening attachments in them, and contact support if they see unexplained account activity or KFC Card charges.",
+    "who": "KFC Japan app members and employees, and companies that send customer data to outside analytics platforms.",
+    "todo": "Customers should check KFC Card balances and ignore unsolicited messages; businesses should limit what customer data analytics vendors receive and review their access.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers"
+      },
+      {
+        "name": "Security Affairs",
+        "url": "https://securityaffairs.com/206366/uncategorized/kfc-japan-data-breach-may-expose-personal-information-of-17-45-million-users.html"
+      }
+    ]
+  },
+  {
+    "slug": "supre-skyglue-script-fake-payment-window-card-skimming-six-weeks-quickfetch",
+    "date": "2026-12-24",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Australian retailer Supré says a tampered monitoring script showed shoppers a fake payment form for six weeks",
+    "dek": "Card numbers, CVVs and contact details were captured from November 10 to December 24 through the SkyGlue tool. Sansec links the attack to the QuickFetch skimming crew.",
+    "body": "Australian fashion retailer Supré has confirmed that criminals stole payment card details from shoppers on its website for about six weeks, using code slipped in through a third-party website monitoring tool.\n## How the attack worked\nThe malicious code was injected through SkyGlue, an outside analytics and monitoring script loaded on Supré's online store. It showed some shoppers a fake payment window that captured whatever they typed. Independent researchers spotted it, and Supré switched off SkyGlue about a day later, ending the theft on December 24. The skimming began on November 10.\nAccording to security firm Dvuln, the code was served to about 30% of site traffic and collected:\n- Full card numbers, expiry dates and security codes.\n- Names, email addresses, phone numbers and postal addresses.\nShoppers who paid with Apple Pay, Google Pay or PayPal showed no sign of the same exposure. Supré has notified affected customers but has not published a number; some reports put the total at around 32,000.\n## Who is behind it\nDutch e-commerce security firm Sansec links the attack to QuickFetch, a group that has moved from hacking small shops to compromising scripts supplied to large retailers, including the recent attacks on DigiCert and Barnes & Noble.\nDvuln's chief executive noted that victims may not notice anything, because having to re-enter card details looks like an ordinary checkout glitch.\n## What shoppers should do\nSupré customers who were notified should replace their cards. Anyone who bought online during the affected period can ask their bank for a new card and should check statements for unfamiliar charges.",
+    "who": "Supré online shoppers between November 10 and December 24, and retailers that load third-party analytics or monitoring scripts on checkout pages.",
+    "todo": "Notified customers should cancel and replace cards; retailers should remove non-essential third-party scripts from payment pages and monitor script changes.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Traders Union",
+        "url": "https://tradersunion.com/news/companies/show/4851518-supre-online-card-skimming/"
+      },
+      {
+        "name": "Türkiye Today",
+        "url": "https://www.turkiyetoday.com/business/australian-fashion-retailer-supre-hit-by-cyberattack-affecting-32000-customers-3235206"
+      }
+    ]
+  },
+  {
+    "slug": "orlando-health-confirms-artex-ai-hacking-tool-attack-mychart-limited",
+    "date": "2026-12-24",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "Orlando Health confirms it took systems offline to fight off an attack using the Artex AI hacking tool",
+    "dek": "The health system says it is defending select systems against Artex. MyChart is back in limited form, but scheduling, bill pay and refill requests were still unavailable.",
+    "body": "Orlando Health has confirmed that the cyber event that knocked out its electronic systems and phones last week was an attack involving Artex, the AI-enabled hacking framework the FBI recently warned healthcare organizations about.\n## What the health system said\nIn a statement on December 24, Orlando Health said it shut systems down out of an abundance of caution to protect patients, staff and the organization, and that it is defending select systems against Artex. It is working with outside experts to restore systems, says it is making progress, and is sharing what it has learned with other health systems.\n## Impact on care\n- Staff said earlier in the week that they could not reach the Epic electronic records system and had switched to pen and paper.\n- MyChart patient access was restored in a limited form by December 24, but appointment scheduling, bill payment and prescription refill requests were still unavailable.\nOrlando Health has not said whether patient data was stolen, how many people may be affected, who is behind the attack or when full service will return. Local media report that lawsuits have already been filed alleging data theft.\n## Why it matters\nArtex has been linked to a wave of intrusions this month in which AI agents carry out reconnaissance and exploitation with little human input. The FBI has urged healthcare and nine other sectors to prepare for it. Orlando Health is one of the first major US hospital operators to name the tool publicly as the cause of an outage, which may help other providers match the activity to their own logs.",
+    "who": "Orlando Health patients and staff in Florida and Alabama, and other hospital systems facing Artex-style automated attacks.",
+    "todo": "Hospitals should review FBI guidance on Artex, test downtime procedures for EHR and phones, and hunt for signs of automated reconnaissance on exposed services.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Spectrum News 13",
+        "url": "https://spectrumlocalnews.com/orlando/news/2026/12/25/orlando-health-confirms-it-defended-against-cyberattack"
+      },
+      {
+        "name": "FOX 35 Orlando",
+        "url": "https://fox35orlando.com/news/orlando-health-cyberattack-disrupts-care-patient-claims-lawsuits-allege-data-theft"
+      }
+    ]
+  },
+  {
+    "slug": "quickfetch-skimmer-digicert-checkout-onelink-barnes-noble-clarip-scripts-sansec",
+    "date": "2026-12-23",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "QuickFetch skimming crew hits DigiCert's checkout and Barnes & Noble through tampered vendor scripts",
+    "dek": "Sansec says the group altered Clarip privacy scripts on December 21 and planted a card skimmer on DigiCert's cart via TransPerfect's OneLink service a day later.",
+    "body": "E-commerce security firm Sansec says a skimming group it calls QuickFetch has compromised scripts supplied by outside vendors to reach the checkout pages of large companies, including certificate authority DigiCert and bookseller Barnes & Noble.\n## Two vendor compromises in two days\n- On December 21, the attackers altered two scripts hosted by privacy software provider Clarip. Those scripts loaded on Barnes & Noble, SparkNotes, Paper Source, Music & Arts and Musician's Friend. Sansec says both were reported and cleaned the same day.\n- On December 22, Sansec found a card skimmer on DigiCert's shopping cart, injected through TransPerfect's OneLink website translation service. It captured card numbers, expiry dates, CVVs, names, addresses, phone numbers and emails, encrypted them with an RSA key and sent them out over WebRTC. Sansec checked 77 other OneLink customers and found no malicious code, suggesting DigiCert was singled out.\n## Who is QuickFetch\nSansec says the group has been active since at least June, first hitting 72 small online stores, then switching to supply-chain attacks in October and moving on to major brands in December. It suspects the attackers modify legitimate JavaScript files stored on cloud platforms such as Amazon S3, Azure and Google Cloud using stolen credentials or misconfigurations.\nSansec ties earlier activity against Fandango, Gap, Lowe's, Spectrum, PacSun and others to the same crew through a shared RSA key, common servers and domains registered seconds apart. Only Fandango has confirmed a breach; the rest are unverified.\n## What to do\nSansec has published indicators of compromise. Shoppers can limit risk with one-time virtual cards or spending limits.",
+    "who": "Customers who bought from DigiCert or the affected Barnes & Noble-family sites around December 21–22, and any company loading vendor JavaScript on checkout pages.",
+    "todo": "Block QuickFetch indicators, monitor checkout pages for script changes and unexpected WebRTC connections, and lock down cloud storage buckets that host vendor scripts.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards"
+      },
+      {
+        "name": "TechRadar",
+        "url": "https://techradar.com/pro/security/digicert-website-hit-in-supply-chain-attack-hackers-use-credit-card-skimmer-to-plant-malicious-code-which-stole-payment-card-data"
+      }
+    ]
+  },
+  {
+    "slug": "itch-io-breach-2015-database-copy-old-server-source-code-keys",
+    "date": "2026-12-23",
+    "cat": "Breaches",
+    "sev": "info",
+    "title": "itch.io says hackers stole a 2015 database copy and source code from an old server",
+    "dek": "Accounts made before April 2015 are affected, with bcrypt password hashes, purchase records and some developer keys. itch.io disabled old passwords on about 43,000 accounts.",
+    "body": "Indie game marketplace itch.io has disclosed that attackers stole data on accounts registered before April 2015, along with some website source code, from an older server.\n## What was taken\nFounder Leaf Corcoran said there is no sign the attackers reached current infrastructure or databases, and no account or purchase data from after April 2015 was taken. The 2015 database copy contained:\n- Usernames, email addresses and bcrypt password hashes, plus guest purchase history. Corcoran said the old hashes used a lower work factor than is recommended today, so a determined attacker could crack some of them.\n- IP addresses, names, addresses and partial card numbers for some purchases.\n- Seller sales and payout records and PayPal emails, and for a small group, bank names and the last four digits of account numbers.\n- Developer API keys and external game keys, such as Steam keys.\n## What the attackers did with it\nThey read profile, game and earnings data for a limited number of accounts, used old email verification links to get into 10 accounts without changing them, claimed 575 old purchases through accounts they created, and read some records held by the payment processor. They also got a small number of external keys, which itch.io reversed and reported to the developers.\n## Response\nitch.io cancelled exposed API keys, login links and access tokens, replaced old download links and keys, and disabled old passwords for about 43,000 accounts. It has not said how the attackers got in, and no group has claimed the theft.\n## Advice\nAnyone who still uses a pre-2015 itch.io password, especially on other sites, should change it and turn on two-factor authentication. Expect phishing that uses the stolen details.",
+    "who": "itch.io users and sellers with accounts created before April 2015.",
+    "todo": "Change any reused password from that era, enable 2FA on itch.io, and regenerate any API keys or game keys tied to old itch.io pages.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users"
+      },
+      {
+        "name": "GamingOnLinux",
+        "url": "https://gamingonlinux.com/2026/12/game-store-itch-io-revealed-a-security-incident"
+      }
+    ]
+  },
+  {
+    "slug": "dospara-thirdwave-breach-7-27-million-customers-26-years-bank-accounts",
+    "date": "2026-12-23",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Dospara operator Thirdwave says a breach may have exposed 7.27 million customers' data going back 26 years",
+    "dek": "Names, addresses, birth dates and bank account details from June 2000 onward may have been viewed. Card data and passwords were not involved, the Japanese PC retailer says.",
+    "body": "Thirdwave, the company behind Japanese PC retailer Dospara, said on December 23 that unauthorized access to its systems may have exposed information on 7,275,328 people.\n## Who is affected\nThe data covers Dospara members, customers of its Safety Service support plan and people who used its used-goods buyback service, from June 16, 2000 through December 19, 2026, about 26 years of records.\n## What may have been exposed\n- Names, email addresses, phone and fax numbers, dates of birth, gender, postal codes and addresses.\n- Bank account information, quote and purchase history, and Dospara member numbers.\n- For business customers, corporate member numbers, company names and department names.\nWhich fields apply depends on the service used. Thirdwave says credit card data, member login passwords and identity documents were not involved.\n## Timeline\nThe attackers got in on December 18 and 19. Thirdwave found traces between December 21 and 23, shut down the affected systems and found signs the data had been viewed. Parts of the Dospara website are down for emergency maintenance, though customers can still buy products. Thirdwave is notifying affected customers by email and letter.\n## A second incident\nOn December 16 the company had separately reported that a breach at product review platform Yotpo may have exposed about 900,000 Dospara customer email addresses. Thirdwave says the new incident is a different one. The pairing shows how retailers can face both their own intrusions and supplier breaches in the same month.\n## Advice\nCustomers should expect phishing that uses their real name, address and purchase history, and watch bank accounts registered for buyback payments.",
+    "who": "Dospara members, Safety Service subscribers and buyback customers in Japan since 2000.",
+    "todo": "Be wary of messages citing Dospara orders, check bank accounts used for buyback payments, and businesses should purge decades-old customer records they no longer need.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "ITmedia NEWS",
+        "url": "https://www.itmedia.co.jp/news/article/2612/24/2000004366/"
+      },
+      {
+        "name": "@IT",
+        "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/25/news052.html"
+      }
+    ]
+  },
+  {
+    "slug": "nomad-bridge-heist-alexander-gurevich-pleads-guilty-money-laundering",
+    "date": "2026-12-22",
+    "cat": "Policy & takedowns",
+    "sev": "info",
+    "title": "Israeli-Russian man pleads guilty to laundering $2.9 million taken in the 2022 Nomad Bridge heist",
+    "dek": "Alexander Gurevich, arrested at Ben Gurion Airport in 2025, admitted three money laundering counts tied to the $190 million exploit. Sentencing is set for March 2027.",
+    "body": "Alexander Gurevich, a 49-year-old dual Israeli and Russian citizen, has pleaded guilty in the United States to three counts of money laundering connected to the August 2022 Nomad Bridge exploit, the Justice Department announced.\n## The heist\nOn August 1, 2022, a flaw in Nomad's Replica smart contract let anyone copy a working exploit transaction and drain funds. More than $190 million in ETH, USDC, WBTC and other tokens was taken from the cross-chain bridge, much of it by copycats once the method became public.\n## Gurevich's role\nProsecutors say Gurevich took about $2.89 million in four transactions of 103 WBTC and 300 WETH. He is not believed to have found the flaw or written the original exploit, but prosecutors describe him as playing a central role. According to the case, he then:\n- Swapped the funds across several cryptocurrencies.\n- Used over-the-counter brokers, non-custodial exchanges and offshore accounts tied to opaque or fake companies.\n- Cashed out part of the money through services that did not follow know-your-customer rules.\nBlockchain analysis firm TRM Labs helped identify him. Israeli police arrested him in May 2025 at Ben Gurion Airport as he was about to board a flight to Russia, and he was later extradited to the US.\n## What comes next\nSentencing is scheduled for March 2027. Each count carries a maximum of 20 years in prison. The case shows that, years after a DeFi exploit, investigators can still trace and prosecute people who moved stolen funds, even when they did not write the attack code.",
+    "who": "DeFi bridge operators, crypto exchanges and OTC desks that may handle laundered funds.",
+    "todo": "Exchanges and OTC desks should screen deposits against known exploit wallets and enforce KYC; bridge operators should audit upgrade paths that touch message verification.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://bleepingcomputer.com/news/security/man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-heist"
+      },
+      {
+        "name": "Finance Magnates",
+        "url": "https://www.financemagnates.com/forex/two-passports-one-plea-israeli-russian-admits-laundering-nomad-crypto/"
+      }
+    ]
   }
 ]
