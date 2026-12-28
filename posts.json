@@ -10590,5 +10590,271 @@
         "url": "https://www.financemagnates.com/forex/two-passports-one-plea-israeli-russian-admits-laundering-nomad-crypto/"
       }
     ]
+  },
+  {
+    "slug": "vodafone-uk-breach-under-25000-customers-bank-account-sort-codes-partial-card",
+    "date": "2026-12-27",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Vodafone says an intruder reached customer data for fewer than 25,000 UK customers, including some bank details",
+    "dek": "Vodafone spotted unauthorized access to parts of its digital systems on December 22 and began emailing affected customers on December 27. Calls and data services were not hit.",
+    "body": "Vodafone has told some UK customers that an unauthorized third party got into parts of its digital environment and viewed customer information. The company says it detected the intrusion on December 22, took the affected systems offline straight away, and has seen no further suspicious activity since.\nAffected people were contacted by email on Sunday, December 27. Vodafone puts the number at fewer than 25,000 UK customers, a small slice of the roughly 28 million customers of the combined VodafoneThree business. Its mobile and broadband communications services were not affected.\n## What may have been exposed\nVodafone describes the data as limited and says the details vary from person to person. A customer notice posted to Reddit, and reported by BleepingComputer, listed email addresses, Vodafone account information such as recent device purchases, partial payment card details, and bank account numbers with sort codes. The same notice said online banking logins, passwords and PINs were not involved. Vodafone has not published a full list of data types, so one notice may not reflect every customer's case.\n## What is still unknown\nThe company has not said how the attacker got in, whether data was copied out, or who was responsible. No group has claimed the attack. Vodafone has reported the incident to the Information Commissioner's Office and other UK authorities.\nBank account numbers and sort codes on their own cannot be used to empty an account, but combined with names and contact details they make convincing scam calls and messages, and in some cases fraudulent direct debit setups, far easier.",
+    "who": "Vodafone UK customers who received a breach notice, and anyone who may get follow-up scam calls, texts or emails posing as Vodafone or their bank.",
+    "todo": "If notified, watch bank statements for unfamiliar direct debits, treat calls or messages citing your Vodafone account or bank details with suspicion, never share one-time codes, and use Vodafone's official fraud guidance.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/"
+      },
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack/"
+      }
+    ]
+  },
+  {
+    "slug": "rogers-second-breach-2026-internal-system-internet-tv-customers-ontario",
+    "date": "2026-12-26",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Rogers discloses its second breach of 2026, this time an internal system for internet and TV customers",
+    "dek": "Names, contact details and Rogers account numbers of some residential and business internet and TV customers in three provinces may have been exposed after an intrusion detected on December 20.",
+    "body": "Canadian telecom Rogers Communications has begun notifying some internet and TV customers that their personal information may have been compromised, the company's second publicly disclosed breach this year.\nRogers says it detected unauthorized access on December 20 to an internal system that supports operations for residential and business internet and TV customers in Ontario, New Brunswick, and Newfoundland and Labrador. Notifications went out on December 26.\n## What was involved\nThe information that may have been exposed includes customer names, email addresses, postal addresses, phone numbers and Rogers account numbers. Rogers says financial information, passwords and dates of birth were not part of the affected data.\nThe company has not said how many customers are affected, and it has not confirmed that data was actually taken. For scale, Rogers reports about 4.5 million retail internet subscribers and 2.4 million TV subscribers across Canada, though only part of that base is in the affected regions.\n## Response and context\nRogers says it secured the platform, opened an investigation and contacted law enforcement. No cybercrime group has claimed the intrusion.\nIn March, Rogers and its Fido brand disclosed a separate breach that exposed customer contact and account details. Rogers says it has not yet determined whether the two incidents are connected.\nAccount numbers plus contact details are the raw material for convincing impersonation. Criminals can use them to pose as Rogers support, or to attempt account changes and SIM swaps at the carrier.",
+    "who": "Rogers residential and business internet and TV customers in Ontario, New Brunswick, and Newfoundland and Labrador.",
+    "todo": "Be wary of calls, texts or emails claiming to be Rogers that cite your account number; add or update an account PIN with Rogers; contact the company only through its official channels.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/"
+      },
+      {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/"
+      }
+    ]
+  },
+  {
+    "slug": "mistral-ai-vibe-cloud-sandboxes-breach-source-code-session-history",
+    "date": "2026-12-27",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Mistral AI says intruders reached Vibe cloud sandboxes that may have held customers' code and session history",
+    "dek": "Sandboxes created on November 3 and 4 were accessed. Mistral cannot say exactly what was copied and is telling customers to rotate any secrets stored there.",
+    "body": "French AI company Mistral AI has disclosed that an unidentified attacker gained access to a limited number of the cloud sandboxes behind Vibe, its coding and productivity tool. The company began emailing affected customers on December 24 and confirmed the incident to AFP on December 27.\n## What was exposed\nThe sandboxes involved were created on November 3 and 4 and were running when the intrusion happened. According to Mistral's notice, they may have contained customers' source code from linked GitHub repositories, files uploaded to Vibe, and the content and history of Vibe sessions. Mistral says it cannot confirm exactly what was in each sandbox or what the attacker copied. Data submitted after November 4 was not exposed, the company says.\nMistral told AFP the access was contained within a few hours. It revoked the system credentials the attacker had stolen and decommissioned the affected sandboxes.\n## What is not known\nMistral has not said how the attacker got in, how many customers are affected, or why the notifications came roughly seven weeks after the intrusion. No one has claimed responsibility.\nThis is the second security incident at Mistral this year. In May, a breach linked to the Mini Shai-Hulud supply chain campaign gave attackers access to some of the company's code repositories.\nCoding-agent sandboxes are a rich target because they often hold more than code: environment files, API keys and tokens frequently end up in the same workspace an agent is given to work in.",
+    "who": "Mistral Vibe users whose sessions ran in cloud sandboxes in early November 2026, and the organizations whose repositories were connected to them.",
+    "todo": "If notified, rotate any API keys, tokens, passwords or other secrets that were in repositories or files used with Vibe around November 3-4, review GitHub audit logs for unusual access, and check connected services for misuse.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/"
+      }
+    ]
+  },
+  {
+    "slug": "mspbots-breach-msps-revoke-api-keys-entra-apps-it-glue-passwords-huntress",
+    "date": "2026-12-25",
+    "cat": "Breaches",
+    "sev": "critical",
+    "title": "MSPbots breach: MSPs told to revoke every key and app permission after attackers pulled secrets from partner systems",
+    "dek": "The MSP automation vendor told current and past customers to cut all access. Huntress saw stolen Microsoft 365 app secrets abused and disabled over 1,000 MSPbots apps.",
+    "body": "MSPbots, which sells ticket triage, reporting and automation tools to managed service providers, has disclosed a security breach and told every current and former customer to revoke all the API keys, access tokens and application permissions they ever granted it. Customers were emailed on the night of December 24, and chief executive Daniel Wang posted the warning publicly on December 25.\n## What attackers did\nMSPbots has not said how its environment was breached or how many customers are affected, but security firm Huntress described what it saw. On December 24, an attacker sent SQL queries through MSPbots' cloud to the company's agent running on an MSP's PSA server, pulled out a stored Microsoft 365 application secret and enabled command execution. Huntress isolated the host and found no malware or ransomware.\nThe next day Huntress confirmed that MSPbots Entra ID applications were being abused in other partner environments, and it disabled more than 1,000 of them across the Microsoft 365 tenants it protects. At a second MSP, more than 450 stored passwords belonging to the MSP and two of its clients were read from IT Glue in about 12 minutes. Wang said credentials for about ten clients were exposed before access was cut off.\n## Vendor guidance\nDocumentation platform Hudu told customers to delete every key MSPbots used, including old ones, not to issue replacements until MSPbots says it is safe, and to rotate any credentials stored in records the key could read. Kaseya issued similar advice.\nThe incident follows a run of attacks on MSP tooling this month, including the Thread platform intrusion and the ClickDimensions and Dicker Data incidents, all of which turned trusted integrations into a path into many customer tenants at once.",
+    "who": "Managed service providers that use or once used MSPbots, and their clients whose Microsoft 365 tenants, PSA, RMM or documentation tools were connected to it.",
+    "todo": "Remove MSPbots enterprise apps and consents from every Microsoft 365 tenant; revoke its keys in IT Glue, Hudu, PSA and RMM tools; rotate passwords those keys could read; review Entra sign-in and audit logs and mailbox rules from December 23 onward.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Hudu",
+        "url": "https://community.hudu.com/discussions/post/mspbots-security-incident-what-hudu-customers-should-do-now-OoE3U75jzVbArEg"
+      },
+      {
+        "name": "SMTPedia",
+        "url": "https://smtpedia.com/mspbots-breach-revoke-api-keys-microsoft-365-entra-apps/"
+      }
+    ]
+  },
+  {
+    "slug": "china-erp-bank-direct-connect-attacks-50-payment-firms-kingdee-yonyou",
+    "date": "2026-12-24",
+    "cat": "Threat actors",
+    "sev": "critical",
+    "title": "Attackers abused ERP-to-bank links to push fraudulent transfers at more than 50 Chinese payment firms",
+    "dek": "Caixin reports that intruders altered Kingdee and Yonyou ERP setups to send payment orders straight to banks. Losses run to millions of yuan, and companies were told to unplug PCs.",
+    "body": "A wave of intrusions targeting settlement accounts at more than 50 third-party payment companies in China has led ERP vendors to issue urgent warnings and banks to tighten transfer approvals, according to Chinese business outlet Caixin, whose December 26 report was picked up by international media.\n## How the attacks worked\nMany of the targeted firms run enterprise resource planning software from Kingdee or Yonyou that is connected to their banks through a bank-enterprise direct connection. That link lets the ERP system send payment instructions to a bank without anyone logging in to online banking. Attackers broke into corporate ERP and office automation systems through weaknesses on the customer side, then changed system code so the software would send transfer orders that looked routine to the bank. In one case, a China UnionPay source said the compromised interface belonged to an outside provider acting as an agent for a Shanghai payment company.\nAt least one firm lost several million yuan. The most recent attack Caixin described took place on December 24. Reports say no mainland bank was itself breached.\n## Response\nKingdee and Yonyou warned customers on December 25. Kingdee advised second-level approval for bank payments, payee whitelists, transaction limits, and suspending direct-connection payments if needed. Banks urged corporate clients to add approval steps, and some company finance staff were told over the weekend to disconnect office computers and remove payment hardware tokens.\nCaixin linked the attacks to the AI-assisted financial intrusions seen internationally since late September but did not identify the tools or the attackers, so that link remains unverified.",
+    "who": "Companies in China, and elsewhere, that let ERP or treasury software send payments to banks automatically, plus payment firms and banks that accept those instructions.",
+    "todo": "Require out-of-band human approval for direct-connect payments, whitelist payees and cap amounts, patch internet-facing ERP and office automation systems, and alert on code or configuration changes to payment modules.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "SiliconANGLE",
+        "url": "https://siliconangle.com/2026/12/27/more-than-50-chinese-payment-firms-targeted-by-hackers-using-ai-tools/"
+      },
+      {
+        "name": "Archyde",
+        "url": "https://www.archyde.com/chinese-firms-ordered-disconnect-computers-cyberattacks-bank-payment-links/"
+      }
+    ]
+  },
+  {
+    "slug": "springer-nature-cyber-incident-nature-springerlink-bmc-offline",
+    "date": "2026-12-24",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Springer Nature takes Nature, SpringerLink and BMC offline after a cybersecurity incident",
+    "dek": "The publisher shut down systems itself on December 24 and says it has no evidence customer data was affected. Manuscript submissions and many open access papers are unreachable.",
+    "body": "Academic publisher Springer Nature has taken several of its main platforms offline following a cybersecurity incident, disrupting access to journals, author submissions and peer review worldwide.\nThe outage began on December 24. Two days later, the websites for Nature, SpringerLink and BMC, as well as the Snapp manuscript submission system used by more than 1,000 journals, were all returning a service unavailable error, according to checks by TNW. Research Square and the customer support site were still working.\n## What the company says\nIn a statement on Christmas Day, Springer Nature said it had shut down some systems itself as a security precaution and was working with outside specialists to understand the scope of the incident. It said there is currently no evidence that customer data has been affected. Chief publishing officer Harsh Jegadeesan later emailed users to apologize and said teams were working around the clock.\nThe company has not described what happened, said whether attackers got into its network, or named anyone responsible. It has not said the incident involves ransomware. It also has not said whether unpublished manuscripts and confidential peer reviews are safe, and it has given no date for restoring services.\n## Knock-on effects\nOpen access papers whose only copy lives on the publisher's sites are currently unreachable, although copies deposited in PubMed Central remain available. Authors and reviewers working to deadlines have no way to submit material while Snapp is down.\nThe outage is one of several recent incidents to hit education and research, including the Blackboard learning platform outage that began the same week, which reports say is not connected.",
+    "who": "Researchers, authors, peer reviewers, libraries and institutions that rely on Nature, SpringerLink, BMC and the Snapp submission system.",
+    "todo": "Use PubMed Central or institutional repositories for open access copies; keep local copies of submissions and reviews; be alert to phishing that poses as Springer Nature restoration or login emails.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "TNW",
+        "url": "https://thenextweb.com/news/springer-nature-cybersecurity-incident-nature-offline"
+      }
+    ]
+  },
+  {
+    "slug": "krakow-city-hall-cyberattack-mkrakow-app-parking-transit-offline",
+    "date": "2026-12-24",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Cyberattack on Krakow city hall knocks out municipal services and the mKraków app",
+    "dek": "The city disconnected its IT systems from the internet after an attack on December 23-24. Officials found no sign of encryption but cannot rule out that residents' data was taken.",
+    "body": "Krakow, Poland's second-largest city, is dealing with a cyberattack on its municipal administration that disrupted most of its electronic services over Christmas.\nThe attack took place on December 23 and 24, The Record reports. In response, the city cut its IT infrastructure off from the internet to protect data and stop further damage. That move, rather than the attack itself, caused most of the outages, officials said, adding that the vast majority of systems are still technically working.\n## What is affected\nResidents have been unable to get official documents, certificates and administrative decisions issued, or to make payments at municipal offices. Email and phone contact with the city have been limited. The mKraków app, which residents use to pay for parking, buy and show transit passes, check timetables and access municipal benefits, has also been disrupted.\nMayor Łukasz Gibała said the city was dealing with the aftermath of a cyberattack. Authorities asked people to visit offices only for urgent matters and to use regular post until email returns.\n## Data and attribution\nOfficials say they have found no evidence so far of data encryption or widespread data destruction, and the incident has not been described as ransomware. They are still checking whether personal data was stolen and say they cannot rule it out.\nNo one has claimed the attack, and no restoration timeline has been given. It comes during a run of incidents in Poland this month, including attacks on energy companies Orlen and Tauron and a data breach at LOT Polish Airlines; it is not known whether any of these are connected.",
+    "who": "Krakow residents and businesses that use city hall services or the mKraków app, including for parking, transit passes and benefits.",
+    "todo": "Keep paper or alternative proof of transit passes and parking payments, use regular mail for urgent city business, and watch for phishing or fake payment requests that exploit the outage.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/krakow-poland-cyberattack-outages"
+      }
+    ]
+  },
+  {
+    "slug": "axis-bank-cybersecurity-incident-indian-banks-wave-december",
+    "date": "2026-12-27",
+    "cat": "Breaches",
+    "sev": "info",
+    "title": "Axis Bank reports a cybersecurity incident as the count of Indian lenders hit this month keeps climbing",
+    "dek": "Axis says its digital banking and payments are running normally. It is at least the ninth Indian lender to disclose a cyber incident in two weeks.",
+    "body": "Axis Bank told Indian stock exchanges late on December 27 that it had detected a cybersecurity incident and had started precautionary and remedial measures.\n## What the bank disclosed\nIn the filing, made under SEBI's listing disclosure rules, Axis said a preliminary assessment found no impact on its operations or business continuity, and that its digital banking and payment services are unaffected and running as usual. A more detailed assessment is under way.\nThe disclosure is brief. It does not say what caused the incident, which systems were involved, when it was detected, or whether any customer data was accessed or money lost. Axis has not asked customers to take any action.\n## A broader wave\nBy media tallies, Axis is at least the ninth Indian lender to report a cyber incident in roughly two weeks. Others include Punjab & Sind Bank, Indian Bank, which disabled internet banking, and Bank of India, which suspended some online fund transfers after a suspected credential compromise. Kotak Mahindra Bank, CSB Bank, Karur Vysya Bank and the cooperative Saraswat Bank have also reported incidents. Counts vary because some reports include attempted attacks.\nThe Reserve Bank of India has not made a public statement about the Axis incident. Summaries of RBI rules say banks must report cyber incidents to the regulator within six hours of detection and also notify CERT-In.\nNo group has been publicly linked to the Axis disclosure, and it is not known whether the incidents at different banks are related.",
+    "who": "Axis Bank customers, and customers of other Indian banks that have reported incidents this month.",
+    "todo": "Ignore calls or messages asking for OTPs, PINs or card details in the name of a bank 'security check'; enable transaction alerts; contact the bank only through official numbers or the app.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Logical Indian",
+        "url": "https://thelogicalindian.com/axis-bank-cybersecurity-incident-138658/"
+      },
+      {
+        "name": "Shattered",
+        "url": "https://shattered.io/axis-bank-cyber-incident-ninth-lender-two-weeks-no-impact-dec-28/"
+      }
+    ]
+  },
+  {
+    "slug": "open-mercato-ci-secrets-leaked-npm-tokens-signing-keys-compromised-maintainer",
+    "date": "2026-12-27",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Compromised maintainer account dumped Open Mercato's npm tokens and signing keys into public CI logs",
+    "dek": "Short-lived pull requests across seven repositories printed 32 secrets in encoded form. No malicious package release has been confirmed, but rotation has not been verified.",
+    "body": "A compromised maintainer account and a project GitHub App were used on December 26 and 27 to run workflows that leaked CI secrets from the Open Mercato open source project into public GitHub Actions logs, according to an analysis by StepSecurity.\n## How it happened\nOver about four hours on December 26, the maintainer account opened six pull requests from branches inside the project's repositories rather than forks. Because of how the workflows were configured, changed workflow files ran with access to stored secrets before anyone reviewed them. The workflows printed secret values in base64 and hex, which slipped past GitHub's masking of exact values. Most pull requests were closed within minutes and their branches deleted, but the job logs stayed public.\nThe attacker also tried 17 AWS logins through GitHub's OIDC integration, all denied, and failed to SSH into a deployment server using a leaked key. Early on December 27, the open-mercato-builder-stage GitHub App pushed similar workflows to a contributor's personal repository, requesting more than 100 secret names.\n## What leaked\nStepSecurity confirmed 32 non-empty secret values across four repositories, including npm publish tokens, the private key of the GitHub App used for releases, Apple, SignPath and Tauri code-signing material, Cloudflare and GitHub Container Registry tokens, and the deployment server's SSH key.\nThree preview builds of cezar-cli, cezar-run and @open-mercato/cezar were published from the attacker's pull request; StepSecurity found no malicious changes in them but warns against using them. Other releases looked routine. The project has moved npm publishing to trusted publishing, but rotation of the exposed secrets had not been confirmed. How the account was compromised is unknown.",
+    "who": "Users of Open Mercato npm packages, its desktop app and Homebrew builds, and anyone who installed the open-mercato-builder-stage GitHub App.",
+    "todo": "Pin reviewed versions and avoid the 0.22.0-pr3162.8764 preview builds; run npm audit signatures; hold desktop and Homebrew updates until keys are rotated; suspend the builder GitHub App; review workflow runs since December 11.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "StepSecurity",
+        "url": "https://www.stepsecurity.io/blog/open-mercato-ci-incident-maintainer-account-ci-secrets-npm"
+      },
+      {
+        "name": "SafeDep",
+        "url": "https://safedep.io/blog/open-mercato-ci-secrets"
+      }
+    ]
+  },
+  {
+    "slug": "vim-cve-2026-160591-modeline-terminal-key-codes-command-execution-9-2-1608",
+    "date": "2026-12-27",
+    "cat": "Vulnerabilities",
+    "sev": "high",
+    "title": "Opening a crafted text file in terminal Vim can run commands, even with strict modeline checks on",
+    "dek": "CVE-2026-160591 lets a modeline redefine terminal key codes so the terminal's own replies become keystrokes. Patch 9.2.1608 fixes it; disabling modelines is not a full fix.",
+    "body": "The Vim project has fixed a high-severity flaw, CVE-2026-160591 (CVSS 8.5), that can let a booby-trapped text file run operating system commands with the privileges of whoever opens it in terminal Vim.\n## How it works\nModelines are short settings lines embedded in a file that Vim applies automatically. To limit abuse, the modelinestrict option, on by default, only allows a list of safe options to be set this way. But terminal key codes were not checked against that list, even though Vim's documentation says modelines cannot set them. A crafted file could therefore redefine what the terminal's automatic replies mean, such as its answer to Vim's cursor-position query. When the terminal answered, Vim would read the reply as keystrokes that ran an attacker-chosen command. The same trick works on an already-open editor through focus-gained and focus-lost replies.\nAll Vim versions before 9.2.1608 running in a terminal on Unix-like systems are affected when modelines are enabled, which is the default for everyone except root, and the terminal answers the query. The graphical version is not affected. The issue was reported by a researcher using AI assistance.\n## Fixes and mitigations\nPatch 9.2.1608 blocks setting key codes from a modeline or inside the sandbox; 9.2.1611 or later contains all six fixes in the same batch. Distributions may backport the fix under older version numbers, so check vendor advisories.\nTurning modelines off helps but is not enough: the same sandbox gap can be reached through a crafted tags file. No exploitation in the wild had been reported at disclosure.",
+    "who": "Developers, administrators and anyone who opens untrusted files or projects in terminal Vim on Linux, macOS or other Unix-like systems.",
+    "todo": "Update to Vim 9.2.1611 or a vendor build that includes the fix; until then avoid opening untrusted files or tags files in terminal Vim and consider 'set nomodeline'.",
+    "cves": [
+      "CVE-2026-160591"
+    ],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html"
+      }
+    ]
+  },
+  {
+    "slug": "amcastealer-windows-infostealer-chrome-app-bound-encryption-discord-threatmon",
+    "date": "2026-12-26",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "AmcaStealer poses as a Microsoft service and works around Chrome's App-Bound Encryption to steal logins",
+    "dek": "ThreatMon analyzed four builds of the Electron-based Windows stealer, which takes passwords, cookies, Discord MFA codes and crypto wallets, then sends them out via Discord webhooks.",
+    "body": "Researchers at ThreatMon have published an analysis of AmcaStealer, a new Windows information stealer that disguises itself as a Microsoft system component and is built to get around Chrome's App-Bound Encryption.\nThreatMon examined four builds dated between December 4 and December 23 and released its findings on December 26.\n## Disguise and delivery\nThe portable installer unpacks an Electron application named WindowsSystemService.exe. Later builds were signed with a self-signed certificate labeled Microsoft Corporation, which looks official at a glance but does not prove Microsoft published it. ThreatMon did not establish how the installers reach victims or how many people have been infected.\n## Getting past Chrome's protection\nChrome's App-Bound Encryption, introduced in Chrome 127 on Windows, ties protected data such as cookies to the browser itself and uses a Windows service to check which program is asking for the keys. ThreatMon found five separate routes in AmcaStealer's code for recovering those keys, including running code inside the browser process and acting with Windows system privileges. This sidesteps the access checks rather than breaking the encryption.\n## What it steals\nThe malware collects saved passwords, session cookies, payment details and cryptocurrency wallet data from Chromium browsers and Firefox. It goes after Discord, capturing password changes, multifactor codes and backup codes, as well as Telegram sessions, FTP credentials and files that look like wallet recovery phrases.\nInstead of a dedicated command server, the analyzed builds send stolen data through Discord webhooks and push larger archives to public file-sharing services.",
+    "who": "Windows users, especially gamers, crypto holders and Discord or Telegram users who download software from unofficial sources.",
+    "todo": "Block unsigned or self-signed binaries posing as Microsoft components, watch for unknown Electron apps in user profiles, alert on outbound traffic to Discord webhooks from non-Discord processes, and reset passwords and sessions after any infection.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Cyber Security News",
+        "url": "https://cybersecuritynews.com/new-windows-malware"
+      }
+    ]
+  },
+  {
+    "slug": "italy-csirt-active-exploitation-smb-signing-flaw-cve-2026-126983-still-unpatched",
+    "date": "2026-12-26",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "Italy's CSIRT reports active exploitation of the unpatched Windows SMB signing flaw",
+    "dek": "CVE-2026-126983 lets an attacker who can intercept traffic forge signed SMB messages. Microsoft still lists it as not exploited and has no patch, so mitigations matter now.",
+    "body": "Italy's national cybersecurity agency, ACN, says attackers are actively exploiting CVE-2026-126983, the SMB signing weakness that Microsoft disclosed last week without a patch.\nIn an alert issued on December 26, the agency's CSIRT reported in-the-wild exploitation of the flaw in the SMB protocol. It did not give details on targets, scale or timing. Microsoft's advisory, ADV260003, still listed the issue as not exploited and exploitation as less likely, and the bug was not in CISA's Known Exploited Vulnerabilities catalog as of December 27.\n## The flaw\nThe vulnerability (CVSS 7.4) is a nonce-reuse weakness in SMB 3.1.1 sessions that use AES-GMAC signing. An attacker who can intercept traffic between a client and server can forge signed SMB messages and read, change or delete files the targeted user can access. Samba fixed its implementation earlier this month, and its advisory notes that the issue was discussed publicly with a proof of concept. Microsoft says it is still developing a Windows update.\n## Mitigations\nMicrosoft's interim options are to require SMB encryption, which is the only supported route on systems that use SMB over RDMA, or to remove AES-GMAC from the signing algorithm order so only AES-CMAC and HMAC-SHA256 are used, followed by a reboot. That second change should not be applied to RDMA systems, where it can crash the machine. Disabling SMB Multichannel is a further fallback at a performance cost.\nBecause exploitation requires a position on the network path, restricting TCP port 445 to trusted segments also reduces exposure, though it does not remove the flaw.",
+    "who": "Organizations running Windows file servers and clients that use SMB 3.1.1 with AES-GMAC signing, and Samba deployments not yet updated.",
+    "todo": "Apply Microsoft's ADV260003 mitigations now: enforce SMB encryption or set the signing order to AES-CMAC and HMAC-SHA256 on non-RDMA systems; update Samba; restrict TCP 445 to trusted networks; patch Windows as soon as Microsoft ships a fix.",
+    "cves": [
+      "CVE-2026-126983"
+    ],
+    "sources": [
+      {
+        "name": "ACN / CSIRT Italia",
+        "url": "https://www.acn.gov.it/portale/w/rilevato-sfruttamento-attivo-in-rete-della-cve-2026-126983-presente-nel-protocollo-smb"
+      },
+      {
+        "name": "Rescana",
+        "url": "https://www.rescana.com/post/microsoft-windows-smb-aes-gmac-signing-nonce-reuse-forge-signed-traffic-mitigate-now"
+      }
+    ]
+  },
+  {
+    "slug": "amsterdam-court-bans-meta-smart-glasses-sales-netherlands-privacy",
+    "date": "2026-12-24",
+    "cat": "Policy & takedowns",
+    "sev": "info",
+    "title": "Amsterdam court bans sales of Meta's smart glasses in the Netherlands over covert recording",
+    "dek": "Ruling for privacy and consumer groups, the court also barred Meta from training AI on recordings of Dutch residents. Penalties start January 18; Meta plans to appeal.",
+    "body": "An Amsterdam court has ordered Meta to stop selling its smart glasses in the Netherlands, siding with Dutch privacy and consumer groups who argued the devices make it too easy to record people without their knowledge.\n## The ruling\nThe court found it sufficiently plausible that the glasses are used to film others unnoticed, and that this can lead to large-scale, structural privacy violations. It also accepted that people can no longer behave naturally in public when any ordinary-looking pair of glasses might be recording them.\nThe order, which took effect immediately, bans sales of Meta's glasses in the Netherlands and bars Meta from using recordings of people living in the country to train AI models. If Meta does not comply, it faces a penalty of 100,000 euros per day from January 18, up to a maximum of 10 million euros. Offlimits, a Dutch organization focused on online harms, was among the groups that brought the case.\n## Meta's response\nMeta says it disagrees with the findings, which it argues rest on an incorrect assessment of its products. The company says the glasses include privacy safeguards that go beyond those of a smartphone and comply with European rules including the GDPR. It has said it will appeal.\n## Why it matters\nThe ruling is one of the most direct legal challenges yet to camera-equipped wearables in Europe. Its reasoning focuses on harm to bystanders rather than to the device owner, which could be tested by regulators and courts elsewhere in the EU as similar devices spread.",
+    "who": "Meta, retailers selling Meta glasses in the Netherlands, owners of the devices, and privacy regulators and makers of camera-equipped wearables across Europe.",
+    "todo": "Organizations should review policies on smart glasses and other wearable cameras in offices, labs and sensitive areas, and consider explicit rules on recording on their premises.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-over-privacy-concerns/"
+      }
+    ]
   }
 ]
