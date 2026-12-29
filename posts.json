@@ -10856,5 +10856,310 @@
         "url": "https://www.securityweek.com/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-over-privacy-concerns/"
       }
     ]
+  },
+  {
+    "slug": "halopsa-halo2shell-zero-day-exploited-self-hosted-servers-hosted-platform-offline",
+    "date": "2026-12-28",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "Halo2Shell: HaloPSA exploit goes public, hosted platform goes dark, and attacks on self-hosted servers follow",
+    "dek": "A public no-login exploit chain for the MSP ticketing platform led Halo to pull every hosted instance offline overnight. Self-hosted customers are told to go offline and patch.",
+    "body": "Halo, the maker of the HaloPSA professional services automation platform used widely by managed service providers, has confirmed attackers are exploiting a critical flaw chain on unpatched self-hosted servers, roughly a day after a researcher published a working exploit.\n## What happened\nIndependent researcher Sean Bales, who earlier released the Able2Shell and 4EverAble2Shell exploits for N-able N-central, posted the chain on GitHub on the evening of December 27 (UTC). It needs no login and, according to the public proof of concept, can create an administrator API key, reset an admin's password and run programs on the server with SYSTEM rights. VulnCheck assigned it CVE-2026-160777; Huntress gave it the name Halo2Shell.\nHalo first pushed web application firewall rules to its cloud, then took every hosted instance offline across six regions while it built a fix. A second vulnerable endpoint was found during the work, alongside further bugs the researcher reported. By early December 28 hosted, trial and test instances were patched and back online, and Halo says its log review found no sign hosted customers were breached.\n## Attacks seen\nHuntress recorded more than 220 exploit requests from three IP addresses against one organization's server. The follow-up requests for an admin settings page were denied, and Huntress saw no evidence of programs being run or payloads staged.\n## Why it matters\nA PSA server holds client records, passwords, API keys and credentials for linked tools such as Microsoft 365 and remote management platforms. A single compromised MSP instance can open a path into many downstream customers.\n- Fixed builds: HaloPSA 2.250.115 (Stable) and 2.264.9 (Beta).\n- Patching does not undo an intrusion that already happened.",
+    "who": "Managed service providers and internal IT teams running self-hosted HaloPSA, and their downstream clients whose credentials are stored in it.",
+    "todo": "Take self-hosted HaloPSA offline, upgrade to 2.250.115 or 2.264.9, check Halo's indicators of compromise, review admin accounts and API keys, and rotate credentials stored in the platform if there is any sign of access.",
+    "cves": [
+      "CVE-2026-160777"
+    ],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks"
+      },
+      {
+        "name": "SecurityWeek",
+        "url": "https://securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure"
+      },
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html"
+      }
+    ]
+  },
+  {
+    "slug": "citrix-endpoint-management-cloud-breach-apache-axis-cve-2026-90436-rotate-credentials",
+    "date": "2026-12-29",
+    "cat": "Breaches",
+    "sev": "critical",
+    "title": "Citrix says a hacker copied customer data from its Endpoint Management cloud through an old Apache Axis bug",
+    "dek": "The intruder reached customer databases, backups and service credentials. Citrix is treating every stored credential and key as exposed and wants customers to replace them.",
+    "body": "Citrix has disclosed a breach of Citrix Endpoint Management (CEM), its cloud service for managing employees' phones, laptops and apps. An attacker compromised a CEM server on December 24 and then reached customer databases, backups and service credentials.\n## How they got in\nThe entry point was CVE-2026-90436, an unauthenticated remote code execution flaw in software built on the long-discontinued Apache Axis 1.x library. The bug was disclosed on November 6 and added to CISA's Known Exploited Vulnerabilities catalog on November 18 after attacks on Atlassian Confluence Data Center and N-able N-central. A component in CEM was still exposed to it more than a month later.\n## What is at risk\nCitrix lists names, email addresses, phone numbers, device location histories, directory and gateway configuration, and authentication secrets. It has not said how many customers were affected, and it has not attributed the attack. It says it found no evidence the intruder reached other Citrix or Cloud Software Group products.\nCitrix says it is treating every credential and key stored in the service for an affected customer as exposed. It has moved CEM customers to new infrastructure and removed the vulnerable component.\n## On-premises customers\nSelf-hosted deployments were not part of the cloud breach, but Citrix has shipped security updates for XenMobile Server, the on-premises edition, and says it has seen exploit attempts against XenMobile Server instances that have not been mitigated.",
+    "who": "Citrix Endpoint Management cloud customers and the employees whose devices it manages; organizations running XenMobile Server on their own infrastructure.",
+    "todo": "CEM customers should replace certificates, API keys, Active Directory and Entra ID service credentials, and VPN and Wi-Fi secrets stored in the service, and watch for misuse. XenMobile Server operators should install Citrix's update now.",
+    "cves": [
+      "CVE-2026-90436"
+    ],
+    "sources": [
+      {
+        "name": "SecurityWeek",
+        "url": "https://securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability"
+      },
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html"
+      }
+    ]
+  },
+  {
+    "slug": "phoenix-contact-cyberattack-data-theft-it-systems-shut-down-ransomware-preparations",
+    "date": "2026-12-28",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Industrial automation maker Phoenix Contact shuts down IT after attackers steal data",
+    "dek": "The German firm says the attack pattern points to preparations for ransomware. Business operations are disrupted while systems are restored.",
+    "body": "Phoenix Contact, the German maker of industrial connectors, control systems, networking gear and automation technology, says it was hit by a cyberattack on December 26 and that data was stolen.\n## What the company says\nIn a notice published on December 28, the Blomberg-based company said it shut down IT systems as a precaution to protect its own data and that of customers. It is investigating with internal and outside specialists and restoring systems in a controlled way. It is still working out which data was taken but says there is so far no indication that critical business data was among it.\nPhoenix Contact said the attack pattern indicates preparations for a ransomware attack. It has not said that files were encrypted, and no known ransomware group had claimed the incident at the time of reporting. The company, which SecurityWeek says employs about 21,000 people, expects restrictions on business operations to continue through the coming week.\n## What is not known\nThe notice does not explain how the attackers got in and lists no indicators of compromise. There is no suggestion that Phoenix Contact's industrial products or firmware were affected, and no customer action has been requested.\n## Why it matters\nPhoenix Contact supplies components used across factories, energy and infrastructure. An extended outage can delay orders and support, and incidents like this are often followed by phishing that uses the company's name.",
+    "who": "Phoenix Contact employees, customers and distributors waiting on orders, deliveries or support.",
+    "todo": "Confirm order and service status through known Phoenix Contact contacts, and verify any email about the incident or about changed payment details before acting on it.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "ForeThreat",
+        "url": "https://forethreat.com/news/phoenix-contact-cyberattack-data-theft-dec-2026/"
+      }
+    ]
+  },
+  {
+    "slug": "ansible-galaxy-breach-malicious-collections-github-oauth-tokens-offline",
+    "date": "2026-12-29",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Attackers ran code on Ansible Galaxy's servers and went after users' GitHub tokens; the registry is offline",
+    "dek": "Malicious collections abused Galaxy's import step to read server secrets and query linked GitHub OAuth tokens. Users are told to revoke Galaxy's GitHub access.",
+    "body": "Ansible Galaxy, the public registry where the automation community shares Ansible collections, has been taken offline after attackers uploaded collections that ran code on Galaxy's own servers.\n## How it worked\nWhen a collection is uploaded, Galaxy's import worker runs ansible-doc on it, which loads the collection's Python files. That behavior is on by default. According to StepSecurity's analysis, the attackers uploaded 14 collections from a single namespace, with names such as exfilpoc and exfilprobe. Each payload wrote what it collected into the import error message and then deliberately failed, so Galaxy showed the results back to the uploader.\nEarly payloads gathered environment variables, AWS key files, Kubernetes service tokens, Galaxy settings and cloud metadata credentials. The final one queried Galaxy's database for users' GitHub OAuth tokens and the administrator's password hash. Nothing published so far shows a token was taken or used.\n## Discovery and response\nLava Security found the compromise and reported it to Red Hat, and the Ansible community took Galaxy offline the same day. Red Hat then disabled the documentation setting. Lava is withholding technical details of what it calls a critical zero-day.\n## Were packages altered?\nResearchers compared more than 1,000 collection versions published since December 7 with their sources. Most matched or showed ordinary changes, but one release contains compiled files that could not be traced to source, and nine same-version replacements could not be recovered, so they are neither cleared nor confirmed malicious.",
+    "who": "Anyone who has linked a GitHub account to Ansible Galaxy, publishers holding Galaxy API tokens, CI pipelines that pull collections from Galaxy, and operators of self-hosted galaxy_ng or Private Automation Hub.",
+    "todo": "Revoke the Ansible Galaxy OAuth app in GitHub settings, rotate Galaxy publishing tokens, verify collections fetched since December 7 against git tags or releases, and on self-hosted importers set run_ansible_doc = False and rotate import-worker credentials.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html"
+      }
+    ]
+  },
+  {
+    "slug": "mailcow-sogo-flaw-exploited-every-mailbox-exposed-update-2026-12b",
+    "date": "2026-12-28",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "mailcow warns attackers are exploiting a SOGo flaw that can open every mailbox on a server",
+    "dek": "Unauthenticated file reads in the SOGo webmail container can expose the Dovecot master credential. Only mailcow 2026-12b fixes it, and version numbers won't show the difference.",
+    "body": "The mailcow project has pushed an urgent update after receiving reports that attackers are exploiting a flaw in SOGo, the webmail and groupware component that mailcow enables by default.\n## The flaw\nThe bug lets anyone read files inside the SOGo container without signing in. SOGo holds an internal master credential for Dovecot, the mail storage server, and Dovecot master users can log in as any mailbox. A stolen file can therefore lead straight to reading every user's mail. No CVE has been assigned.\n## Hard to spot\nVulnerable and fixed builds both report SOGo 5.12.14, so a version check is not enough. The fix lives in updated container images: sogo-mailcow 5.12.14-2 and dovecot-mailcow 2.3.21.1-7. The 2026-12 and 2026-12a releases from mid-December do not include it. The update adds two patches to SOPE, the framework SOGo is built on, and restricts where the master credential is accepted.\nThe SOPE patches were committed on December 9, but Alinto, which maintains SOGo, has not shipped a release with them. SOGo servers outside mailcow currently have no fixed upstream version.\n## What is unknown\nmailcow has not said how many servers were attacked or whether mail was read, and it has published no indicators of compromise.\n- Fix: mailcow 2026-12b, released December 28.\n- Credit: a researcher using the handle TeamAggroDEV, who also wrote the interim nginx rules.",
+    "who": "Administrators of mailcow-dockerized mail servers, their users, and anyone running SOGo outside mailcow.",
+    "todo": "Run ./update.sh to reach mailcow 2026-12b and confirm the new image tags. If DOVECOT_MASTER_PASS was set by hand, change it afterwards. If you cannot update, set SKIP_SOGO=y or apply the project's nginx blocking rules.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html"
+      }
+    ]
+  },
+  {
+    "slug": "lantern-vpn-breach-signing-keys-exposed-android-apk-still-uses-old-key",
+    "date": "2026-12-29",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Lantern VPN breach exposed signing keys, and its direct-download Android app still uses one of them",
+    "dek": "The censorship-circumvention app rotated its Linux and transport keys, but direct APKs remain signed with an exposed key. Google Play builds use a key the breach did not reach.",
+    "body": "Lantern, a nonprofit VPN used to get around internet censorship, suffered a breach in December that exposed several of its code-signing keys, according to reporting by The Hacker News and Privacy Affairs.\n## The Android problem\nThe Android app distributed directly from lantern.io and GitHub is still signed with a key exposed in the breach. Android only accepts updates signed with the certificate an installed app already trusts, so switching keys would strand existing users until a migration ships, and none has. There is no public evidence anyone has used the key to sign a fake build.\nCopies installed from Google Play are signed with a key held by Google, which the breach did not reach, and Lantern has moved its Play uploads to a new key.\n## Other keys and storage\n- The Linux package repository key was replaced; servers that trust only the old key now fail apt updates.\n- The key for the Spark transport module was rotated in version 0.1.6.\n- The lantern.io file bucket accepted anonymous writes until December 19, and a log shows an anonymous caller replacing its access policy that day. No altered installer has been found.\n## User data\nA post on a Chinese-language forum says Lantern emailed users that email addresses, account IDs, subscription status and usage dates were copied, after an intruder used an employee's computer and saved logins on December 15 and 16. That account has not been confirmed by a public incident report, and Lantern's status page had no December entry when checked.\nFor people in censored countries, a trusted signature is often the main protection against tampered installers, which makes an exposed key a serious concern.",
+    "who": "Lantern users, especially those who installed the Android app directly from lantern.io or GitHub, and operators of Lantern's Linux server packages.",
+    "todo": "Install Lantern only from Google Play, lantern.io or its GitHub releases, never from APKs shared in chats or file sites. Linux operators should compare key fingerprints before updating their apt keyring.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html"
+      }
+    ]
+  },
+  {
+    "slug": "apache-activemq-cve-2026-149118-websocket-unauthenticated-rce",
+    "date": "2026-12-28",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "Critical ActiveMQ flaw lets anyone run code on brokers with a WebSocket connector enabled",
+    "dek": "CVE-2026-149118 makes the broker load attacker-supplied configuration before checking credentials. Fixed in 5.19.13 and 6.4.1; older config files may still expose the connector.",
+    "body": "Apache has fixed a critical flaw in ActiveMQ Classic, the widely used open-source message broker, that lets an unauthenticated attacker run code on the server.\n## The bug\nTracked as CVE-2026-149118, the flaw lets a crafted connection request make the broker load configuration controlled by the attacker before it checks who is connecting. Passwords and access rules do not help, and the code runs with the broker's privileges. It was reported by researcher Kimheng Lim.\nIt is only reachable when a WS or WSS (WebSocket) connector is enabled and exposed. The advisory says WebSocket transport is off by default in the standard configuration, but there is a catch: the default configs in 5.19.6 and 6.2.5 turned the connector on, listening on port 61614 on all interfaces. Later releases switched it off, yet an upgrade that kept an older config file may still have it running. The version number alone does not tell you whether you are exposed.\n- Affected: 5.14.0 through 5.19.12, and 6.0.0 through 6.4.0.\n- Fixed: 5.19.13 and 6.4.1.\n## Exploitation\nThere were no public reports of attacks when the flaw was disclosed. ActiveMQ has a history here, though: an earlier bug, CVE-2026-34197, was added to CISA's exploited list in April.\n## More fixes\nApache published 17 ActiveMQ Classic advisories at once, including CVE-2026-149146, which lets an authenticated subscriber read topics it should not see through wildcard durable subscriptions. Apache Airflow providers also received 11 advisories, among them a Kafka provider bug that could leak a Google OAuth token.",
+    "who": "Organizations running ActiveMQ Classic, particularly where a WebSocket connector is enabled or old configuration files were carried over through upgrades.",
+    "todo": "Upgrade to ActiveMQ 5.19.13 or 6.4.1. Check activemq.xml for an enabled ws or wss transportConnector, disable it if unneeded, and restrict which clients can reach broker ports.",
+    "cves": [
+      "CVE-2026-149118",
+      "CVE-2026-149146"
+    ],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html"
+      }
+    ]
+  },
+  {
+    "slug": "cacti-nginx-php-fpm-authentication-bypass-admin-account-no-fix",
+    "date": "2026-12-28",
+    "cat": "Vulnerabilities",
+    "sev": "high",
+    "title": "Unpatched Cacti flaw lets attackers create admin accounts without logging in on some nginx setups",
+    "dek": "The 9.8-rated bypass affects Cacti 1.2.0 through 1.2.31 behind nginx and PHP-FPM. Public proof-of-concept code exists, but no fixed release yet.",
+    "body": "A newly published advisory for Cacti, the open-source network monitoring and graphing tool, describes an authentication bypass that lets a remote attacker create a permanent administrator account without logging in, on certain web server setups.\n## How it works\nCacti skips its login check for a few pages, such as the logout page, and decides which page is being requested from the file name at the end of the URL. When nginx forwards requests to PHP-FPM without first checking that the file exists, a crafted path can run a protected page while Cacti only sees the exempt name. The advisory traces the weakness to an incomplete fix for a 2018 bug, CVE-2018-10059.\nIn lab tests the bypass created an admin account. The researcher also says it can expose a monitored device's record, including its SNMP community string. The report does not claim command execution.\n## Scope and status\n- Affected: Cacti 1.2.0 through 1.2.31, tracked as GHSA-qpc4-4j9q-wc9g. No CVE yet.\n- Rated 9.8, or 8.1 if the vulnerable server configuration is treated as an extra hurdle.\n- Confirmed on Rocky Linux 9 and CentOS Stream setups. An nginx file-existence check, cgi.fix_pathinfo=0, or the EPEL 1.2.30-2.el9 package blocked it.\n- No fixed release; 1.2.31 from June is still the latest. The advisory includes a suggested code change.\nNo attacks have been confirmed, but proof-of-concept code is public. This is separate from the guest-account SQL injection exploited in late November.",
+    "who": "Administrators of Cacti installations served through nginx and PHP-FPM, especially those reachable from untrusted networks.",
+    "todo": "Restrict access to the Cacti web interface, make nginx return 404 for PHP files that do not exist (or set cgi.fix_pathinfo=0 after testing), verify protected pages need a login, review Cacti user accounts, and change SNMP community strings that may have been exposed.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html"
+      }
+    ]
+  },
+  {
+    "slug": "papercut-26-0-8-25-0-15-patches-seven-flaws-exploited-chain-indicators",
+    "date": "2026-12-28",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "PaperCut ships fixes for seven flaws after attackers chained up to four of them against print servers",
+    "dek": "Versions 26.0.8 and 25.0.15 close the holes used in targeted attacks on internet-facing NG and MF servers. Version 24 and older get no fix, and patching won't clean an intrusion.",
+    "body": "PaperCut has released NG and MF versions 26.0.8 and 25.0.15, fixing seven vulnerabilities after a small number of targeted attacks chained up to four of them to run code on internet-facing print management servers. The company had warned of the attacks days earlier and advised customers to take exposed servers offline until fixes were ready.\n## The flaws\nTwo are rated critical. CVE-2026-160619 is a Java deserialization bug in MF that can lead to code execution without a login, given network access and a crafted file in a sensitive location. CVE-2026-160620, in both NG and MF, grants admin rights to a username that normalizes to an administrator's name. The other five, rated medium to high, let API users read or change restricted settings, run code through legacy card-number scripts, abuse weak Release Station tokens or write files. PaperCut has not determined exactly which combination attackers used.\n## Upgrade notes\n- 26.x: move to 26.0.8. 25.x: move to 25.0.15 or 26.0.8; Linux and macOS should prefer 26.0.8.\n- 24.x and older get no fix.\n- Separate Release Station computers stop connecting unless the December 10 hardening steps were done first.\n## Already compromised?\nPaperCut says patching does not undo a compromise. Where one is suspected, it advises rebuilding the Application Server and restoring a clean backup from before the suspicious activity. Warning signs include unfamiliar or admin-mimicking accounts, unexpected Scan to Archive actions or pcsite site servers, stray .jar files in server/lib-ext, a tampered server.log, and outbound connections to 89.124.117[.]240.\nThe earlier advance notice described the attacks as AI-assisted and credited Anthropic's security research for detecting them.",
+    "who": "Organizations running PaperCut NG or MF, especially servers reachable from the internet or through reverse proxies.",
+    "todo": "Upgrade to 26.0.8 or 25.0.15, block inbound internet access to the Application Server, and hunt for PaperCut's listed indicators. If any are found, rebuild from a clean backup rather than just patching.",
+    "cves": [
+      "CVE-2026-160619",
+      "CVE-2026-160620",
+      "CVE-2026-160621",
+      "CVE-2026-160616",
+      "CVE-2026-160617",
+      "CVE-2026-150054",
+      "CVE-2026-160618"
+    ],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html"
+      },
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/"
+      }
+    ]
+  },
+  {
+    "slug": "chaos-computer-club-40c3-request-tracker-hijacked-fake-security-warnings",
+    "date": "2026-12-27",
+    "cat": "Threat actors",
+    "sev": "info",
+    "title": "Intruder hijacks the Chaos Computer Club's ticket system to send fake warnings telling people to skip 40C3",
+    "dek": "Messages reached 5,144 addresses before organizers cut access in under 20 minutes. Old correspondence thought deleted let the attacker reach people with no link to this year's event.",
+    "body": "An unidentified attacker abused the Chaos Computer Club's support system to send thousands of fake security warnings urging people to stay away from the 40th Chaos Communication Congress (40C3) in Hamburg, one of the world's largest hacker gatherings.\n## The messages\nThe emails, in German and English, claimed there was a security threat to the event and its attendees. Some told recipients not to travel to Hamburg, told those already there to leave, or said they would be refused entry. They also carried a political slogan. The CCC said the emails were not written by it and that the warnings were false.\n## How it happened\nThe attacker used an unsecured access point in Request Tracker, the system the CCC uses to coordinate events, talk to speakers and handle support. Organizers shut the access in under 20 minutes. By then automated messages had reached 5,144 email addresses, some more than once, and another 82,849 queued emails were stopped.\nThe investigation found that old correspondence the club believed had been deleted was still in the system. That let the attacker reach people who had contacted the CCC in the past, including many with no connection to this year's congress.\n## What was not taken\nThe CCC says the attacker could send email but could not read past correspondence or pull email addresses or other sensitive data. The attacker's identity and motive are unknown. The four-day congress opened as planned at the Hamburg Messe, with more than 14,000 participants expected.\nThe incident is a reminder that ticketing and helpdesk systems often keep far more history than their owners realize, and that it can be turned into a ready-made mailing list.",
+    "who": "40C3 attendees and anyone who has ever contacted the Chaos Computer Club; organizations running Request Tracker or similar helpdesk systems.",
+    "todo": "Disregard the fake warnings and check the CCC's official channels for event information. Helpdesk operators should audit unauthenticated access points and data retention so 'deleted' tickets are really gone.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/cyberattack-targets-hamburg-hacker-conference"
+      }
+    ]
+  },
+  {
+    "slug": "south-korea-justice-ministry-398000-visa-k-eta-hi-korea-records-compromised",
+    "date": "2026-12-29",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "South Korea now says nearly 400,000 visa, K-ETA and residency records may have been compromised",
+    "dek": "The Justice Ministry's estimate is more than 33 times its first figure, with most records from the Korea Visa Portal. Passport numbers and contact details are among the data.",
+    "body": "South Korea's Ministry of Justice has sharply raised its estimate of how many foreign nationals' records were exposed in December attacks on its immigration websites, to about 398,000.\n## From 12,000 to 398,000\nOn December 14 the government disclosed a breach that it said could affect about 12,000 applicants to K-ETA, the electronic travel authorization required of many visa-exempt visitors. It said two other platforms had also been targeted but could not yet say whether data was taken from them.\nIn a statement on December 29, the ministry gave a preliminary breakdown:\n- 352,000 visa application records on the Korea Visa Portal\n- 34,000 residency records on the Hi Korea website, which was attacked on December 14 and again on December 19\n- 12,000 K-ETA application records, unchanged from the first estimate\n## The data\nVisa and K-ETA records include full names, dates of birth, nationalities, passport numbers and contact details. Residency records also include residence status and permitted stay dates. The statement does not mention photos, biometrics or payment data. The ministry has not said how many individual people are affected, which nationalities, or when the applications were filed.\n## Response\nThe ministry has notified affected people individually where it could and posted online notices for the rest. Online record lookups are suspended while flaws are fixed, and the Personal Information Protection Commission and police are investigating. Existing visas and K-ETA approvals remain valid, and travelers do not need to reapply.\nThe breach adds to a run of attacks on South Korean public bodies this month, including the customs service's traveler declaration system.",
+    "who": "Foreign nationals who applied for a Korean visa or K-ETA or used the Hi Korea residency site, and travel agencies and employers that file applications on their behalf.",
+    "todo": "Be wary of emails, texts or calls citing your visa or K-ETA application, especially requests for documents or payments. Use only official government sites, and report suspected misuse of your passport details.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "VisasNews",
+        "url": "https://visasnews.com/en/south-korea-nearly-400000-visa-k-eta-and-residency-records-compromised-in-cyberattacks/"
+      }
+    ]
+  },
+  {
+    "slug": "ihh-healthcare-singapore-website-access-restricted-unauthorized-access-gleneagles-mount-elizabeth",
+    "date": "2026-12-29",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Singapore's largest private hospital group IHH finds unauthorized access to some websites and restricts online services",
+    "dek": "Sites for Gleneagles, Mount Elizabeth and Parkway East were taken down as a precaution. Contact-form submissions and doctors' details were involved; patient care is unaffected.",
+    "body": "IHH Healthcare, Singapore's largest private healthcare provider, has restricted access to several websites and online services after a security review found unauthorized access to some of its sites.\n## What happened\nOnline appointment booking, enquiry and feedback services have been disrupted since December 25, with no timeline for full restoration. The websites of four hospitals, Gleneagles, Mount Elizabeth, Mount Elizabeth Novena and Parkway East, were made inaccessible. IHH says those four hospital sites were not themselves breached and the restrictions are precautionary.\nThe review found unauthorized access to certain IHH and group-entity websites, involving information submitted through contact and feedback forms, publicly available corporate information and doctors' details. IHH has not said how many people are affected. It says the authorities and potentially affected people have been notified, and that clinical operations and patient care are unaffected.\n## A bad month for Singapore healthcare\nThe disclosure follows two others. Mount Alvernia Hospital says personal data of about 12,300 patients may have been compromised through its online services portal, with no evidence that medical or financial records were accessed. Earlier, NHG Health said about 1.1 million people's data was exposed through a patient feedback system, an attack the health minister suggested may have used AI tools.\n## Scam risk\nIHH's group chief information officer warned the public to watch for suspicious messages and said the group will never ask for passwords, one-time passwords or bank login details.",
+    "who": "Patients and members of the public who used IHH Singapore websites, contact or feedback forms, and doctors listed on those sites.",
+    "todo": "Treat calls, texts or emails claiming to be from IHH hospitals with suspicion, never share passwords, OTPs or bank logins, and book appointments by phone or in person until online services return.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Malay Mail",
+        "url": "https://www.malaymail.com/news/singapore/2026/12/29/singapores-largest-private-healthcare-group-hit-by-data-breach-four-hospital-websites-down/248852"
+      }
+    ]
+  },
+  {
+    "slug": "adalflow-pypi-nine-backdoored-releases-credential-stealer-pth-persistence",
+    "date": "2026-12-24",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "Nine backdoored AdalFlow releases on PyPI carried a stealer that survives uninstalling the package",
+    "dek": "Versions 1.1.5 to 1.1.13 of the AI library were pushed on Christmas Eve and never appeared on GitHub. PyPI has quarantined the package; 1.1.4 is the last clean build.",
+    "body": "Attackers pushed nine malicious versions of adalflow, a Python library for building applications on large language models, to PyPI over about two hours on December 24. StepSecurity found and analyzed the release, and PyPI has quarantined adalflow along with two related packages, adalflow-runtime and adalflow-common.\n## How it got there\nVersions 1.1.5 through 1.1.13 were uploaded directly to PyPI and do not exist in the project's GitHub repository. How the attackers obtained publishing rights is not known.\n## What it does\nImporting an affected version fetches and runs a second-stage Python payload. The loader tries a workers.dev address, then a backup dynamic-DNS host, and if both fail it reads an encoded payload from the package's own PyPI description, a trick that works anywhere pypi.org is reachable.\nThe stealer collects:\n- environment variables that look like secrets, including AI provider, cloud, Git, registry and CI tokens\n- cloud, SSH, Git and package registry credential files, plus .env, key and certificate files\n- shell history, browser passwords, cards and cookies, crypto wallets and Discord tokens\nIt can also run attacker commands and update itself. It plants a .pth file in site-packages so it keeps running after the package is removed. On Linux as root it adds a systemd service named dbus-session-helper, a cron job every two minutes and a PAM hook, and backdates file timestamps. On Windows it drops and runs an executable in TEMP.\nThe incident is the latest in a string of compromised AI and developer packages this month.",
+    "who": "Developers and CI systems that installed adalflow, adalflow-runtime or adalflow-common on or after December 24.",
+    "todo": "Check for adalflow 1.1.5 to 1.1.13, look for stray .pth files, the dbus-session-helper service and /usr/lib/adl/, isolate affected hosts, pin adalflow to 1.1.4, and rotate every credential the machine could reach.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html"
+      }
+    ]
+  },
+  {
+    "slug": "anthropic-removes-claude-desktop-umber-finch-device-check-module-privacy-backlash",
+    "date": "2026-12-28",
+    "cat": "Policy & takedowns",
+    "sev": "info",
+    "title": "Anthropic pulls a device-fingerprinting module from Claude Desktop after a researcher's teardown sparks privacy concerns",
+    "dek": "The component, found in the Windows app, ran 153 system queries. Anthropic says it was a limited test against account farms and resellers that did not read chats, and it has ended.",
+    "body": "Anthropic has removed a system-profiling component from its Claude Desktop app after a developer reverse-engineered it and published the findings, prompting privacy complaints.\n## What was found\nThe module, named Umber Finch, shipped as a bundled binary in Claude Desktop 20.3155.1 for Windows. A developer using the name Wild Variable documented it in a report on the LiteLoaderCC GitHub repository. According to that analysis, it ran 153 native system queries and could build a report with 136 fields, covering device identifiers, hardware and firmware details, network and proxy settings, installed security software, account names and privileges, signs of virtual machines and signs of debugging or tampering.\nIt also counted keyboard and mouse activity and idle time, though the researcher saw no evidence that actual keystrokes or mouse input were recorded. The analysis says it ran after sign-in, could be steered by Anthropic's servers through a device-check token, and may not run in some enterprise deployment modes. A captured report from December 25 held 20 fields.\n## Anthropic's explanation\nAddy Osmani, a member of Anthropic's technical staff, confirmed the module existed and said it ran only on some accounts as a test to detect account farms and resellers of Claude access, which break company policy. He said it did not read users' chats and that the test has ended, and that Anthropic would publish more detail if it keeps such a mechanism for abuse prevention.\nLiteLoaderCC reports that Claude Desktop 20.3155.2 for Windows and macOS no longer contains the component; it was not found in the Linux build. Anthropic had not said how many accounts were involved.",
+    "who": "Claude Desktop users on Windows and macOS, and organizations that deploy the app on managed devices.",
+    "todo": "Update Claude Desktop to 20.3155.2 or later. Organizations with strict endpoint policies can review the app's data collection settings and deployment mode.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash"
+      }
+    ]
+  },
+  {
+    "slug": "cisa-kev-sonicwall-sma-1000-movable-type-rocket-rte-web-december-31-deadline",
+    "date": "2026-12-28",
+    "cat": "Vulnerabilities",
+    "sev": "high",
+    "title": "CISA orders agencies to fix exploited SonicWall SMA 1000, Movable Type and Rocket RTE Web flaws by New Year's Eve",
+    "dek": "The three bugs were added to the Known Exploited Vulnerabilities catalog on December 28 with a three-day deadline, including the SMA 1000 login bypass SonicWall warned about this month.",
+    "body": "CISA has added three actively exploited vulnerabilities to its Known Exploited Vulnerabilities catalog and given federal civilian agencies until December 31 to deal with them, an unusually short window.\n## The three flaws\n- CVE-2026-152654, SonicWall SMA 1000 series (CVSS 9.8): a login bypass in the management console's REST API, affecting 12.4.x firmware. SonicWall warned of suspected attacks on this flaw earlier in December.\n- CVE-2026-139968, Six Apart Movable Type and Movable Type Premium (CVSS 9.8): a code injection bug that lets an unauthenticated attacker run Perl code on the web server. Fixed in Movable Type 9.3.3, 9.0.13 and 8.8.9, and Premium 9.3.3, 9.0.13 and 2.21. It joins two other exploited Movable Type flaws CISA added on December 23.\n- CVE-2026-155261, Rocket Software Rocket Terminal Emulator Web Edition (RTE Web): missing authentication that lets an attacker use the server to reach private internal networks. The affected-products listing gives 10.3.1.5 as the fixed version.\n## Why it matters\nThe catalog's deadlines bind only US federal agencies, but CISA adds a flaw only when it has evidence of real attacks, so the list is a practical priority guide for everyone. Two of the three are remote, pre-authentication bugs rated 9.8, and the Rocket flaw turns a web-facing terminal emulator into a route into internal systems.\nSMA 1000 appliances and terminal emulators often sit at the network edge and get patched less often than servers, which makes them attractive targets during holiday staffing gaps.",
+    "who": "Organizations running SonicWall SMA 1000 appliances, Movable Type websites or Rocket RTE Web, and US federal agencies bound by CISA's directive.",
+    "todo": "Apply SonicWall's guidance and fixes for SMA 1000 and restrict management interfaces, upgrade Movable Type to a fixed release, update RTE Web to 10.3.1.5, and check each for signs of earlier compromise.",
+    "cves": [
+      "CVE-2026-152654",
+      "CVE-2026-139968",
+      "CVE-2026-155261"
+    ],
+    "sources": [
+      {
+        "name": "SecurityOnline",
+        "url": "https://securityonline.info/cisa-kev-sonicwall-movable-type-rocket/"
+      }
+    ]
   }
 ]
