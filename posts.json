@@ -11444,5 +11444,258 @@
         "url": "https://therecord.media/playstation-privacy-policy-ai"
       }
     ]
+  },
+  {
+    "slug": "zoho-breach-two-employee-accounts-social-engineering-customer-billing-records-copied",
+    "date": "2026-12-30",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Zoho says attackers tricked two employees and copied customer contact and billing records",
+    "dek": "The software maker says logins, payment card numbers and data inside its apps were not touched, but warns that invoice and renewal details could fuel convincing payment scams.",
+    "body": "Zoho, the Indian business software company behind Zoho CRM, Zoho Mail and the ManageEngine product line, disclosed on December 30 that attackers took over the work accounts of two employees through social engineering and used one of them to copy information from an internal customer records system.\nThe company says that access has been cut off, both accounts are secured, and it is checking for any other unusual activity. It is contacting affected customers directly and notifying authorities where required. It has not said when the intrusion happened, how many customers are affected, or who was behind it.\n## What was copied\n- Names, job titles, email addresses and phone numbers of customer contacts\n- Company names and addresses\n- Subscription, renewal, invoice, payment and contract details\n- Records of past sales and support conversations\n## What Zoho says was not exposed\nZoho says customer logins, password hashes, tokens, payment card and bank account numbers, and the data customers store inside Zoho applications were not affected.\n## Why it still matters\nThe stolen data is exactly what a fraudster needs to send a believable fake invoice or renewal notice, or to pose as a Zoho account manager or a supplier. Zoho has warned customers to treat requests to change bank details or payment methods with suspicion, and says it never asks for passwords, one-time codes or backup codes, never asks users to approve sign-ins they did not start, and never asks for payment by gift card, cryptocurrency or to a personal account.\nThe company also says its US support number only receives calls, so an incoming call that appears to come from it is not Zoho.",
+    "who": "Zoho and ManageEngine business customers, especially their finance and accounts payable teams.",
+    "todo": "Brief finance staff that Zoho invoice and renewal details may be in criminal hands. Verify any request to change payment details using a known phone number, and never approve a sign-in prompt or share a code with someone who calls claiming to be Zoho.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Cyber Express",
+        "url": "https://thecyberexpress.com/zoho-data-breach-sensitive-information/"
+      }
+    ]
+  },
+  {
+    "slug": "baylor-scott-white-health-breach-nearly-8-million-texans-social-security-numbers",
+    "date": "2026-12-30",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Baylor Scott & White Health breach exposed data on nearly 8 million Texans, state filing shows",
+    "dek": "Texas' largest nonprofit health system says an intruder took names, birth dates and Social Security numbers in November. Its electronic health record system was not breached.",
+    "body": "Baylor Scott & White Health, the largest nonprofit health system in Texas, has begun notifying patients of a data breach that a filing with the Texas Attorney General's office says affected 7,972,996 Texas residents. Some outlets tracking the notice put the total, including people outside Texas, closer to 8.8 million, but the health system itself has not published a nationwide figure.\n## What happened\nThe health system says it discovered unauthorized access to some of its systems around November 11. Its investigation, carried out with an outside cybersecurity firm, found that someone obtained personal information between November 7 and November 11. Notification letters started going out on December 29.\nBaylor Scott & White says its electronic health record system was not compromised and that patient care and operations were not disrupted. It has not said how the intruder got in, and no group has been publicly linked to the attack.\n## What was taken\nThe mix varies by person, but the exposed information may include:\n- Names and contact details\n- Dates of birth\n- Gender and race or ethnicity\n- Social Security numbers\nThe health system has not said how many of the affected people had Social Security numbers exposed. Those who did are being offered free credit monitoring and identity protection.\n## Context\nThis is one of the largest US healthcare breaches disclosed this year by number of people affected. Because the stolen data includes Social Security numbers and dates of birth, it is well suited to identity fraud and to phishing that impersonates the health system or insurers.",
+    "who": "Current and former Baylor Scott & White Health patients, most of them in Texas.",
+    "todo": "If you receive a letter, enroll in the free credit monitoring, consider a credit freeze with all three bureaus, and check statements from providers and insurers for services you did not receive. The health system's hotline is 844-918-7020.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "KPRC Click2Houston",
+        "url": "https://www.click2houston.com/news/texas/2026/12/31/nearly-8-million-texans-affected-by-baylor-scott-white-health-data-breach/"
+      },
+      {
+        "name": "WFAA",
+        "url": "https://www.wfaa.com/article/news/local/baylor-scott-white-announces-data-breach-impacting-79-million-texans/287-066e3c35-a3e5-4b25-a8bc-feab19e5d037"
+      }
+    ]
+  },
+  {
+    "slug": "rs-group-cyber-incident-ecommerce-offline-emea-apac-100-million-revenue-hit",
+    "date": "2026-12-30",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "RS Group takes e-commerce sites offline after a cyber incident and warns of up to £100 million in lost revenue",
+    "dek": "The UK industrial parts distributor says the incident is contained and its warehouses are running, but some digital services in EMEA and Asia Pacific will take weeks to return.",
+    "body": "RS Group, the London-listed distributor of industrial and electronic components, told investors on December 30 that a cyber security incident had hit its operations in Europe, the Middle East, Africa and Asia Pacific. Its shares fell more than 6% in early trading.\n## What the company said\n- It temporarily took its e-commerce websites offline in the affected regions. Those sites have been restored, but other digital services will come back gradually over the coming weeks.\n- The incident has been contained, and outside cyber specialists are helping with the investigation and recovery.\n- All of its distribution centres kept running, and affected customers have been pointed to other ways to place orders.\n- Trading had not been materially affected so far, but the recovery could disrupt some customers in the final quarter of its financial year.\n## The cost\nRS Group said the one-off hit to revenue is unlikely to exceed £100 million, before any insurance recovery under its business interruption cover. It now expects adjusted pre-tax profit for the year to March 2027 to come in toward the bottom of analysts' forecast range of £242 million to £286 million.\nThe damage is significant because the company depends on online ordering. Digital channels made up most of its first-half revenue in Europe, the Middle East and Africa.\n## What is not known\nRS Group has not described the nature of the attack, said whether data was stolen, or named an attacker. It has not called the incident ransomware, and no group had publicly claimed it at the time of its statement.",
+    "who": "RS Group (RS Components, Allied Electronics) customers in Europe, the Middle East, Africa and Asia Pacific.",
+    "todo": "Customers should use the alternative ordering channels RS has set up and confirm any change to supplier bank details or ordering instructions directly with their RS account contact.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Proactive Investors via Yahoo Finance",
+        "url": "https://uk.finance.yahoo.com/news/rs-group-warns-100-million-073600157.html"
+      },
+      {
+        "name": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/rs-group-flags-cyber-incident-080541383.html"
+      }
+    ]
+  },
+  {
+    "slug": "tui-breach-flight-booking-supplier-passport-numbers-partial-bank-details",
+    "date": "2026-12-30",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "TUI warns customers that passport numbers and some payment details were taken through a flight booking supplier",
+    "dek": "An outside company that handles TUI flight reservations was breached between December 6 and 11. TUI has not said how many travellers are affected.",
+    "body": "Travel group TUI has started warning customers that their personal details may have been exposed after attackers got into an external supplier that manages flight reservations for the company. The access is understood to have taken place between December 6 and December 11.\nTUI says the attack targeted the supplier rather than its own systems. The supplier has told the trade press that the incident is contained and the intruder no longer has access. Neither company has named the supplier, and TUI has not said how many people are affected.\n## What may have been taken\n- Names, contact details and travel information\n- Passport numbers, passport expiry dates and dates of birth\n- Some banking and payment information\nTUI says the financial data was incomplete and that not every affected customer had banking details exposed.\n## TUI's response\nThe company says it has notified the relevant authorities, brought in independent cybersecurity specialists, and is contacting affected customers directly. It has not said whether there is any sign the data has been misused, and warns that criminals could use it to craft convincing phishing emails, calls and texts that appear to come from TUI.\n## A pattern in travel\nThe incident is the latest in a run of supplier breaches affecting European travel companies this month. Earlier in December, Ryanair, Jet2 and Wizz Air disclosed incidents affecting more than half a million passengers, most of them tied to a breach at payment platform APEXX Global.",
+    "who": "TUI customers who booked flights, particularly around early December 2026.",
+    "todo": "Check bank and card statements and report unfamiliar charges to your bank. Treat unexpected messages about your booking with suspicion and contact TUI only through its official website or app. Passport numbers alone cannot be used to travel, but watch for identity fraud attempts.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "SystemTek",
+        "url": "https://www.systemtek.co.uk/2026/12/tui-customers-warned-passport-and-banking-details-may-have-been-exposed-in-cyber-attack/"
+      }
+    ]
+  },
+  {
+    "slug": "french-national-assembly-election-websites-defaced-0xruby-lecornu-unprecedented-wave",
+    "date": "2026-12-30",
+    "cat": "Threat actors",
+    "sev": "info",
+    "title": "France's National Assembly and legislative election websites defaced as PM warns of an unprecedented wave of attacks",
+    "dek": "A hacker calling themselves 0xRuby left a signature on the parliament site overnight. Prime Minister Lecornu said AI is letting attackers work on an industrial scale.",
+    "body": "The website of France's National Assembly was defaced overnight from December 29 to 30, and the official legislative elections website went offline later on December 30. Visitors to the parliament site first saw a black page signed \"Defaced by 0xRuby\" before both sites were switched to maintenance pages.\nFrench breach-tracking site FrenchBreaches believes 0xRuby is the same actor behind a recent theft of data from a French state property registry. No theft of data from the National Assembly has been claimed, and there has been no official attribution.\n## The wider wave\nPrime Minister Sébastien Lecornu said on X that France is facing a wave of cyberattacks of unprecedented scale and intensity, and that AI is now letting attackers industrialise their operations. The past two weeks have brought a string of incidents against French targets:\n- December 22: the body that issues press cards said data on nearly 157,000 current and retired journalists was exposed.\n- December 23: the economy ministry said a hacker accessed 81 million records from a state property registry, including about 35 million sets of login details.\n- December 29: retailer Monoprix said loyalty account data may have been compromised.\n- Several ministries, including interior, health and labour, have also reported intrusions in recent weeks.\n## Why it matters\nDefacements usually do little lasting damage, but hitting the parliament and the elections site carries symbolic weight months before France's presidential and legislative elections, which begin in April. Lawmakers and industry groups told AFP that attacks on public bodies have risen sharply since the summer.",
+    "who": "French public institutions and anyone running public-facing government or election websites.",
+    "todo": "Site operators should review content management and hosting accounts for unauthorized access, enforce MFA on admin panels, and patch internet-facing CMS plugins. French residents should watch for phishing that reuses data from the recent government breaches.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Euronews",
+        "url": "https://www.euronews.com/2026/12/30/french-national-assembly-and-legislative-election-websites-hit-by-overnight-cyberattack"
+      },
+      {
+        "name": "TheJournal.ie (AFP)",
+        "url": "https://www.thejournal.ie/french-pm-blames-ai-for-unprecedented-wave-of-cyberattacks-7271648-Dec2026/"
+      }
+    ]
+  },
+  {
+    "slug": "cisa-kev-vmware-vcenter-sendmail-cve-2026-149566-trellix-hx-papercut-january-2-deadline",
+    "date": "2026-12-30",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "CISA flags eight exploited flaws in vCenter, Trellix HX and PaperCut, giving agencies until January 2",
+    "dek": "The vCenter sendmail bug is the third exploited vCenter flaw in two months, and last month's 8.0 U3m patch does not fix it. Three Trellix HX and four PaperCut bugs were also added.",
+    "body": "CISA added eight vulnerabilities to its Known Exploited Vulnerabilities catalog on December 30, meaning it has evidence each is being used in attacks. Federal civilian agencies were given until January 2, 2027 to fix them, though one report lists a January 13 date for two of the PaperCut entries.\n## VMware vCenter: CVE-2026-149566\nThis is a command injection flaw in vCenter's sendmail workflow, rated 7.2 on CVSS. An attacker who already has network access and vCenter administrator rights can run arbitrary commands on the server. Broadcom patched it on December 17 in advisory VMSA-2026-0012, crediting Mandiant researchers, and did not mention exploitation at the time.\n- Fixed builds: vCenter 9.1.2.0100, 9.0.2.0400 and 8.0 U3n. VMware Cloud Foundation 5.x has a separate asynchronous patch.\n- vCenter 8.0 U3m, released last month for a different zero-day, does not fix this bug.\n- Broadcom lists no workaround.\nIt is the third exploited vCenter flaw since November, following two authentication bypasses, CVE-2026-123890 and CVE-2026-123903. The first was linked to the China-nexus group tracked as Armory Castle, also known as UNC5221. CISA has not said who is exploiting the new bug.\n## Trellix HX Console\nCVE-2026-13403, a server-side request forgery bug, and two authentication bypasses, CVE-2026-107101 and CVE-2026-107105. Trellix disclosed attacks on HX earlier this month.\n## PaperCut NG/MF\nCVE-2026-94182, CVE-2026-160616, CVE-2026-160618 and CVE-2026-160619, covering weak authentication, access control, file path and deserialization flaws. These are the bugs attackers chained against print servers before PaperCut shipped fixes on December 28.",
+    "who": "Organizations running VMware vCenter, Trellix HX endpoint security consoles, or PaperCut NG/MF print management servers.",
+    "todo": "Upgrade vCenter to 9.1.2.0100, 9.0.2.0400 or 8.0 U3n now, even if you installed U3m last month, and review vCenter admin accounts and logs for unexpected command execution. Apply the latest Trellix HX and PaperCut updates and check those servers for signs of compromise.",
+    "cves": [
+      "CVE-2026-149566",
+      "CVE-2026-13403",
+      "CVE-2026-107101",
+      "CVE-2026-107105",
+      "CVE-2026-94182",
+      "CVE-2026-160616",
+      "CVE-2026-160618",
+      "CVE-2026-160619"
+    ],
+    "sources": [
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/"
+      },
+      {
+        "name": "Secure.com",
+        "url": "https://www.secure.com/news/vcenter-sendmail-vulnerability"
+      },
+      {
+        "name": "CISA",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
+      }
+    ]
+  },
+  {
+    "slug": "indonesia-dukcapil-civil-registry-ransomware-attack-514-regional-offices-disrupted",
+    "date": "2026-12-29",
+    "cat": "Ransomware",
+    "sev": "high",
+    "title": "Ransomware hits Indonesia's civil registry servers, disrupting ID services across hundreds of local offices",
+    "dek": "The Christmas Eve attack hit older servers at district and city registry offices. The government says population data shows no sign of leaking, but forensics are still under way.",
+    "body": "Indonesia's Directorate General of Population and Civil Registration, known as Dukcapil and part of the Ministry of Home Affairs, says a ransomware attack on December 24 disrupted population administration services at district and city civil registry offices across the country.\nDukcapil director general Teguh Setyabudi said the attack hit older servers at local registry offices. By December 29, systems in all 38 provinces had been brought back, and services at 446 of the 514 district and city offices had been reactivated that morning, with the rest expected to follow the same day.\n## Was data stolen?\nThe ministry says initial log analysis found no sign that population data was leaked, and that residents' records remain safe. It stresses that forensic investigation is continuing, so that finding is preliminary. No ransomware group has been publicly named, and the government has not said whether a ransom was demanded.\n## Response\nDukcapil worked with BSSN, the national cyber and crypto agency, on recovery. Officials say the entry point has been blocked and network security is being tightened. Tests on December 27 confirmed that services relying on Dukcapil data, such as social assistance checks, SIM card registration and electronic signatures, were working again, and that partner institutions could access the data normally.\nMembers of Indonesia's parliament have urged the communications ministry and BSSN to act quickly. The incident revives memories of the 2024 ransomware attack on Indonesia's national data centre, which disrupted hundreds of government services for weeks.",
+    "who": "Indonesian residents using civil registration services, and the institutions that verify identity against Dukcapil data.",
+    "todo": "Residents should be wary of messages claiming to be from Dukcapil asking for ID numbers or documents. Government IT teams should retire or isolate legacy servers and ensure offline backups exist for regional systems.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "detikNews",
+        "url": "https://news.detik.com/berita/d-8818037/dirjen-dukcapil-pastikan-serangan-ransomware-teratasi-data-penduduk-tidak-bocor"
+      },
+      {
+        "name": "CNBC Indonesia",
+        "url": "https://www.cnbcindonesia.com/tech/20261229150247-37-798135/dukcapil-kena-ransomware-data-penduduk-dipastikan-aman"
+      }
+    ]
+  },
+  {
+    "slug": "dunnes-stores-fashion-home-website-checkout-breach-card-details-december-21-22",
+    "date": "2026-12-29",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Dunnes Stores warns shoppers that card details entered at its fashion and home checkout may have been stolen",
+    "dek": "Unauthorised activity hit the Irish retailer's online checkout pages for about 34 hours on December 21 and 22. The grocery website was not affected.",
+    "body": "Irish retailer Dunnes Stores is writing to customers after unauthorised activity on the checkout pages of its fashion and home website during the busy pre-Christmas shopping period. The affected window ran from 4:15am on December 21 to 2pm on December 22.\n## What may have been taken\n- Payment card details\n- Phone numbers and email addresses\n- The value of orders placed\nDunnes says it learned of the activity from a third-party supplier. That supplier says the problem has been fixed and its investigation is continuing. Dunnes has not said how many customers placed orders during the window or explained how the checkout was compromised. The grocery website was not affected.\nIreland's Data Protection Commission has confirmed it received a breach notification from Dunnes and is assessing it.\n## Why it matters\nTheft of card details from live checkout pages is typical of web skimming, where malicious code captures what shoppers type. Dunnes has not described the attack that way, but this month has seen several large skimming campaigns that reached shops through compromised third-party scripts. Stolen card data is usually used quickly, so the risk to affected shoppers is fraudulent purchases in the coming days.\nThe breach adds to a run of incidents affecting Irish consumers this month, including retailers Brown Thomas and Arnotts.",
+    "who": "Anyone who bought from the Dunnes Stores fashion and home website between December 21 and 22, 2026.",
+    "todo": "If you shopped there in that window, contact your card provider to ask about a replacement card and watch statements for unfamiliar charges. Retailers should inventory every third-party script on payment pages and monitor them for changes.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Irish Times",
+        "url": "https://irishtimes.com/business/2026/12/29/dunnes-stores-customers-warned-of-data-breach-as-retailer-hit-by-cyberattack"
+      }
+    ]
+  },
+  {
+    "slug": "bank-of-valletta-customer-information-compromised-online-mobile-banking-suspended",
+    "date": "2026-12-28",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Bank of Valletta says customer information was compromised and suspends online and mobile banking",
+    "dek": "Malta's largest bank detected suspicious activity on December 27, days after it and APS Bank paused online services overnight amid cyber threats. No fraudulent transactions have been found.",
+    "body": "Bank of Valletta (BOV), Malta's largest bank, suspended internet and mobile banking on the night of December 27 after detecting suspicious activity that it said was possibly linked to a cybersecurity incident. On December 28 it confirmed that the confidentiality of certain customer information had been affected, and said it was still assessing how far the impact reaches.\n## What we know\n- BOV has not said what kind of customer information was involved or how many customers are affected.\n- Its investigation so far has found no evidence of unauthorised transactions or charges on customer accounts.\n- Branches stayed open, cards continued to work at ATMs and in shops, and the customer service centre extended its hours.\n- The bank is in contact with the authorities and has promised more details.\n## Part of a wider disruption\nEarlier the same week, both BOV and APS Bank suspended online banking overnight between Wednesday and Thursday amid reported cyber threats, before restoring service. Some functions on APS's myAPS platform, such as bill payments and donations, stayed unavailable for a time. Banks in several countries, including India, have paused digital services this month in response to attacks.\n## Phishing risk\nBOV warned customers to watch for fraudulent messages and said it will never ask for banking passwords, PINs or one-time passwords. Outages and breach news give scammers an easy pretext, such as a message claiming a customer must \"re-verify\" their account to restore access. The bank says customers do not need to do anything to get their access back.",
+    "who": "Bank of Valletta retail and business customers in Malta.",
+    "todo": "Do not respond to calls, texts or emails asking you to confirm banking credentials or codes; BOV says no action is needed to restore access. Review account activity once online banking returns.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "MaltaToday",
+        "url": "https://www.maltatoday.com.mt/news/national/146547/bov_suspends_online_mobile_banking_again_following_suspicious_activity1"
+      }
+    ]
+  },
+  {
+    "slug": "datasport-swiss-race-registration-breach-one-million-athlete-profiles-iban",
+    "date": "2026-12-29",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Swiss race registration firm Datasport says hackers copied more than a million athlete profiles",
+    "dek": "Names, addresses, birth dates, phone numbers and in some cases bank account numbers were taken. The company says card details and logins were not affected.",
+    "body": "Datasport, a Swiss company that runs registration and timing for running races, cycling events and other mass-participation sports, says attackers got into its systems and copied a large number of files before it stopped the intrusion and took its registration portal offline.\n## What was copied\n- About 100,000 competition entries\n- A database of athletes holding more than one million profiles\nThe stolen records include names, postal addresses, dates of birth and phone numbers. In some cases they also include IBANs, the international bank account numbers people provided for refunds or payments. Datasport says credit card details and login credentials were not compromised.\nAustrian newspaper Der Standard reports that a dataset of roughly 1.3 million records said to come from the breach has been offered for sale on a hacking forum. Datasport has not confirmed that listing, and no group has been publicly named.\n## Response\nThe company says it filed a criminal complaint, reported the breach to Switzerland's Federal Data Protection and Information Commissioner, and will contact affected people directly. It was also hit by a cyberattack in January 2024.\n## The risk for athletes\nMany amateur athletes in Switzerland and neighbouring countries have registered for an event through Datasport. A name, address, birth date and phone number combined with knowledge of which races someone entered makes for convincing scam messages, such as fake refund offers or requests to \"confirm\" bank details. An IBAN on its own does not let someone withdraw money, but it can be misused in direct debit fraud.",
+    "who": "People who registered for sports events through Datasport, mostly in Switzerland and neighbouring countries.",
+    "todo": "Be suspicious of race-related refund offers or payment requests and check bank statements for unexpected direct debits. Contact your bank if you see unfamiliar debit mandates.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Swissinfo",
+        "url": "https://www.swissinfo.ch/eng/various/over-a-million-records-stolen-from-datasport/92608758"
+      },
+      {
+        "name": "Datasport",
+        "url": "https://datasport.com/en/essentials/notification-on-our-own-account"
+      }
+    ]
+  },
+  {
+    "slug": "endowus-breach-nightfall-vendor-access-key-client-emails-funding-sources-singapore",
+    "date": "2026-12-29",
+    "cat": "Breaches",
+    "sev": "info",
+    "title": "Singapore wealth platform Endowus says an intruder used a security vendor's access to download client files",
+    "dek": "The vendor, Nightfall, scans for sensitive data in Endowus' systems. Files with client emails, residency status and funding sources were taken; other Nightfall clients in the region were also hit.",
+    "body": "Endowus, a Singapore-based digital wealth management platform, says an unauthorised party used access belonging to Nightfall, a third-party vendor, to download files from its internal document storage on December 24.\nNightfall's product is designed to find and protect sensitive information inside companies' systems, which gave it access to the storage that was raided. Endowus says several other Nightfall clients across the region were also affected.\n## What was exposed\nSome of the downloaded files contained:\n- Client email addresses\n- Residency status\n- Funding sources, meaning whether clients invest through CPF, SRS or cash\nEndowus says no account numbers were exposed, and that no passwords or one-time passwords were found in the files it has reviewed. It has not said how many clients were affected.\n## What Endowus says\nThe document storage is separate from the app and website clients use. Endowus says it found no sign of access to client accounts, investments or cash, and that the exposed details alone are not enough to log in or move money. Nightfall disabled the compromised access key on the same day, and Endowus revoked all of Nightfall's other access as a precaution. It has notified the Monetary Authority of Singapore and the Personal Data Protection Commission.\n## Context\nThe breach comes during a surge of incidents at Singapore organisations, many involving vendors. The Cyber Security Agency of Singapore raised the national cyber threat alert level to a heightened state this month, and the average number of incidents reported each month has roughly tripled since September.",
+    "who": "Endowus clients in Singapore, and other organizations in the region that use Nightfall.",
+    "todo": "Endowus clients should be wary of emails that reference their CPF or SRS investments and never share passwords or OTPs. Organizations using Nightfall or similar data-scanning vendors should review and rotate the access keys those tools hold.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "Mothership",
+        "url": "https://mothership.sg/2026/12/endowus-data-breach/"
+      }
+    ]
+  },
+  {
+    "slug": "crypto-com-exchange-transaction-data-scylladb-cloud-breach-follow-up",
+    "date": "2026-12-31",
+    "cat": "Breaches",
+    "sev": "info",
+    "title": "Crypto.com says Exchange customers' transaction data may have been exposed in the ScyllaDB Cloud breach",
+    "dek": "The exchange is the first company to say publicly that it was among ScyllaDB's affected customers. It says funds were never at risk but has not said which data or how many users.",
+    "body": "Crypto.com said on December 31 that transaction data belonging to customers of its Crypto.com Exchange platform may have been affected by the recent security incident at ScyllaDB, which runs a managed database service used by the company.\nIn a statement on X, Crypto.com said ScyllaDB had notified it of the incident on the provider's platform, that only Exchange customers' transaction data may have been affected, and that it has contacted all potentially affected customers. It says customer funds are safe and were never at risk.\n## Background\nScyllaDB disclosed last week that an attacker broke into Scylla Cloud through a server-side request forgery flaw in an internal Jenkins status tool, decrypted stored credentials, and read data from clusters belonging to 11 customers. The attacker also got back in using credentials that were supposed to have been removed. ScyllaDB did not name the affected customers, and Crypto.com is the first to come forward.\n## What is still unknown\nCrypto.com has not said:\n- Which data fields were involved\n- How many customers were notified\n- What time period the records cover\n- Whether there is evidence the data was copied rather than only accessible\n## Why transaction data matters\nEven without access to funds, trading history and amounts let scammers target people they know hold crypto, and craft messages that cite real transactions. Several exchange and wallet breaches this year have been followed by waves of impersonation calls and phishing. Customers who get an unexpected message about their account should contact support only through channels they open themselves.",
+    "who": "Crypto.com Exchange customers, and other Scylla Cloud customers awaiting notification.",
+    "todo": "Treat any unsolicited call, email or text about your Crypto.com account as suspect, even if it cites real transactions. Never move funds to a 'safe wallet' at someone's request. Scylla Cloud customers should confirm with ScyllaDB whether their clusters were among those accessed and rotate database credentials.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "GBHackers",
+        "url": "https://gbhackers.com/crypto-com-customer-transaction-data-at-risk/"
+      }
+    ]
   }
 ]
