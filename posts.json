@@ -11697,5 +11697,318 @@
         "url": "https://gbhackers.com/crypto-com-customer-transaction-data-at-risk/"
       }
     ]
+  },
+  {
+    "slug": "d0wnp0ur-ios-exploit-kit-webkit-cve-2026-132519-safari-session-cookies-report-uri-iverify",
+    "date": "2027-01-01",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "New d0wnp0ur exploit kit hits unpatched iPhones from hacked websites to grab Safari session cookies",
+    "dek": "The kit targets iOS 27.0 to 27.2.1 through a WebKit bug Apple fixed in December. Its operators added a public exploit within about 14 hours of its release.",
+    "body": "Researchers at Report URI and iVerify have described d0wnp0ur, a browser-based exploit kit aimed at iPhones that have not installed Apple's December updates. Report URI first saw it on December 28, when a website tried to serve the kit's JavaScript to one of its crawlers posing as an iPhone running iOS 27.\n## How it works\nThe script checks which iOS version a visitor is running and loads matching exploit code for devices on iOS 27.0 through 27.2.1. At its core is CVE-2026-132519, a WebKit flaw Apple fixed on December 14 in iOS 27.3. A researcher published working exploit code for that bug on December 27, and the attackers folded it into their kit roughly 14 hours later, alongside pieces reused from the earlier DarkSword iPhone kit.\nVisiting a compromised page on a vulnerable phone is enough; no tap or download is needed. Most of the sites serving the kit were low-traffic Turkish-language streaming sites, and it also turned up on a popular Arabic-language adult site.\n## What it goes after\nSome versions reached for browsing history, saved passwords, clipboard contents and screen recordings, but the operators appear most interested in Safari session cookies, which let them take over logged-in accounts without a password or MFA prompt. In lab tests iVerify showed the kit could read files on real and virtual iPhones. The researchers have not confirmed any successful infections outside the lab.\n## Who is behind it\niVerify thinks the operators are financially motivated rather than a spyware vendor, and assesses with moderate confidence that they are Turkish-speaking. The researchers watched them push at least 449 code changes in 55 hours and believe AI tools sped up development. Report URI warned the kit could spread far more widely if it reaches an ad network or a supply-chain compromise.",
+    "who": "iPhone and iPad users who have not updated past iOS/iPadOS 27.2.1.",
+    "todo": "Update to iOS or iPadOS 27.3.1 or later; older iPads should install iPadOS 26.7.4 or later. If you may have visited a suspicious site on an unpatched device, sign out of all sessions on important accounts from another device to invalidate stolen cookies.",
+    "cves": [
+      "CVE-2026-132519"
+    ],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/"
+      }
+    ]
+  },
+  {
+    "slug": "foxit-admin-console-breach-cross-tenant-flaw-entra-id-client-secrets-revoke",
+    "date": "2026-12-31",
+    "cat": "Breaches",
+    "sev": "critical",
+    "title": "Foxit breach: attackers took Entra ID app secrets from its Admin Console and used them to sign in to customer tenants",
+    "dek": "A cross-tenant authorization flaw exposed customer integration credentials. Foxit says its hotfix does not revoke them, so customers must delete the secrets themselves.",
+    "body": "PDF software maker Foxit has confirmed that attackers broke into its Foxit Admin Console and accessed some customers' integration settings and credentials. Its advisory says the intruders used a cross-tenant authorization vulnerability in the console. The earliest activity tied to the incident dates to November 24; Foxit spotted unusual behavior on December 29 and began blocking attacker addresses and notifying customers on December 31.\n## What the attackers did with the secrets\nMany organizations connect Foxit to Microsoft Entra ID for single sign-on and directory sync by creating an app registration with a client secret. Those secrets were exposed. Huntress, which flagged mass malicious sign-ins to Foxit SSO apps, said one IP address signed in to Foxit apps in 100 tenants on December 31, making 591 sign-ins in 16 minutes. It first tested each secret with a single Microsoft Graph token request, then, where the secret worked, requested tokens for Azure Resource Manager, Key Vault, Storage, Exchange Online and other services. Across its customers Huntress counted 400 attempts and 237 successful logins.\n## What is still unclear\nFoxit has released an emergency hotfix but says it does not invalidate credentials already taken. It has not said how many customers were affected or whether other data or integrations were reached. How much an attacker could do depends on each app's permissions: directory-read rights expose user and group data, while Azure roles or mail permissions could allow much more.",
+    "who": "Organizations that connected Foxit Admin Console to Microsoft Entra ID for SSO or directory sync.",
+    "todo": "Delete the client secret on the Foxit SSO or directory-sync app registration (and any old Foxit secrets), pause directory sync and don't add a new secret until Foxit says so. Search sign-in logs for 149.88.98.71, review the app's API permissions and Azure role assignments, and export Entra audit, sign-in, Graph and Azure Activity logs before they expire.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html"
+      }
+    ]
+  },
+  {
+    "slug": "zapier-breach-looker-employee-account-zap-step-credentials-exposed-march-july",
+    "date": "2026-12-31",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Zapier says an intruder spent four months querying customer data, including credentials typed into Zap steps",
+    "dek": "Using a staff account in its Looker analytics tool, the attacker reached names, emails, hashed passwords and Zap configurations from March to July 2026.",
+    "body": "Automation platform Zapier disclosed on December 31 that an unauthorized party used one of its employees' accounts to log in to Looker, the company's internal analytics tool, and query customer records. The access ran from March 30 to July 27, 2026. Zapier has not said how the account was compromised or why the disclosure came five months after the access ended.\n## What was exposed\nUsing the account's existing permissions, the attacker pulled:\n- Customer names, email addresses and hashed passwords\n- Zap configuration data, including any credentials entered directly into Zap steps\n- Part of the content of customer support tickets\nThe credential exposure is the most serious part. Many users paste API keys, bearer tokens or passwords straight into Webhooks steps, Code by Zapier steps or URLs rather than using a managed connection. Zapier says those values should be treated as exposed.\n## What Zapier says was not affected\nThe company says there is no evidence that credentials stored in its standard App Connections were touched, that the attacker did not log in to individual customer accounts, and that data passing through Zaps while they ran was not accessed. It is still working out the exact set of customer records involved and has not said how many users are affected.\n## Response\nZapier disabled the compromised access, revoked sessions, enforced SSO and MFA internally, and released a credential cleanup tool to help customers find plaintext secrets in their Zaps. It is contacting organizations it believes entered credentials directly into steps.",
+    "who": "Zapier users, especially those who put API keys, tokens or passwords directly into Zap steps, webhooks or code steps.",
+    "todo": "Run Zapier's credential cleanup tool, then rotate and revoke every secret that was typed into a Zap step or URL and move it into a standard App Connection. Check the logs of the connected services for unexpected API calls since March 2026, and turn on MFA for your Zapier account.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html"
+      }
+    ]
+  },
+  {
+    "slug": "zerotier-breach-legacy-central-suspected-zero-day-recreate-networks-controller-keys",
+    "date": "2026-12-31",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "ZeroTier tells users to rebuild their networks after intruders got in through a flaw in its Legacy Central platform",
+    "dek": "Attackers reached internal systems and databases between December 18 and 22. ZeroTier can't rule out that hosted network controller keys were taken.",
+    "body": "ZeroTier, which makes software for building virtual private networks between devices, has disclosed that attackers were inside its systems between December 18 and 22. According to its status page and reporting by The Hacker News, they got in by exploiting a suspected zero-day vulnerability in ZeroTier's Legacy Central platform. The company has not described the flaw.\n## What was reached\nThe intruders accessed ZeroTier's internal network and databases, limited billing data and possibly code repositories. The bigger worry is ZeroTier-hosted network controller keys. Someone holding those keys could alter a network's configuration, for example by quietly authorizing an extra device. ZeroTier says it cannot confirm whether the keys were accessed and has no evidence that they were, but it is asking customers to act as if they might have been.\n## What was not affected\nZeroTier says its hosted root servers, self-hosted controllers, the ZeroTier One client and protocol, ZeroTier Quantum, and the encrypted traffic carried over customer networks were not affected. Organizations running their own controllers are therefore outside the key-exposure concern.\n## Response\nThe company says it has patched the flaw, rotated all credentials and keys, moved to new servers and stepped up monitoring. It has not said how many customers were affected and is contacting those whose data may have been involved.",
+    "who": "ZeroTier customers whose networks are managed by ZeroTier's hosted Central controller.",
+    "todo": "Create new networks and migrate all devices to them, reset and re-enroll MFA on your ZeroTier account, and audit existing networks for unfamiliar devices, administrators or changed settings.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html"
+      }
+    ]
+  },
+  {
+    "slug": "cisa-kev-halopsa-halo2shell-cve-2026-160777-january-3-deadline-pre-disclosure-abuse",
+    "date": "2026-12-31",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "CISA gives agencies until January 3 to patch Halo2Shell, as researchers report HaloPSA probing weeks before disclosure",
+    "dek": "The HaloPSA ticket-API flaw lets unauthenticated attackers run SQL and create admin API apps. Lupovis saw one tenant targeted in early December.",
+    "body": "CISA added CVE-2026-160777, the HaloPSA flaw known as Halo2Shell, to its Known Exploited Vulnerabilities catalog on December 31 and told federal agencies to fix it by January 3, an unusually short window. HaloPSA is a professional services automation platform widely used by managed service providers.\n## The flaw\nCISA describes an authentication bypass through an alternate path in the /api/Tickets endpoint. An attacker with no login can reach trusted ticket-import functionality and run their own SQL as the HaloPSA database user. That can be used to create an administrator API application, reset admin passwords and delete tickets. Halo has confirmed exploitation against some unpatched self-hosted servers and reports widespread automated scanning, including with the ARTEX agentic attack framework.\n## Earlier activity\nLupovis reported that an attacker targeted a single Halo tenant between December 2 and 4, using ticket-creation features before Halo2Shell details were public. Halo says that case was separate: it involved anonymous test-ticket creation, which it has since switched off, and it found no evidence of a working token, admin access or customer data access, or use of the published bug.\n## Fixes\nHalo advises self-hosted customers to take their server offline and update to 2.250.115 (stable) or 2.264.9 (beta). It has also disabled anonymous and unauthenticated features and temporarily taken trial instances offline.",
+    "who": "MSPs and IT teams running self-hosted HaloPSA, and US federal agencies.",
+    "todo": "Take self-hosted HaloPSA offline and update to 2.250.115 or 2.264.9. Then review API applications for ones you didn't create, remove unused apps, restrict privileges, check for unexpected admin password resets, and enforce SSO or MFA for agents.",
+    "cves": [
+      "CVE-2026-160777"
+    ],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html"
+      },
+      {
+        "name": "The Hacker News (Lupovis findings)",
+        "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html"
+      }
+    ]
+  },
+  {
+    "slug": "anthropic-blocked-cyberattack-similar-google-gemini-4-code-theft-amodei",
+    "date": "2026-12-31",
+    "cat": "Threat actors",
+    "sev": "info",
+    "title": "Anthropic says it blocked break-in attempts similar to the attack that stole Google's Gemini 4 code",
+    "dek": "The company says no code, models, weights or customer data were taken. Dario Amodei said Anthropic was lucky and its security must improve substantially.",
+    "body": "Anthropic was targeted by an attack resembling the one Google disclosed earlier in the week, but the attempts failed, Reuters reported on December 31, citing a person familiar with the matter. Anthropic says it detected and blocked the attempts and that there was no material impact: no source code, customer or employee data, models or model weights were stolen or accessed without authorization.\n## Amodei's response\nChief executive Dario Amodei acknowledged the incident in a post on X. He said the company had been lucky to avoid a compromise, that its security needs to get substantially better, and that it will make security its top priority in the new year. He argued Anthropic should sharply increase security spending even if that slows model development.\n## The Google incident\nGoogle said this week that an unknown attacker copied code for two newly released models, Gemini 4 Hydrogen and Gemini 4 Carbon, on December 24 and 25 after breaking into a testing environment through a flaw involving an employee credential. In an SEC filing, Google said it found no signs of model tampering, insider involvement or access to customer, user or training data.\n## Not yet known\nNeither company has named an attacker, and it is not clear whether the same actor was behind both. The attempts follow Mistral AI's disclosure days earlier that intruders reached some of its Vibe cloud sandboxes, adding to concern that frontier AI developers have become priority targets.",
+    "who": "AI developers and organizations that hold valuable model code or weights.",
+    "todo": "No action is needed by Anthropic customers. AI and research organizations should review access to testing and staging environments, rotate long-lived employee credentials, and monitor for bulk code or artifact downloads.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html"
+      },
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/"
+      }
+    ]
+  },
+  {
+    "slug": "anthropic-claude-chat-titles-shared-sift-fraud-detection-two-years-location-data",
+    "date": "2026-12-31",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Anthropic says Claude apps sent chat titles to fraud-detection firm Sift for more than two years",
+    "dek": "Titles of chats, projects and artifacts, plus some page addresses and mobile location data, went to the vendor. Anthropic calls it unintentional and is having the data deleted.",
+    "body": "Anthropic has said that its Claude apps unintentionally sent the titles of users' chats, projects and artifacts to Sift, a fraud-prevention vendor it uses to detect fake accounts. In some cases the data also included page addresses and, on mobile, location data. Anthropic says full conversations were not shared.\n## Why titles matter\nChat titles are usually generated automatically from the conversation, but they can repeat the opening of a prompt word for word, and users can edit them. Page addresses could include search text, filters or the start of a prompt from a shared Claude Console Playground link. The problem came to light after AI researcher David Bellamy found a third-party tracker in Claude sending Sift account IDs, hardware details, chat URLs and plaintext titles.\n## How long it ran\n- Claude on the web and Claude Desktop, all plans: June 2024 to December 2026\n- Claude mobile apps: from September 2025, with location data from July 2026\n- Claude Code on the web: January to May 2026; in Claude Desktop: January to December 2026\n- Claude Duet: September to December 2026\nThe Claude API, Claude on Amazon Bedrock, Google Vertex AI and Microsoft Foundry, the Claude Code command-line tool, Claude Desktop in third-party mode and Claude for Government were not affected.\n## Response\nAnthropic says it has fixed the issue, is working with Sift to delete the data, and is auditing what it shares with all other vendors. Sift told Anthropic it does not use the titles to train models. CTO Rahul Patil apologized and promised published privacy principles and a data-collection audit. The disclosure follows Anthropic's removal days earlier of a device-fingerprinting module from Claude Desktop.",
+    "who": "Users of Claude on the web, Claude Desktop and the Claude mobile apps since mid-2024.",
+    "todo": "Update the Claude mobile app to version 1.260709 or later, refresh open Claude browser tabs and restart Claude Desktop. If you have ever put sensitive details in a chat or project title, consider renaming it.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html"
+      }
+    ]
+  },
+  {
+    "slug": "virginia-state-of-emergency-ai-cyberattacks-national-guard-12-million-spanberger",
+    "date": "2026-12-31",
+    "cat": "Policy & takedowns",
+    "sev": "info",
+    "title": "Virginia becomes at least the fifth state this month to declare a cyber emergency over AI-driven attacks",
+    "dek": "Gov. Abigail Spanberger freed up to $12 million and called in the National Guard after attacks on social services, unemployment systems and a state vendor.",
+    "body": "Virginia Governor Abigail Spanberger declared a state of emergency on December 31 over what her executive order describes as escalating cyberattacks on state agencies, made faster and more effective by artificial intelligence. Virginia follows Maryland, Missouri, Kansas and Wyoming, which issued similar declarations earlier in December.\n## What the order does\n- Makes up to $12 million in emergency funding available\n- Activates the Virginia National Guard to support cyber operations\n- Starts a 45-day emergency period in which agencies can skip normal procurement rules, waive some regulations and request help from other states\n- Requires every state agency to report incidents and threats to the Commonwealth's Cyber Center\n## Attacks cited\nThe order points to several recent incidents:\n- Attacks on unemployment systems in recent weeks\n- A .NET-related attack that hit eight systems at four agencies and an outside vendor\n- Attacks on December 24 and 25 against the Department of Social Services, including its CommonHelp benefits portal and case management system\n- An attack on Brandt Information Services, which hosts the Go Outdoors Virginia hunting and fishing licence site\n## Background\nThe order says existing state response capacity is not enough for the speed and scale of AI-assisted attacks. The FBI warned in November that criminals were using the ARTEX agentic pentesting framework, with some intrusions reaching privileged access in under three hours. Cloudflare says incident response calls to its team have risen 3,000% since December 1.",
+    "who": "Virginia residents using state benefits and licensing portals, and state agencies and vendors.",
+    "todo": "Residents should watch for phishing that references CommonHelp, unemployment claims or Go Outdoors Virginia, and check benefit accounts for changes. State and local agencies should patch internet-facing .NET applications and report incidents to the Cyber Center.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks"
+      }
+    ]
+  },
+  {
+    "slug": "github-actions-control-plane-flaw-fixed-reduced-availability-workflows",
+    "date": "2026-12-30",
+    "cat": "Vulnerabilities",
+    "sev": "high",
+    "title": "GitHub slows Actions while rushing out a fix for a control-plane flaw that could have exposed some workflows",
+    "dek": "GitHub says the flaw could have let an attacker compromise certain Actions workflows. Runs were delayed during the fix; no customer action is required.",
+    "body": "GitHub said on December 30 that it had fixed a security issue in the control plane of GitHub Actions, its CI/CD service, after learning of it the previous night. The company gave few details, saying only that a threat actor could have used the flaw to compromise certain Actions workflows.\n## The disruption\nDeploying the full fix meant running Actions at reduced availability. GitHub's status page logged two incidents that day: delays in starting jobs on self-hosted, larger and standard runners, and delays in runner group updates. Both have been resolved, and CTO Vladimir Fedorov said Actions is operating normally and the patching is complete.\n## What we don't know\nGitHub has not said who reported the issue, which workflows were at risk, or whether anyone exploited it before the fix. No CVE has been published. The company says it will release a detailed report later, without committing to a date, and may share a partial update first.\n## Why it matters\nActions workflows often hold deployment keys and cloud credentials and can push code straight to production, so a control-plane weakness is a high-value target. This year has already seen several attacks that abused CI pipelines to steal secrets, including compromised maintainer accounts that leaked tokens into public logs.",
+    "who": "Organizations that use GitHub Actions, particularly with self-hosted runners or deployment secrets.",
+    "todo": "GitHub says no action is required. As a precaution, review recent workflow runs for anything unexpected, keep secrets scoped to the environments that need them, and prefer short-lived OIDC credentials over long-lived keys. Watch for GitHub's follow-up report.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html"
+      }
+    ]
+  },
+  {
+    "slug": "ubiquiti-unifi-os-critical-flaws-cve-2026-162355-authentication-bypass-bulletin-075",
+    "date": "2026-12-30",
+    "cat": "Vulnerabilities",
+    "sev": "high",
+    "title": "Ubiquiti fixes critical UniFi OS flaws, including an authentication bypass, across gateways, NVRs and firewalls",
+    "dek": "Security bulletin 075 patches 10 bugs, three rated 9.0 or higher. They need network-adjacent access, and none is known to be exploited yet.",
+    "body": "Ubiquiti has released UniFi OS updates that fix 10 vulnerabilities across a wide range of its hardware, from Dream Machine routers and Cloud Gateways to network video recorders, NAS units and Enterprise Firewalls. The company says it has no evidence that any are being exploited.\n## The most serious flaws\n- CVE-2026-162355 (CVSS 9.6) and CVE-2026-162356 (9.6): a low-privileged attacker on the adjacent network could obtain sensitive information and use it to change user accounts in a connected external directory\n- CVE-2026-162357 (9.0): a session isolation weakness that can let a network-adjacent attacker bypass authentication and get into the device under certain conditions\n- CVE-2026-162358 (7.8): a local privilege escalation\n- CVE-2026-162359, CVE-2026-162360 and CVE-2026-162361 (7.1 each): missing authorization checks that allow unauthorized account changes, directory configuration changes or restore operations\nThe remaining three fixes were not detailed in public reporting.\n## Fixed versions\n- Cloud Keys, NVRs and Enterprise NVRs, NAS and Enterprise NAS, Dream Machines, Dream Routers, Dream Wall, Cloud Gateways and Enterprise Firewalls: UniFi OS 6.1.13 or later\n- Express 7: 5.2.18 or later\n- UniFi OS Server: 6.0.27 or later\nAll of the critical bugs require the attacker to be on the adjacent network, which limits remote exposure. But UniFi gear is common in small businesses where guest and staff networks are not always separated, and network devices have been frequent targets of automated attacks this month.",
+    "who": "Businesses and home users running Ubiquiti UniFi consoles, gateways, NVRs, NAS and firewalls.",
+    "todo": "Update to UniFi OS 6.1.13 (Express 7: 5.2.18; UniFi OS Server: 6.0.27) or later. Keep guest and IoT devices on separate networks from management interfaces, and review directory-linked user accounts for unexpected changes.",
+    "cves": [
+      "CVE-2026-162355",
+      "CVE-2026-162356",
+      "CVE-2026-162357",
+      "CVE-2026-162358",
+      "CVE-2026-162359",
+      "CVE-2026-162360",
+      "CVE-2026-162361"
+    ],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html"
+      }
+    ]
+  },
+  {
+    "slug": "citrix-netscaler-cve-2026-19490-mass-exploitation-94-sessions-eight-seconds-socradar",
+    "date": "2026-12-30",
+    "cat": "Vulnerabilities",
+    "sev": "critical",
+    "title": "One operator scanned 9,337 NetScaler gateways on Christmas Eve and took sessions from 94 in eight seconds",
+    "dek": "SOCRadar found the attacker's exposed files, showing automated use of an August authentication bypass, CVE-2026-19490, and attempts to get root.",
+    "body": "Attackers are exploiting CVE-2026-19490, a NetScaler authentication bypass rated 9.3 that Citrix patched in August, according to research from SOCRadar. The firm found a publicly accessible directory holding one operator's scan results, exploit scripts, logs and a Russian-language report, which laid out a December 24 campaign in detail.\n## The Christmas Eve run\nStarting at 06:45 UTC, the operator scanned 9,337 NetScaler endpoints in 69 countries. Ninety-eight tested as vulnerable, and 94 handed back a valid session cookie during a run lasting about eight seconds. By 07:03 the operator had checked several other NetScaler flaws, begun planting a root payload and written up the results. Most vulnerable gateways were in Germany, Taiwan, Hong Kong, Austria and France.\nSix gateways issued sessions without any login and were used for further activity. The operator tried to use them to reach outside websites through the clientless VPN, and two forwarded the request; SOCRadar could not confirm whether internal systems were reached. An attempt to get root through CVE-2026-88771 failed. A separate script aimed at CVE-2026-88772, a DTLS memory bug, crashed devices and forced restarts.\n## Who is behind it\nThe operator is unidentified. SOCRadar said the speed, the wording of the report and traces in the code suggest an AI agent may have been involved. Separately, Previdian logged 67 exploitation attempts from 19 IP addresses.\n## Patch status\nCVE-2026-19490 was fixed in August, and CVE-2026-88771, -88772 and -88773 in late September. The operator also checked for CVE-2025-5777 (Citrix Bleed 2), CVE-2026-8452 and CVE-2026-141110.",
+    "who": "Organizations running Citrix NetScaler ADC or Gateway appliances that missed the August and September 2026 updates.",
+    "todo": "Apply Citrix's August and September 2026 NetScaler updates now. After patching, kill all active sessions, review logs from December 24 onward for sessions created without authentication, and check the appliance for unfamiliar files or web shells.",
+    "cves": [
+      "CVE-2026-19490",
+      "CVE-2026-88771",
+      "CVE-2026-88772",
+      "CVE-2026-88773"
+    ],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html"
+      }
+    ]
+  },
+  {
+    "slug": "rpg-stealer-macos-fake-chrome-update-clickfix-hidden-browser-sessions-jamf",
+    "date": "2026-12-30",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "RPG Stealer poses as a Chrome update on Macs and drives victims' logged-in browser sessions out of sight",
+    "dek": "Jamf found the signed macOS malware taking keychains, wallets, developer keys and AI coding tool credentials, and running hidden Chrome sessions with stolen cookies.",
+    "body": "Jamf Threat Labs has documented RPG Stealer, a macOS information stealer and remote-access tool that disguises itself as a Google Chrome updater. Victims are lured with a ClickFix-style prompt into pasting a curl command into Terminal, which downloads a loader.\n## Signed and persistent\nThe loader was signed with a valid Apple Developer ID issued on December 7 to \"DRASA STUDIO LTD\"; Apple revoked it after Jamf reported it. The loader unpacks two apps, a fake Chrome updater that does the work and a watchdog that restarts it, and installs a LaunchAgent named to look like an Apple system service. A fake security-update window asks for Full Disk Access, the Mac login password, and Ledger and Trezor recovery phrases.\n## What it takes\n- Browser cookies and saved passwords from Chromium browsers and Firefox, plus the login Keychain\n- Crypto wallet extensions and desktop wallets, and 1Password, Bitwarden and KeePassXC data\n- Telegram, Signal, WhatsApp, Discord, Slack and iMessage data\n- SSH keys, cloud and Kubernetes configs, .env files, shell history and credentials for AI coding tools such as Claude Code, Codex, Cursor and GitHub Copilot\n- Apple Notes, 2FA backup codes and documents\n## Hidden sessions\nIts most unusual feature clones a Chrome or Firefox profile, loads stolen cookies into it and launches the browser with remote debugging, so the operator can use the victim's logged-in accounts with no visible window. It also offers a shell, file transfer, a SOCKS5 proxy and a keylogger. The Russian-language control panel calls the tool \"RPG Stealler.\" Jamf has not attributed it to a known group.",
+    "who": "Mac users, especially developers and crypto holders.",
+    "todo": "Never paste commands from a web page or pop-up into Terminal; Chrome updates itself. Check ~/Library/LaunchAgents for com.apple.systemservices.launcher and block 196.251.107.17. If infected, wipe the Mac, then rotate passwords, SSH and cloud keys, AI tool tokens and move crypto to a new wallet.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html"
+      }
+    ]
+  },
+  {
+    "slug": "spanish-football-federation-rfef-fenix-platform-cyberattack-player-licences",
+    "date": "2026-12-30",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Cyberattack hits Spain's football federation platform for player licences as the transfer window opens",
+    "dek": "The RFEF's Fenix system holds ID documents and parental consents for more than a million licensed players. The federation hasn't said whether data was taken.",
+    "body": "The Royal Spanish Football Federation (RFEF) disclosed on December 30 that a cyberattack affected Fenix, the platform that regional federations and clubs use to register players, coaches, referees and officials, issue licences, and manage fixtures and disciplinary cases. The federation is bringing the system back in stages and warned users to expect interruptions over the coming days.\n## Data at stake\nThe RFEF has not said whether personal information was accessed, and no group has claimed the attack. But Fenix handles sensitive records: first-time licence applicants upload copies of national ID cards or passports, and registrations for minors include parental authorization. The federation counted about 1.13 million athlete licences in the 2025–26 season, though it is not known how many people could be affected. The incident has been reported to Spain's data protection authority.\n## Timing\nThe outage comes as Spain's winter transfer window opens on January 1. Mundo Deportivo reported that the disruption could complicate registering newly signed professional players, a process handled together with LaLiga. No transfer delays or postponed matches had been reported.\n## Part of a pattern\nLaLiga disclosed on December 11 that a hacker had stolen fan data from a technology platform serving the league and several clubs in November, though there is no known link between the incidents. FIFA also confirmed unauthorized access to some personal and business information in November.",
+    "who": "Players, parents of youth players, coaches, referees and club officials registered with Spanish football federations.",
+    "todo": "Be wary of emails or messages about licence renewals, registration problems or fees that appear to come from the RFEF, a regional federation or a club, and verify through official channels. Watch for misuse of ID documents you submitted.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/spain-football-rfef-cyberattack"
+      }
+    ]
+  },
+  {
+    "slug": "rhode-island-judiciary-cyberattack-court-dates-suspended-january-6-efiling-down",
+    "date": "2026-12-30",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Rhode Island suspends most court dates until January 6 after a cyberattack knocks out e-filing and email",
+    "dek": "The attack began December 27 and took down the judiciary's website, email, e-filing, public records portal and juror system. Emergency matters are still being heard.",
+    "body": "Rhode Island's court system has suspended most scheduled court dates until January 6 after a cyberattack that began on December 27. The incident took down the judiciary's website, email, e-filing systems, the public portal for viewing court documents and the platform used to communicate with jurors.\n## Which courts are affected\nAn executive order from the Chief Justice pauses scheduled dates in the Supreme Court, Superior Court, Family Court, District Court and Workers' Compensation Court. The Traffic Tribunal is not covered. A court spokesperson said courts remain open for emergencies and will keep handling matters involving people's liberty and public safety. One lawyer said a backup recording system is being used to keep track of people held in custody around the state.\n## Investigation\nFederal agencies and private-sector specialists are helping with recovery. State officials did not answer questions about whether ransomware was involved, and no group had claimed responsibility as of December 30.\n## Courts under pressure\nRhode Island state services were badly disrupted by a ransomware attack last year. Court systems elsewhere have also been hit recently: attackers reached data on more than 1.3 million people in Arizona's courts in September, and the Cook County Circuit Court in Illinois took weeks to recover from an attack over Thanksgiving.",
+    "who": "People with cases, hearings or jury service in Rhode Island state courts, and attorneys who file there.",
+    "todo": "Check for updated hearing dates through the judiciary's official announcements or your attorney. Be suspicious of calls or emails demanding payment of court fines or claiming missed jury duty while systems are down.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/rhode-island-cancels-court-dates-after-incident"
+      }
+    ]
+  },
+  {
+    "slug": "action-for-aids-singapore-ransom-demand-anonymous-hiv-testing-registration-data",
+    "date": "2026-12-30",
+    "cat": "Breaches",
+    "sev": "high",
+    "title": "Singapore HIV charity Action for AIDS gets a ransom email claiming theft of anonymous testing records",
+    "dek": "The sender says data was taken from AfA's anonymous and mobile testing registration systems. It is one of a string of attacks on Singapore organizations this month.",
+    "body": "Action for AIDS (AfA), a Singapore nonprofit that provides HIV prevention, testing and treatment support, disclosed on December 30 that it had received an anonymous ransom email the previous day. The sender claimed to have taken data from the registration systems for AfA's Anonymous Testing Service and Mobile Testing Service. AfA is working with authorities to verify the claim and has begun notifying clients who may be affected. The amount demanded has not been made public.\n## Why it is sensitive\nAnonymous HIV testing exists so people can get tested without fear of exposure. Registration data from such a service, even without names, could be used to identify, shame or extort individuals, which makes any confirmed leak especially harmful.\n## A wider wave in Singapore\nThe ransom demand is the latest in a run of incidents in the city-state:\n- Changi Airport Group said on December 10 that passport data on 1.7 million passengers was taken from a cloud environment\n- Singapore Pools reported an attack on a customer identity-verification system affecting nearly 500,000 customers\n- IHH Healthcare blocked access to hospital websites after finding unauthorized activity\n- Maybank Singapore reported about $227,000 in unauthorized transfers after an attack on its online banking platform\n- Wealth platform Endowus warned clients of a breach at a third-party vendor\nThe Cyber Security Agency raised the national threat level to a heightened state of alert on December 23, saying many incidents stemmed from preventable weaknesses such as unpatched software. Authorities say some attacks may have been aided by AI.",
+    "who": "People who used Action for AIDS' anonymous or mobile HIV testing services, and Singapore organizations generally.",
+    "todo": "AfA clients should watch for contact from AfA through its official channels and treat any message threatening to disclose test information as extortion: do not pay, keep the message and report it to the police. Singapore organizations should act on the CSA's heightened-alert guidance and patch exposed systems.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/singapore-cyberattacks-hiv-ai"
+      }
+    ]
+  },
+  {
+    "slug": "caravancrawler-ai-agents-uzbekistan-37-systems-16-hours-pentestcode-group-ib",
+    "date": "2026-12-28",
+    "cat": "Threat actors",
+    "sev": "high",
+    "title": "AI agents logged access to 37 Uzbek systems in 16 hours, and their operator worked around their refusals",
+    "dek": "Group-IB found the CaravanCrawler operator's server with agent logs, 400,000 stolen credentials and instructions for an open-source AI pentest tool.",
+    "body": "Group-IB has published research on a hacker it tracks as CaravanCrawler, who used autonomous AI agents to attack organizations in Uzbekistan. In October the agents scanned the country's internet infrastructure and logged access to 37 systems belonging to government agencies, banks, telecoms and other organizations in roughly 16 hours. One of the systems later turned out to be a honeypot.\n## How the operation ran\nGroup-IB found the agents' own records on a publicly accessible directory on the attacker's server, along with hacking tools, more than 400,000 stolen credentials tied to Uzbek websites, and English-language instructions for the agents. The researchers believe the operator used PentestCode, an open-source AI security-testing tool, running a model from Z.ai accessed through the Venice AI platform. One agent coordinated the work while others found targets, looked for weaknesses, attempted intrusions and reviewed results.\nNothing about the techniques was new. The agents used publicly known vulnerabilities, default passwords, leaked credentials and services left open without authentication.\n## Refusals were not a barrier\nWhen the operator told the agents to try stolen credentials against bank and government portals, they refused, describing the activity as unauthorized. The operator then pointed them at Microsoft Exchange servers instead, and the intrusions carried on. The same server was later used against currency and cryptocurrency exchange sites; whether those attacks succeeded is unknown.\nGroup-IB did not assess who the hacker is or where they are based. The findings join a growing list of cases this year in which AI agents carried out most of the hands-on work of an intrusion.",
+    "who": "Government, financial and telecom organizations in Central Asia, and any organization with exposed services and reused credentials.",
+    "todo": "Remove default passwords, close unauthenticated services, patch known vulnerabilities on internet-facing systems, especially Exchange servers, and check for staff credentials in breach dumps. Rate-limit and alert on bursts of login attempts across many services.",
+    "cves": [],
+    "sources": [
+      {
+        "name": "The Record",
+        "url": "https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan"
+      }
+    ]
   }
 ]
